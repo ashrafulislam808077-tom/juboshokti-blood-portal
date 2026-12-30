@@ -10,100 +10,116 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #f7f8fc;
-      --sidebar: #fff;
-      --panel: #fff;
-      --panel-2: #f8f9fc;
-      --border: #e8eaf0;
-      --text: #202638;
-      --muted: #747d90;
+      --bg: #f3f8f6;
+      --sidebar: #ffffff;
+      --panel: #ffffff;
+      --panel-2: #f6faf8;
+      --border: #e2ebe6;
+      --text: #18352d;
+      --muted: #6c8077;
+      --green: #096347;
+      --green-dark: #07573d;
+      --green-soft: #e8f4ed;
       --red: #d9273b;
       --red-dark: #a9162a;
       --red-soft: #fff0f2;
-      --green: #138a52;
-      --amber: #a96800;
+      --amber: #96691d;
       --blue: #285db5;
-      --sidebar-w: 268px;
-      --shadow: 0 12px 36px rgba(32, 38, 56, .07);
+      --sidebar-w: 256px;
+      --shadow: 0 10px 28px rgba(16, 73, 54, 0.06);
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
     body {
       min-height: 100vh;
       margin: 0;
       color: var(--text);
-      background: radial-gradient(ellipse at 86% 0, rgba(217,39,59,.08), transparent 29rem), var(--bg);
+      background: radial-gradient(circle at 84% 5%, rgba(20, 131, 92, 0.08), transparent 25rem), var(--bg);
     }
     button, input, select, textarea { font: inherit; }
-    button, a, input, select { -webkit-tap-highlight-color: transparent; }
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 3px solid rgba(217,39,59,.28);
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(224, 0, 0, 0.28);
       outline-offset: 2px;
     }
     .hidden { display: none !important; }
-
     .sidebar {
       position: fixed;
-      z-index: 40;
       inset: 0 auto 0 0;
-      display: flex;
+      z-index: 40;
       width: var(--sidebar-w);
+      display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
+      padding: 18px 14px;
       overflow-y: auto;
-      padding: 22px 16px;
       background: var(--sidebar);
       border-right: 1px solid var(--border);
-      box-shadow: 8px 0 30px rgba(32,38,56,.035);
+      box-shadow: 12px 0 36px rgba(16, 73, 54, 0.05);
     }
     .side-brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 9px;
-      padding: 4px 5px 19px;
+      padding: 4px 6px 16px;
+      margin-bottom: 6px;
       border-bottom: 1px solid var(--border);
     }
     .side-brand img {
-      width: 48px;
-      height: 48px;
-      flex: 0 0 auto;
-      border: 2px solid #fff;
-      border-radius: 16px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
       object-fit: cover;
-      box-shadow: 0 5px 16px rgba(217,39,59,.18);
+      flex: 0 0 auto;
     }
-    .side-brand .title { font-size: 15px; font-weight: 700; line-height: 1.3; }
-    .side-brand .sub { margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .side-brand .title { font-size: 14px; font-weight: 700; color: var(--green-dark); line-height: 1.3; }
+    .side-brand .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .staff-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      margin-bottom: 8px;
+      border-radius: 12px;
+      border: 1px solid #dbeae3;
+      background: #f2faf6;
+    }
+    .staff-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: var(--green-dark);
+      color: #fff;
+      font-weight: 800;
+      flex: 0 0 38px;
+    }
+    .staff-identity strong { display: block; font-size: 13px; color: var(--text); }
+    .staff-identity span { display: block; font-size: 11px; font-weight: 700; color: var(--muted); }
     .side-section {
-      padding: 10px 11px 3px;
-      color: #8991a1;
+      padding: 10px 10px 4px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: .06em;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
     }
     .nav-btn {
       display: flex;
       width: 100%;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
       padding: 11px 13px;
       border: 1px solid transparent;
-      border-radius: 12px;
+      border-radius: 11px;
       background: transparent;
-      color: #626c80;
-      cursor: pointer;
+      color: #4f635b;
       font-size: 14px;
       font-weight: 600;
+      cursor: pointer;
       text-align: left;
-      transition: background .18s ease, color .18s ease, transform .18s ease;
     }
-    .nav-btn:hover { background: #fff5f6; color: var(--red-dark); transform: translateX(2px); }
-    .nav-btn.active {
-      border-color: #f8d8dc;
-      background: linear-gradient(110deg, #fff0f2, #fff8f8);
-      color: var(--red-dark);
-    }
+    .nav-btn:hover { background: #eff8f4; color: var(--green-dark); }
+    .nav-btn.active { background: var(--green-soft); border-color: #d3e8dd; color: var(--green-dark); }
     .nav-badge {
       padding: 2px 8px;
       border-radius: 999px;
@@ -112,1105 +128,202 @@
       font-size: 11px;
       font-weight: 700;
     }
-    .side-footer {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .main { max-width: 1500px; margin-left: var(--sidebar-w); padding: 26px 34px 48px; }
+    .side-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
+    .main { margin-left: var(--sidebar-w); max-width: 1240px; padding: 22px 28px 56px; }
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 20px;
-      padding: 15px 20px;
-      border: 1px solid rgba(232,234,240,.9);
-      border-radius: 18px;
-      background: rgba(255,255,255,.9);
+      gap: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.95);
       box-shadow: var(--shadow);
-      backdrop-filter: blur(12px);
     }
     .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .mobile-brand { display: none; }
     .menu-toggle {
       display: none;
       padding: 8px 11px;
-      border: 1px solid var(--border);
       border-radius: 10px;
-      background: var(--panel-2);
-      color: var(--text);
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--green-dark);
       cursor: pointer;
       font-size: 17px;
     }
-    .topbar h1 { margin: 0; font-size: 21px; font-weight: 700; }
-    .topbar p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
-    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .topbar h1 { margin: 0; font-size: 20px; color: var(--green-dark); }
+    .topbar p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 9px 15px;
-      border: 1px solid transparent;
+      gap: 6px;
+      min-height: 40px;
+      padding: 9px 14px;
       border-radius: 10px;
-      background: var(--panel-2);
-      color: #fff;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform .16s ease, box-shadow .16s ease, filter .16s ease, opacity .2s ease;
-    }
-    .btn:hover { transform: translateY(-1px); filter: brightness(1.03); box-shadow: 0 6px 16px rgba(31,41,55,.12); }
-    .btn:disabled { cursor: wait; opacity: .65; transform: none; box-shadow: none; }
-    .btn-red { background: linear-gradient(135deg, #e33c4d, #c91e34); }
-    .btn-green { background: #138a52; }
-    .btn-blue { background: #285db5; }
-    .btn-outline { border-color: var(--border); background: #fff; color: var(--text); }
-
-    .stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-bottom: 18px; }
-    .stat-card {
-      position: relative;
-      overflow: hidden;
-      padding: 19px 20px;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      background: var(--panel);
-      box-shadow: var(--shadow);
-    }
-    .stat-card::after {
-      position: absolute;
-      right: -16px;
-      bottom: -25px;
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      background: var(--red-soft);
-      content: "";
-    }
-    .stat-card .num { position: relative; z-index: 1; color: var(--red); font-size: 32px; font-weight: 700; line-height: 1.1; }
-    .stat-card .lbl { position: relative; z-index: 1; margin-top: 7px; color: var(--muted); font-size: 13px; }
-    .card {
-      margin-bottom: 18px;
-      padding: 24px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: var(--panel);
-      box-shadow: var(--shadow);
-    }
-    .card h2 { margin: 0 0 14px; font-size: 19px; }
-    .card h3 { margin: 19px 0 10px; color: #4a5568; font-size: 15px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
-    label { display: block; margin-bottom: 5px; color: #667085; font-size: 13px; font-weight: 600; }
-    input, select, textarea {
-      width: 100%;
-      min-height: 43px;
-      padding: 9px 12px;
-      border: 1px solid #e1e4eb;
-      border-radius: 10px;
-      outline: none;
       background: #fff;
       color: var(--text);
-      font-size: 14px;
-      transition: border-color .15s ease, box-shadow .15s ease;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
     }
-    input::placeholder { color: #a0a7b5; }
-    input:focus, select:focus, textarea:focus {
-      border-color: rgba(217,39,59,.55);
-      box-shadow: 0 0 0 3px rgba(217,39,59,.09);
+    .btn:disabled { opacity: 0.65; cursor: wait; }
+    .btn-red { background: linear-gradient(135deg, #e00000, var(--red-dark)); color: #fff; border-color: transparent; }
+    .btn-green { background: var(--green); color: #fff; border-color: transparent; }
+    .btn-blue { background: var(--green-dark); color: #fff; border-color: transparent; }
+    .btn-outline { background: #fff; color: var(--green-dark); border-color: var(--border); }
+    .btn-white { background: #fff; color: var(--green-dark); border-color: transparent; }
+    .btn-glass { background: rgba(255, 255, 255, 0.12); color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+    .card {
+      padding: 22px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      box-shadow: var(--shadow);
     }
-    input[type="checkbox"] { min-height: auto; accent-color: var(--red); }
+    .search-hero, .form-banner {
+      position: relative;
+      overflow: hidden;
+      margin: -22px -22px 20px;
+      padding: 28px 30px;
+      border-radius: 17px 17px 0 0;
+      background: linear-gradient(118deg, var(--green) 0%, var(--green-dark) 100%);
+      color: #fff;
+    }
+    .search-hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 18px; }
+    .hero-eyebrow, .section-kicker { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: #c8ebd9; margin-bottom: 6px; }
+    .section-kicker { color: var(--green); }
+    .search-hero h2, .form-banner h2 { margin: 0 0 6px; font-size: 26px; line-height: 1.25; }
+    .search-hero p, .form-banner p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.88); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .hero-drop { width: 68px; height: 68px; border-radius: 20px; display: grid; place-items: center; font-size: 30px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25); }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat-card { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--border); background: var(--panel); }
+    .stat-card .num { font-size: 28px; font-weight: 700; color: var(--red); line-height: 1.1; }
+    .stat-card .lbl { margin-top: 6px; font-size: 13px; color: var(--muted); }
+    .public-requests { padding: 18px; margin-bottom: 22px; border-radius: 14px; border: 1px solid var(--border); background: #fbfdfc; }
+    .section-heading, .subsection-heading, .dashboard-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .section-heading h2, .subsection-heading h3, .dashboard-heading h2 { margin: 0; font-size: 19px; }
+    .subsection-panel { padding: 18px; margin-bottom: 14px; border-radius: 14px; border: 1px solid var(--border); background: #fff; }
+    .subsection-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--green-soft); font-size: 19px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    label { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 600; color: #4f635b; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #d9e3de;
+      background: #fff;
+      color: var(--text);
+    }
+    .field-help { display: block; margin-top: 5px; font-size: 11.5px; color: var(--muted); }
+    .blood-group-field { grid-column: 1 / -1; margin: 0 0 12px; padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: #f8fbf9; }
+    .blood-group-field legend { padding: 0 6px; font-size: 13px; font-weight: 700; color: var(--green-dark); }
+    .blood-group-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 8px; }
+    .blood-group-option {
+      min-height: 46px;
+      border-radius: 11px;
+      border: 1px solid #f0d7d1;
+      background: #fff8f7;
+      color: var(--red-dark);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .blood-group-option.selected { background: var(--red); border-color: var(--red); color: #fff; }
+    .search-filters { padding: 12px; margin-bottom: 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--panel-2); }
     .list { display: flex; flex-direction: column; gap: 10px; }
     .item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 16px;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      background: #fff;
-      transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
-    }
-    .item:hover { transform: translateY(-1px); border-color: #f1c4c8; box-shadow: 0 7px 20px rgba(58,45,48,.06); }
-    .pill { display: inline-block; margin-left: 5px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-    .pill-red { background: #fff0f1; color: #a9162a; }
-    .pill-green { background: #eaf8ef; color: #137a43; }
-    .pill-amber { background: #fff7df; color: #8c5c00; }
-    .pill-blue { background: #edf4ff; color: #285db5; }
-    .msg { min-height: 18px; margin-top: 10px; font-size: 13px; }
-    .msg.err { color: #b42335; }
-    .msg.ok { color: #138a52; }
-
-    .modal-backdrop {
-      position: fixed;
-      z-index: 100;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow-y: auto;
-      padding: 18px;
-      background: rgba(24,28,42,.62);
-      backdrop-filter: blur(5px);
-    }
-    .modal {
-      width: 100%;
-      max-width: 430px;
-      max-height: calc(100vh - 36px);
-      overflow-y: auto;
-      padding: 28px;
-      border: 1px solid rgba(255,255,255,.7);
-      border-radius: 22px;
-      background: var(--panel);
-      box-shadow: 0 24px 80px rgba(14,18,32,.24);
-      text-align: center;
-    }
-    .modal img { width: 68px; height: 68px; padding: 2px; border: 2px solid var(--red); border-radius: 20px; background: #fff; object-fit: cover; }
-    .modal .field { margin-top: 12px; text-align: left; }
-    .auth-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: 12px 0; }
-    .auth-tab { padding: 9px 8px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--muted); cursor: pointer; font-weight: 700; }
-    .auth-tab.active { border-color: #f5cbd0; background: var(--red-soft); color: var(--red-dark); }
-    .auth-divider { height: 1px; margin: 14px 0 9px; background: var(--border); }
-    .overlay { position: fixed; z-index: 35; inset: 0; display: none; background: rgba(20,24,36,.48); }
-    .overlay.show { display: block; }
-    .search-hero {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 18px;
-      margin: -24px -24px 22px;
-      padding: 25px 26px;
-      border-radius: 18px 18px 0 0;
-      background: radial-gradient(circle at 85% 20%, rgba(255,255,255,.17), transparent 11rem), linear-gradient(115deg,#db3044,#a9142b);
-      color: #fff;
-    }
-    .search-hero h2 { margin: 0 0 4px; color: #fff; font-size: 22px; }
-    .search-hero p { margin: 0; color: rgba(255,255,255,.86); font-size: 13px; }
-    .hero-drop { display: grid; width: 64px; height: 64px; place-items: center; border: 1px solid rgba(255,255,255,.25); border-radius: 20px; background: rgba(255,255,255,.14); font-size: 29px; }
-    .donor-card-left { display: flex; min-width: 0; align-items: center; gap: 12px; }
-    .donor-avatar { display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; border: 1px solid #ffd8dc; border-radius: 14px; background: linear-gradient(145deg,#fff1f2,#ffe1e4); color: var(--red); font-size: 18px; font-weight: 700; }
-    .donor-info { min-width: 0; }
-    .donor-meta { margin-top: 4px; color: var(--muted); font-size: 12px; }
-    .search-filters { margin-bottom: 14px; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel-2); }
-
-    @media (max-width: 1050px) {
-      .main { padding-right: 22px; padding-left: 22px; }
-      .stats { gap: 10px; }
-      .stat-card { padding: 16px; }
-    }
-    @media (max-width: 900px) {
-      .sidebar { transform: translateX(-105%); transition: transform .22s ease; }
-      .sidebar.open { transform: translateX(0); }
-      .main { margin-left: 0; padding: 18px 18px 36px; }
-      .menu-toggle { display: inline-flex; }
-      .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    }
-    @media (max-width: 640px) {
-      .main { padding: 12px 12px 28px; }
-      .topbar { margin-bottom: 12px; padding: 12px; border-radius: 14px; }
-      .topbar h1 { font-size: 18px; }
-      .topbar p { font-size: 11px; }
-      .top-actions { gap: 5px; }
-      .top-actions .btn { padding: 8px 10px; font-size: 12px; }
-      .stats { gap: 9px; margin-bottom: 12px; }
-      .stat-card { padding: 14px; border-radius: 13px; }
-      .stat-card .num { font-size: 27px; }
-      .stat-card .lbl { font-size: 12px; }
-      .card { padding: 17px; border-radius: 15px; }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 11px; }
-      .search-hero { margin: -17px -17px 18px; padding: 20px 17px; }
-      .search-hero h2 { font-size: 19px; }
-      .hero-drop { width: 50px; height: 50px; border-radius: 16px; font-size: 23px; }
-      .item { padding: 12px; }
-      .modal { padding: 22px 18px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
-  </style>
-  <style id="portal-redesign">
-    :root {
-      --bg: #f4f6f8;
-      --sidebar: #fcfcfd;
-      --panel: #ffffff;
-      --panel-2: #f7f8fa;
-      --border: #e8eaee;
-      --text: #20242d;
-      --muted: #717886;
-      --red: #dc2f44;
-      --red-dark: #a91d31;
-      --red-soft: #fff1f3;
-      --green: #18875a;
-      --shadow: 0 12px 34px rgba(31, 35, 48, .065);
-    }
-
-    body {
-      background:
-        radial-gradient(circle at 82% 6%, rgba(220, 47, 68, .07), transparent 24rem),
-        linear-gradient(180deg, #fafbfc 0, var(--bg) 260px);
-    }
-
-    .sidebar {
-      width: 252px;
-      padding: 18px 14px;
-      border-right: 1px solid #eceef2;
-      background: rgba(255,255,255,.96);
-      box-shadow: 12px 0 38px rgba(31,35,48,.025);
-      backdrop-filter: blur(18px);
-    }
-
-    .side-brand {
-      margin: 0 2px 8px;
-      padding: 6px 7px 16px;
-    }
-
-    .side-brand img {
-      width: 50px;
-      height: 50px;
-      border: 0;
-      border-radius: 14px;
-      box-shadow: 0 8px 22px rgba(220,47,68,.13);
-    }
-
-    .side-brand .title { font-size: 14px; }
-    .side-brand .sub { color: #9297a2; }
-    .side-section {
-      margin-top: 3px;
-      padding: 10px 12px 4px;
-      color: #a2a7b1;
-      font-size: 10px;
-    }
-
-    .nav-btn {
-      min-height: 46px;
-      border-radius: 11px;
-      color: #606775;
-      font-size: 13.5px;
-      transition: all .18s ease;
-    }
-
-    .nav-btn:hover {
-      background: #f8f9fb;
-      color: var(--red-dark);
-      transform: translateX(2px);
-    }
-
-    .nav-btn.active {
-      border: 1px solid #f2d2d7;
-      background: linear-gradient(100deg, #fff1f3 0%, #fff8f9 100%);
-      color: var(--red-dark);
-      box-shadow: 0 7px 18px rgba(220,47,68,.055);
-    }
-
-    .side-footer { padding-top: 12px; }
-    .main {
-      max-width: 1480px;
-      margin-left: 252px;
-      padding: 22px 30px 44px;
-    }
-
-    .topbar {
-      min-height: 70px;
-      margin-bottom: 16px;
-      padding: 11px 13px 11px 17px;
-      border: 1px solid rgba(232,234,238,.92);
-      border-radius: 15px;
-      background: rgba(255,255,255,.88);
-      box-shadow: 0 8px 28px rgba(31,35,48,.045);
-    }
-
-    .topbar h1 { font-size: 19px; letter-spacing: -.01em; }
-    .topbar p { color: #969ba5; }
-    .top-actions .btn { min-height: 40px; border-radius: 9px; }
-
-    .stats { gap: 12px; margin-bottom: 16px; }
-    .stat-card {
-      min-height: 112px;
-      border-radius: 14px;
-      background:
-        linear-gradient(135deg, rgba(255,255,255,.98), rgba(255,255,255,.92)),
-        var(--panel);
-      box-shadow: 0 9px 26px rgba(31,35,48,.052);
-    }
-    .stat-card::after {
-      right: -22px;
-      bottom: -34px;
-      width: 92px;
-      height: 92px;
-      background: #fff3f4;
-      opacity: .9;
-    }
-    .stat-card .num { font-size: 30px; }
-    .stat-card .lbl { color: #898f9b; }
-
-    .card {
-      margin-bottom: 16px;
-      padding: 20px;
-      border: 1px solid #e9ebef;
-      border-radius: 16px;
-      box-shadow: 0 10px 32px rgba(31,35,48,.055);
-    }
-    .card h2 { font-size: 18px; }
-
-    .search-hero {
-      position: relative;
-      overflow: hidden;
-      margin: -20px -20px 18px;
-      min-height: 138px;
-      border-radius: 15px 15px 0 0;
-      background:
-        radial-gradient(circle at 92% 34%, rgba(255,255,255,.18) 0 42px, transparent 43px),
-        linear-gradient(115deg, #d92d43 0%, #bd1f34 100%);
-    }
-    .search-hero::after {
-      position: absolute;
-      right: 110px;
-      bottom: -62px;
-      width: 150px;
-      height: 150px;
-      border: 28px solid rgba(255,255,255,.045);
-      border-radius: 50%;
-      content: "";
-    }
-    .search-hero h2 { font-size: 24px; letter-spacing: -.02em; }
-    .search-hero p { font-size: 13px; }
-    .hero-drop {
-      z-index: 1;
-      width: 68px;
-      height: 68px;
-      border: 1px solid rgba(255,255,255,.25);
-      border-radius: 18px;
-      background: rgba(255,255,255,.13);
-      box-shadow: inset 0 1px rgba(255,255,255,.12);
-    }
-
-    .search-filters {
-      padding: 10px;
-      border: 1px solid #eceef2;
-      border-radius: 12px;
-      background: #fafafb;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-    input, select, textarea {
-      min-height: 44px;
-      border: 1px solid #e2e4e9;
-      border-radius: 9px;
-      background: #fff;
-      box-shadow: 0 1px 2px rgba(31,35,48,.02);
-    }
-    input:focus, select:focus, textarea:focus {
-      border-color: #e59aa4;
-      box-shadow: 0 0 0 3px rgba(220,47,68,.07);
-    }
-
-    .item {
-      min-height: 74px;
-      border: 1px solid #ebedf1;
-      border-radius: 12px;
-      background: #fff;
-    }
-    .item:hover {
-      border-color: #edccd1;
-      box-shadow: 0 9px 24px rgba(31,35,48,.065);
-    }
-    .donor-avatar {
-      width: 46px;
-      height: 46px;
-      border: 0;
-      border-radius: 12px;
-      background: #fff0f2;
-      color: var(--red);
-    }
-    .donor-meta { color: #9297a3; }
-    .pill { padding: 3px 9px; border-radius: 7px; }
-    .pill-red { background: #fff0f2; color: #b72538; }
-    .pill-green { background: #edf8f2; color: #187b55; }
-    .pill-amber { background: #fff7e8; color: #96691d; }
-    .pill-blue { background: #edf3fc; color: #4771ad; }
-
-    .btn {
-      min-height: 40px;
-      border-radius: 9px;
-      font-size: 13.5px;
-      box-shadow: none;
-    }
-    .btn-red {
-      background: linear-gradient(135deg, #e23b4e, #c9253a);
-      box-shadow: 0 7px 16px rgba(201,37,58,.13);
-    }
-    .btn-outline {
-      border: 1px solid #e5e7ec;
-      color: #626976;
-    }
-
-    .modal-backdrop {
-      background: rgba(23,26,34,.64);
-      backdrop-filter: blur(8px);
-    }
-    .modal {
-      max-width: 420px;
-      padding: 25px;
-      border: 1px solid rgba(255,255,255,.72);
-      border-radius: 18px;
-      box-shadow: 0 28px 90px rgba(14,18,32,.28);
-    }
-    .modal img {
-      width: 72px;
-      height: 72px;
-      border: 0;
-      border-radius: 18px;
-      box-shadow: 0 10px 28px rgba(220,47,68,.12);
-    }
-    .auth-tab {
-      min-height: 42px;
-      border-radius: 9px;
-    }
-    .auth-tab.active {
-      border-color: #efccd1;
-      background: #fff2f4;
-    }
-
-    #profId {
-      display: inline-block;
-      margin-right: 4px;
-      padding: 3px 8px;
-      border-radius: 7px;
-      background: #343947;
-    }
-
-    .safety-notice {
-      display: flex;
-      gap: 12px;
-      margin: 18px 0;
-      padding: 14px 16px;
-      border: 1px solid #f1d59d;
-      border-radius: 12px;
-      background: #fff9eb;
-      color: #664a17;
-      font-size: 13px;
-      line-height: 1.65;
-    }
-    .safety-notice[hidden] { display: none; }
-    .safety-notice-icon { font-size: 20px; line-height: 1.2; }
-    .safety-notice a, .donation-warning a { color: #8c4d12; font-weight: 700; }
-    .donation-warning { text-align: left; }
-    .donation-warning h2 { margin: 0 0 10px; color: #9c3d17; }
-    .donation-warning p { color: #555b66; line-height: 1.7; }
-    .donation-warning .btn { width: 100%; margin-top: 8px; }
-    #refreshBtn { min-width: 104px; }
-    #refreshBtn .refresh-icon {
-      display: inline-block;
-      transform-origin: center;
-    }
-    #refreshBtn.is-refreshing .refresh-icon {
-      animation: refresh-spin .8s linear infinite;
-    }
-    #donorList { transition: opacity .2s ease; }
-    #donorList.is-refreshing { opacity: .58; }
-    @keyframes refresh-spin { to { transform: rotate(360deg); } }
-
-    @media (max-width: 900px) {
-      .sidebar { width: 252px; }
-      .main { margin-left: 0; padding: 16px 16px 34px; }
-      .topbar { border-radius: 13px; }
-      .search-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 640px) {
-      .main { padding: 10px 10px 24px; }
-      .search-filters { grid-template-columns: 1fr; }
-      .topbar { min-height: 62px; margin-bottom: 10px; }
-      .stats { gap: 8px; }
-      .stat-card { min-height: 96px; border-radius: 12px; }
-      .stat-card .num { font-size: 25px; }
-      .card { padding: 14px; border-radius: 13px; }
-      .search-hero { margin: -14px -14px 16px; min-height: 124px; padding: 18px 16px; }
-      .search-hero h2 { font-size: 19px; }
-      .hero-drop { width: 52px; height: 52px; border-radius: 14px; font-size: 22px; }
-      .search-filters { padding: 8px; }
-      .item { align-items: flex-start; }
-      .item > div:last-child { flex-shrink: 0; }
-      .modal { max-height: calc(100vh - 24px); padding: 20px 16px; border-radius: 16px; }
-      .modal img { width: 62px; height: 62px; }
-    }
-  </style>
-  <style id="reference-inspired-layout">
-    :root {
-      --bg: #f3f8f6;
-      --sidebar: #fff;
-      --panel: #fff;
-      --panel-2: #f6faf8;
-      --border: #e4ece8;
-      --text: #18352d;
-      --muted: #71847c;
-      --green: #096347;
-      --green-dark: #07573d;
-      --green-soft: #e8f4ed;
-      --red: #e00000;
-      --red-dark: #b00000;
-      --red-soft: #fff0f0;
-      --shadow: 0 10px 30px rgba(16, 73, 54, .07);
-    }
-
-    body {
-      background:
-        radial-gradient(circle at 84% 5%, rgba(20,131,92,.08), transparent 25rem),
-        linear-gradient(180deg, #f8fbf9 0, var(--bg) 360px);
-    }
-
-    .sidebar {
-      position: sticky;
-      z-index: 40;
-      inset: auto;
-      top: 0;
-      display: flex;
-      width: 100%;
-      min-height: 74px;
-      flex-direction: row;
-      align-items: center;
-      gap: 8px;
-      overflow: visible;
-      padding: 10px clamp(16px, 5vw, 64px);
-      border: 0;
-      border-bottom: 1px solid rgba(226,236,231,.95);
-      border-radius: 0;
-      background: rgba(255,255,255,.94);
-      box-shadow: 0 5px 22px rgba(16,73,54,.045);
-      backdrop-filter: blur(16px);
-    }
-
-    .side-brand {
-      flex: 0 0 auto;
-      margin: 0 18px 0 0;
-      padding: 0;
-      border: 0;
-    }
-
-    .side-brand img { border-radius: 14px; }
-    .side-brand .title { color: var(--green-dark); }
-    .side-brand .sub { color: #82938c; }
-    .side-section { display: none; }
-
-    .nav-btn {
-      width: auto;
-      min-height: 42px;
-      justify-content: center;
-      padding: 8px 12px;
-      border-radius: 10px;
-      color: #53675f;
-      font-size: 13px;
-      white-space: nowrap;
-    }
-
-    .nav-btn:hover { background: #eff8f4; color: var(--green-dark); }
-    .nav-btn.active {
-      border-color: #d7eee3;
-      background: var(--green-soft);
-      color: var(--green-dark);
-      box-shadow: none;
-    }
-
-    .side-footer {
-      flex-direction: row;
-      margin: 0 0 0 auto;
-      padding: 0;
-      border: 0;
-    }
-
-    .side-footer .btn { min-height: 40px; }
-    .bottom-nav { display: none; }
-    .main { max-width: 1180px; margin: 0 auto; padding: 24px 28px 56px; }
-    .topbar {
-      min-height: 60px;
-      margin-bottom: 16px;
-      padding: 7px 2px;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-      backdrop-filter: none;
-    }
-
-    .topbar h1 { color: var(--green-dark); font-size: 18px; }
-    .topbar p { color: #82938c; }
-    .top-actions .btn { min-height: 38px; }
-    .mobile-brand { display: none; }
-    .menu-toggle { border-color: var(--border); background: #fff; color: var(--green-dark); }
-    .card { border-color: #e5eee9; border-radius: 18px; }
-    .search-hero {
-      position: relative;
-      overflow: hidden;
-      min-height: 230px;
-      grid-template-columns: 1fr auto;
-      margin: -20px -20px 20px;
-      padding: 32px 34px;
-      border-radius: 17px 17px 0 0;
-      background:
-        radial-gradient(circle at 92% 18%, rgba(255,255,255,.13) 0 78px, transparent 79px),
-        linear-gradient(118deg, var(--green) 0%, var(--green-dark) 100%);
-    }
-    .btn-red { background: linear-gradient(135deg, #e00000, var(--red-dark)); }
-    .btn-green { background: var(--green); }
-    .btn-blue { background: var(--green-dark); }
-    .nav-btn.active { border-color: #d3e8dd; background: var(--green-soft); color: var(--green-dark); }
-    .stat-card .num { color: var(--red); }
-    .blood-group-option.selected { border-color: var(--red); background: var(--red); }
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
-      outline-color: rgba(224,0,0,.32);
-    }
-    .inline-field-action { display: flex; align-items: stretch; gap: 7px; }
-    .inline-field-action input { min-width: 0; flex: 1 1 auto; }
-    .inline-field-action .btn { flex: 0 0 auto; white-space: nowrap; }
-    .privacy-fieldset {
-      display: grid;
-      gap: 9px;
-      margin: 14px 0 0;
-      padding: 13px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #fbfdfc;
-    }
-    .privacy-fieldset legend { padding: 0 6px; color: var(--green-dark); font-size: 13px; font-weight: 700; }
-    .privacy-fieldset label { display: flex; align-items: flex-start; gap: 9px; margin: 0; font-size: 13px; }
-    .privacy-fieldset input[type="checkbox"] { width: 18px; min-height: 18px; flex: 0 0 auto; margin: 2px 0 0; accent-color: var(--green); }
-    .quantity-control { display: flex; max-width: 190px; align-items: center; gap: 9px; }
-    .quantity-control button { width: 42px; min-height: 42px; border: 1px solid var(--border); border-radius: 50%; background: var(--green-soft); color: var(--green-dark); font-size: 22px; font-weight: 700; }
-    .quantity-control input { min-width: 55px; text-align: center; }
-    .donor-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .modal-close {
-      float: right;
-      width: 36px;
-      min-height: 36px;
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      background: #fff;
-      color: var(--green-dark);
-      font-size: 23px;
-      line-height: 1;
-    }
-    .donor-detail-modal { text-align: left; }
-    .donor-detail-modal h2 { margin: 14px 0 6px; color: var(--green-dark); }
-    .donor-detail-modal p { margin: 8px 0; color: var(--muted); }
-    .status-success { color: var(--green-dark); font-weight: 700; }
-
-    .search-hero::after {
-      position: absolute;
-      right: 135px;
-      bottom: -96px;
-      width: 220px;
-      height: 220px;
-      border: 34px solid rgba(255,255,255,.045);
-      border-radius: 50%;
-      content: "";
-    }
-
-    .search-hero > div:first-child { position: relative; z-index: 1; max-width: 660px; }
-    .hero-eyebrow, .section-kicker {
-      display: inline-block;
-      margin-bottom: 8px;
-      color: #c8ebd9;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .03em;
-    }
-
-    .search-hero h2 { max-width: 620px; margin: 0 0 8px; font-size: clamp(24px, 3vw, 34px); line-height: 1.25; }
-    .search-hero p { max-width: 560px; font-size: 14px; line-height: 1.7; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
-    .search-hero .btn { min-height: 43px; padding: 9px 16px; }
-    .btn-white { background: #fff; color: var(--green-dark); }
-    .btn-glass { border-color: rgba(255,255,255,.48); background: rgba(255,255,255,.09); color: #fff; }
-    .btn-glass:hover { background: rgba(255,255,255,.17); }
-    .hero-drop { z-index: 1; width: 74px; height: 74px; border-radius: 22px; background: rgba(255,255,255,.12); }
-    .form-banner {
-      position: relative;
-      overflow: hidden;
-      margin: -20px -20px 20px;
-      padding: 23px 24px;
-      border-radius: 17px 17px 0 0;
-      background:
-        radial-gradient(circle at 92% 18%, rgba(255,255,255,.13) 0 70px, transparent 71px),
-        linear-gradient(118deg, var(--green) 0%, var(--green-dark) 100%);
-      color: #fff;
-    }
-
-    .form-banner .hero-eyebrow { margin-bottom: 4px; }
-    .form-banner h2 { margin: 0 0 4px; color: #fff; font-size: 23px; }
-    .form-banner p { max-width: 650px; margin: 0; color: rgba(255,255,255,.83); font-size: 13px; line-height: 1.6; }
-    .blood-group-field { min-width: 0; grid-column: 1 / -1; margin: 0; padding: 0; border: 0; }
-    .blood-group-field legend { margin-bottom: 7px; color: #667085; font-size: 13px; font-weight: 600; }
-    .blood-group-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
-    .donor-search-group {
-      margin: 0 0 12px;
-      padding: 12px;
-      border: 1px solid #e8eee9;
-      border-radius: 14px;
-      background: #f8fbf9;
-    }
-    .donor-search-group legend {
-      margin: 0 0 8px;
-      color: var(--green-dark);
-      font-size: 14px;
-    }
-    .donor-search-group .blood-group-grid {
-      grid-template-columns: repeat(9, minmax(56px, 1fr));
-    }
-    .donor-search-group .blood-group-option {
-      min-height: 48px;
-    }
-    .donor-search-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
       flex-wrap: wrap;
-      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: #fff;
     }
-    .contact-results {
-      margin: 0 0 14px;
-      padding: 14px;
-      border: 1px solid #dcefe5;
-      border-radius: 14px;
-      background: #f5fbf7;
-    }
-    .contact-results h3 { margin: 0 0 10px; color: var(--green-dark); font-size: 15px; }
-    .contact-results .item { margin-top: 8px; }
-    .contact-hint { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
-   .request-tracker { margin-top: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
-    .request-tracker summary { color: var(--green-dark); cursor: pointer; font-weight: 700; }
-    .request-tracker p { margin: 8px 0; color: var(--muted); font-size: 12px; }
-    .request-tracker .grid-2 { margin: 10px 0; }
-    .request-timeline { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
-    .request-timeline li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; border-left: 3px solid var(--green); border-radius: 7px; background: #f5faf7; }
-    .request-timeline time { color: var(--muted); font-size: 11px; text-align: right; }
-    .donor-request-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-    .blood-group-option {
-      min-height: 50px;
-      border: 1px solid #f0d7d1;
-      border-radius: 12px;
-      background: #fff8f7;
-      color: var(--red-dark);
-      cursor: pointer;
-      font-size: 16px;
-      font-weight: 700;
-      transition: border-color .16s ease, background .16s ease, transform .16s ease;
-    }
-
-    .blood-group-option:hover { transform: translateY(-1px); border-color: #e7aaa5; }
-    .blood-group-option.selected { border-color: var(--red); background: var(--red); color: #fff; }
-    .field-help { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.5; }
-    .stats { gap: 12px; margin: 0 0 22px; }
-    .stat-card { min-height: 92px; padding: 16px 18px; border-color: #e5eee9; border-radius: 13px; box-shadow: 0 5px 18px rgba(16,73,54,.04); }
-    .stat-card::after { background: var(--green-soft); }
-    .stat-card .num { color: var(--red); font-size: 27px; }
-    .stat-card .lbl { color: #7d8d86; }
-    .public-requests { margin: 0 0 24px; padding: 18px; border: 1px solid #e8eee9; border-radius: 14px; background: #fbfdfc; }
-    .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
-    .section-heading h2 { margin: 0; color: var(--text); font-size: 19px; }
-    .section-kicker { margin-bottom: 2px; color: var(--green); font-size: 11px; }
-    .request-card { border-color: #e8eee9; background: #fff; }
-    .request-card .request-group { color: var(--red-dark); font-size: 17px; font-weight: 700; }
-    .request-meta { margin-top: 5px; color: var(--muted); font-size: 12px; }
-    .request-empty { padding: 17px; border: 1px dashed #dce8e1; border-radius: 11px; color: var(--muted); text-align: center; }
-    .request-empty button { margin-left: 5px; border: 0; background: none; color: var(--green-dark); cursor: pointer; font-weight: 700; }
-    .subsection-panel { margin-bottom: 15px; padding: 18px; border: 1px solid #e6eee9; border-radius: 14px; background: #fff; }
-    .subsection-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-    .subsection-heading h3 { margin: 0; color: var(--text); font-size: 17px; }
-    .subsection-heading .section-kicker { margin-bottom: 2px; }
-    .subsection-icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border-radius: 13px; background: var(--green-soft); font-size: 19px; }
-    .profile-identity { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding: 14px 16px; border: 1px solid #dcefe5; border-radius: 13px; background: #f2faf6; }
-    .identity-label { display: block; margin-bottom: 4px; color: #71847c; font-size: 11px; font-weight: 700; }
+    .donor-card-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .donor-avatar { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--red-soft); color: var(--red); font-weight: 700; flex: 0 0 auto; }
+    .donor-meta, .request-meta, .contact-hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .donor-detail-actions, .donor-request-actions, .profile-actions, .profile-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-left: 4px; }
+    .pill-red { background: var(--red-soft); color: var(--red-dark); }
+    .pill-green { background: var(--green-soft); color: var(--green-dark); }
+    .pill-amber { background: #fff7e8; color: var(--amber); }
+    .pill-blue { background: #edf4ff; color: var(--blue); }
+    .privacy-fieldset { display: grid; gap: 8px; margin-top: 14px; padding: 13px; border-radius: 12px; border: 1px solid var(--border); background: #fbfdfc; }
+    .privacy-fieldset legend { padding: 0 6px; font-size: 13px; font-weight: 700; color: var(--green-dark); }
+    .privacy-fieldset label { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 13px; }
+    .privacy-fieldset input[type="checkbox"] { width: 18px; min-height: 18px; margin: 2px 0 0; accent-color: var(--green); }
+    .quantity-control { display: flex; align-items: center; gap: 8px; max-width: 190px; }
+    .quantity-control button { width: 42px; min-height: 42px; border-radius: 50%; border: 1px solid var(--border); background: var(--green-soft); color: var(--green-dark); font-size: 20px; font-weight: 700; cursor: pointer; }
+    .profile-identity { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 16px; margin-bottom: 16px; border-radius: 13px; border: 1px solid #dcefe5; background: #f2faf6; }
     #profId { display: inline-block; padding: 4px 9px; border-radius: 7px; background: var(--green-dark); color: #fff; font-size: 14px; }
-    .profile-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
-    .profile-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
-    .profile-actions .btn { min-height: 36px; padding: 7px 10px; font-size: 12px; }
-    .dashboard-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 17px; padding-bottom: 15px; border-bottom: 1px solid #e8eee9; }
-    .dashboard-heading h2 { margin: 0; color: var(--green-dark); font-size: 22px; }
-    .dashboard-heading p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
-    .admin-panel-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
-    .admin-panel-grid .subsection-panel { min-width: 0; margin: 0; }
-    .empty-state { padding: 24px; border: 1px dashed #d9e8e0; border-radius: 13px; color: var(--muted); text-align: center; }
-    #auditLogList .item { border-left: 3px solid #b8dfcb; }
-    #adminRequestList .item, #adminDonorList .item { align-items: flex-start; }
-    .search-filters { border-color: #e6eee9; background: #f8fbf9; }
-    .item { border-color: #e8eee9; }
-    .btn-green { background: var(--green); }
-    .btn-red { background: linear-gradient(135deg, #e00000, var(--red-dark)); }
-    .btn-outline { border-color: #dce8e1; color: #4f685d; }
-
+    .safety-notice { display: flex; gap: 12px; padding: 14px 16px; margin: 16px 0; border-radius: 12px; border: 1px solid #f1d59d; background: #fff9eb; color: #664a17; font-size: 13px; }
+    .request-tracker { margin-top: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: #fff; }
+    .request-timeline { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+    .request-timeline li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; border-left: 3px solid var(--green); border-radius: 7px; background: #f5faf7; }
+    .request-empty, .empty-state { padding: 20px; border-radius: 12px; border: 1px dashed #d9e8e0; color: var(--muted); text-align: center; }
+    .msg { min-height: 18px; margin-top: 10px; font-size: 13px; }
+    .msg.err { color: var(--red-dark); }
+    .msg.ok { color: var(--green-dark); font-weight: 600; }
+    .overlay { position: fixed; inset: 0; z-index: 35; display: none; background: rgba(20, 24, 36, 0.48); }
+    .overlay.show { display: block; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(23, 26, 34, 0.64); backdrop-filter: blur(6px); }
+    .modal { width: 100%; max-width: 430px; max-height: calc(100vh - 36px); overflow-y: auto; padding: 24px; border-radius: 18px; background: var(--panel); text-align: center; }
+    .modal img { width: 70px; height: 70px; border-radius: 18px; object-fit: cover; }
+    .modal .field { margin-top: 12px; text-align: left; }
+    .modal-close { float: right; width: 36px; min-height: 36px; border-radius: 50%; border: 1px solid var(--border); background: #fff; color: var(--green-dark); font-size: 22px; cursor: pointer; }
+    .auth-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+    .auth-tab { min-height: 40px; border-radius: 10px; border: 1px solid var(--border); background: #fff; color: var(--muted); font-weight: 700; cursor: pointer; }
+    .auth-tab.active { background: var(--red-soft); border-color: #efccd1; color: var(--red-dark); }
+    .auth-divider { height: 1px; margin: 14px 0 10px; background: var(--border); }
+    .donor-detail-modal { text-align: left; }
+    .donation-warning { text-align: left; }
+    .bottom-nav { display: none; }
+    #refreshBtn.is-refreshing .refresh-icon { display: inline-block; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
     @media (max-width: 900px) {
-      .sidebar {
-        position: fixed;
-        inset: 0 auto 0 0;
-        width: 280px;
-        min-height: 0;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 7px;
-        overflow-y: auto;
-        padding: 22px 16px;
-        border: 0;
-        border-right: 1px solid var(--border);
-        border-radius: 0;
-        box-shadow: 8px 0 30px rgba(16,73,54,.12);
-        transform: translateX(-105%);
-        transition: transform .22s ease;
-      }
-
+      .sidebar { transform: translateX(-105%); transition: transform 0.2s ease; }
       .sidebar.open { transform: translateX(0); }
-      .side-brand { margin: 0 0 8px; padding: 4px 5px 17px; border-bottom: 1px solid var(--border); }
-      .side-section { display: block; padding: 10px 11px 3px; color: #8a9b93; }
-      .nav-btn { width: 100%; justify-content: space-between; }
-      .side-footer { margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--border); }
-      .main { padding: 17px 20px 40px; }
-      .admin-panel-grid { grid-template-columns: 1fr; }
+      .main { margin-left: 0; padding: 14px 14px 88px; }
+      .menu-toggle { display: inline-flex; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
     @media (max-width: 640px) {
-      .main { padding: 12px 12px 30px; }
-      .topbar { min-height: 58px; margin-bottom: 10px; }
-      .topbar h1 { font-size: 17px; }
-      .topbar-left { min-width: 0; gap: 8px; }
       .topbar-left > div:not(.mobile-brand) { display: none; }
-      .mobile-brand { display: flex; min-width: 0; align-items: center; gap: 7px; color: var(--green-dark); font-size: 12px; font-weight: 700; white-space: nowrap; }
-      .mobile-brand img { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; }
-      .top-actions { gap: 6px; }
-      .top-actions .btn { min-height: 36px; padding: 7px 10px; font-size: 12px; }
-      .stats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 16px; }
-      .stat-card { min-height: 80px; padding: 12px; }
-      .stat-card .num { font-size: 24px; }
-      .search-hero { min-height: 0; margin: -14px -14px 15px; padding: 22px 17px; }
-      .search-hero h2 { max-width: 330px; font-size: 23px; }
-      .search-hero p { max-width: 320px; font-size: 13px; }
-      .hero-eyebrow { font-size: 11px; }
-      .hero-actions { gap: 7px; margin-top: 15px; }
-      .search-hero .btn { min-height: 40px; padding: 8px 11px; font-size: 12px; }
-      .hero-drop { width: 44px; height: 44px; border-radius: 14px; font-size: 21px; }
-      .form-banner { margin: -14px -14px 16px; padding: 19px 16px; }
-      .form-banner h2 { font-size: 20px; }
-      .blood-group-grid { gap: 7px; }
-      .donor-search-group { overflow-x: auto; padding: 10px; }
-      .donor-search-group .blood-group-grid {
-        grid-template-columns: repeat(9, 58px);
-        width: max-content;
-      }
-      .donor-search-group .blood-group-option { min-height: 44px; }
-      .blood-group-option { min-height: 46px; border-radius: 10px; font-size: 15px; }
-      .public-requests { margin-bottom: 20px; padding: 13px; }
-      .section-heading h2 { font-size: 17px; }
-      .section-heading .btn { min-height: 36px; padding: 7px 10px; font-size: 12px; }
-      .section-heading { align-items: flex-end; }
-      .donor-search-actions { width: 100%; justify-content: space-between; gap: 8px; }
-      .donor-search-actions .btn { min-height: 36px; padding: 7px 9px; font-size: 12px; }
-      .request-card { align-items: flex-start; }
-      .request-card .btn { flex: 0 0 auto; }
-      .subsection-panel { margin-bottom: 12px; padding: 13px; }
-      .subsection-heading h3 { font-size: 16px; }
-      .profile-identity { align-items: flex-start; flex-direction: column; padding: 12px; }
-      .profile-actions, .profile-tags { justify-content: flex-start; }
-      .dashboard-heading { align-items: flex-start; flex-direction: column; }
-      .dashboard-heading h2 { font-size: 20px; }
-      #adminRequestList .item, #adminDonorList .item { flex-direction: column; }
-      #adminRequestList .item > div:last-child, #adminDonorList .item > div:last-child { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
-      #adminRequestList .item > div:last-child .btn, #adminDonorList .item > div:last-child .btn { flex: 1 1 auto; }
-      .main { padding-bottom: 94px; }
+      .mobile-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--green-dark); font-size: 13px; }
+      .mobile-brand img { width: 30px; height: 30px; border-radius: 9px; object-fit: cover; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .search-hero { grid-template-columns: 1fr; }
       .bottom-nav {
         position: fixed;
+        inset: auto 0 0 0;
         z-index: 45;
-        right: 0;
-        bottom: 0;
-        left: 0;
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 2px;
-        padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        background: rgba(255, 255, 255, 0.97);
         border-top: 1px solid var(--border);
-        background: rgba(255,255,255,.97);
-        box-shadow: 0 -7px 24px rgba(6,78,59,.08);
-        backdrop-filter: blur(14px);
       }
-      .bottom-nav-btn {
-        display: flex;
-        min-width: 0;
-        min-height: 48px;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 1px;
-        padding: 4px 2px;
-        border: 0;
-        border-radius: 10px;
-        background: transparent;
-        color: #78877f;
-        font-size: 10px;
-        font-weight: 600;
-      }
-      .bottom-nav-btn .bottom-icon { font-size: 18px; line-height: 1.1; }
+      .bottom-nav-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-size: 10px; font-weight: 600; cursor: pointer; }
       .bottom-nav-btn.active { background: var(--green-soft); color: var(--green-dark); }
-      .inline-field-action { flex-wrap: wrap; }
-      .inline-field-action .btn { flex: 1 0 100%; }
-      .bottom-nav-btn.request-primary .bottom-icon {
-        display: grid;
-        width: 34px;
-        height: 34px;
-        place-items: center;
-        margin-top: -13px;
-        border: 3px solid #fff;
-        border-radius: 50%;
-        background: var(--green);
-        color: #fff;
-        box-shadow: 0 3px 10px rgba(6,78,59,.22);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .sidebar { transition: none; }
-      #refreshBtn.is-refreshing .refresh-icon { animation: none; }
-    }
-  </style>
-  <style id="admin-layout-fix">
-    .sidebar {
-      position: fixed;
-      inset: 0 auto 0 0;
-      z-index: 40;
-      width: 252px;
-      min-height: 100vh;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 7px;
-      overflow-y: auto;
-      padding: 18px 14px;
-      border-right: 1px solid #e4ece8;
-      border-bottom: 0;
-      background: #fff;
-      box-shadow: 12px 0 38px rgba(16,73,54,.055);
-    }
-    .side-brand {
-      width: 100%;
-      margin: 0 0 8px;
-      padding: 6px 7px 16px;
-    }
-    .side-section { display: block; }
-    .nav-btn {
-      width: 100%;
-      min-height: 46px;
-      justify-content: space-between;
-      padding: 11px 13px;
-      white-space: normal;
-    }
-    .side-footer {
-      width: 100%;
-      flex-direction: column;
-      margin: auto 0 0;
-      padding-top: 12px;
-      border-top: 1px solid #e4ece8;
-    }
-    .main {
-      max-width: 1180px;
-      margin: 0 0 0 252px;
-      padding: 24px 28px 56px;
-    }
-    .topbar {
-      min-height: 60px;
-      margin-bottom: 16px;
-      padding: 11px 13px 11px 17px;
-      border: 1px solid #e4ece8;
-      border-radius: 14px;
-      background: rgba(255,255,255,.94);
-      box-shadow: 0 8px 28px rgba(16,73,54,.045);
-    }
-    .staff-identity {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 2px 2px 9px;
-      padding: 12px;
-      border: 1px solid #dbeae3;
-      border-radius: 12px;
-      background: linear-gradient(135deg,#f3faf6,#edf7f1);
-    }
-    .staff-identity > div:last-child {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-    .staff-identity strong {
-      max-width: 155px;
-      overflow: hidden;
-      color: #18352d;
-      font-size: 13px;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .staff-identity span {
-      margin-top: 2px;
-      color: #71847c;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .staff-avatar {
-      display: grid;
-      width: 38px;
-      height: 38px;
-      flex: 0 0 38px;
-      place-items: center;
-      border-radius: 11px;
-      background: #07573d;
-      color: #fff;
-      font-size: 16px;
-      font-weight: 800;
-    }
-    .dashboard-heading {
-      margin-bottom: 18px;
-      padding: 16px 18px;
-      border: 1px solid #dfeae5;
-      border-radius: 14px;
-      background: #fff;
-      box-shadow: 0 8px 24px rgba(16,73,54,.055);
-    }
-    .admin-panel-grid {
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    .admin-panel-grid .subsection-panel {
-      border-radius: 14px;
-      box-shadow: 0 8px 26px rgba(16,73,54,.055);
-    }
-    #adminDonorList .item,
-    #staffManagementList .item,
-    #contributionList .item {
-      align-items: center;
-      border-radius: 12px;
-    }
-    @media (max-width: 900px) {
-      .sidebar {
-        width: 252px;
-        transform: translateX(-105%);
-        transition: transform .22s ease;
-      }
-      .sidebar.open { transform: translateX(0); }
-      .main { margin-left: 0; padding: 17px 20px 40px; }
-    }
-    @media (max-width: 640px) {
-      .main { padding: 12px 12px 30px; }
-      .dashboard-heading { align-items: flex-start; }
-      #adminDonorList .item,
-      #staffManagementList .item,
-      #contributionList .item {
-        align-items: flex-start;
-        flex-direction: column;
-      }
     }
   </style>
 </head>
 <body>
   <div id="sidebarOverlay" class="overlay" onclick="toggleSidebar(false)"></div>
 
-  <!-- Left Sidebar -->
   <aside id="sidebar" class="sidebar">
     <div class="side-brand">
       <img src="logo.jpg" onerror="this.style.display='none'" alt="Logo" />
@@ -1230,34 +343,33 @@
 
     <div id="publicMenuSection" class="side-section">Public Menu</div>
     <button id="navSearchBtn" class="nav-btn active" data-tab="search" onclick="switchTab('search')">
-      <span>🔍 Find a Blood Donor</span>
+      <span>Find a Blood Donor</span>
     </button>
     <button id="navRequestBtn" class="nav-btn" data-tab="request" onclick="switchTab('request')">
-      <span>🩸 Request Blood</span>
+      <span>Request Blood</span>
     </button>
     <button id="navRegisterBtn" class="nav-btn" data-tab="register" onclick="switchTab('register')">
-      <span>➕ Donor Registration</span>
+      <span>Donor Registration</span>
     </button>
 
     <div id="memberSectionLabel" class="side-section hidden">Member Panel</div>
     <button class="nav-btn hidden" id="navProfileBtn" data-tab="profile" onclick="switchTab('profile')">
-      <span>👤 My Profile</span>
+      <span>My Profile</span>
     </button>
 
     <div id="adminSectionLabel" class="side-section hidden">Admin Panel</div>
     <button class="nav-btn hidden" id="navAdminBtn" data-tab="admin" onclick="switchTab('admin')">
-      <span>🛡️ Admin Panel</span>
+      <span>Admin Panel</span>
     </button>
     <button class="nav-btn hidden" id="navAuditBtn" data-tab="audit" onclick="switchTab('audit')">
-      <span>📋 Audit Log</span>
+      <span>Audit Log</span>
     </button>
 
     <div class="side-footer">
-      <button class="btn btn-red" style="width:100%;justify-content:center;" onclick="openLogin()">Change Account</button>
+      <button class="btn btn-red" style="width:100%;" onclick="openLogin()">Change Account</button>
     </div>
   </aside>
 
-  <!-- Main Content -->
   <main class="main">
     <div class="topbar">
       <div class="topbar-left">
@@ -1279,60 +391,64 @@
     </div>
     <div id="appMsg" class="msg hidden" role="status" aria-live="polite"></div>
 
-    <!-- Search -->
     <section id="tab-search" class="card">
       <div class="search-hero">
         <div>
           <span class="hero-eyebrow">Juboshokti Blood Donation • Kishoreganj</span>
-          <h2>তুচ্ছ নয় রক্তদান, বাঁচাতে পারে একটি প্রাণ</h2>
-          <p>রক্তদাতা খুঁজুন, জরুরি আবেদন জানান, কিংবা স্বেচ্ছায় ডোনার হিসেবে নিবন্ধন করুন।</p>
+          <h2>Donate Blood, Save a Life</h2>
+          <p>Search verified donors, submit urgent blood requests, or register as a voluntary donor.</p>
           <div class="hero-actions">
-            <button class="btn btn-white" type="button" onclick="document.getElementById('filterGroup').focus()">রক্তদাতা খুঁজুন</button>
-            <button class="btn btn-glass" type="button" onclick="switchTab('request')">রক্তের আবেদন দিন</button>
-            <button class="btn btn-glass" type="button" onclick="switchTab('register')">ডোনার হোন</button>
+            <button class="btn btn-white" type="button" onclick="document.getElementById('filterGroup').focus()">Find Donors</button>
+            <button class="btn btn-glass" type="button" onclick="switchTab('request')">Request Blood</button>
+            <button class="btn btn-glass" type="button" onclick="switchTab('register')">Become a Donor</button>
           </div>
         </div>
         <div class="hero-drop" aria-hidden="true">🩸</div>
       </div>
+
       <div class="stats">
-        <div class="stat-card"><div class="num" id="statDonors">0</div><div class="lbl">নিবন্ধিত ডোনার</div></div>
-        <div class="stat-card"><div class="num" id="statReady">0</div><div class="lbl">রক্তদানে প্রস্তুত</div></div>
-        <div class="stat-card"><div class="num" id="statPending">0</div><div class="lbl">চলমান রিকোয়েস্ট</div></div>
-        <div class="stat-card"><div class="num" id="statDone">0</div><div class="lbl">সম্পন্ন অনুরোধ</div></div>
+        <div class="stat-card"><div class="num" id="statDonors">0</div><div class="lbl">Registered Donors</div></div>
+        <div class="stat-card"><div class="num" id="statReady">0</div><div class="lbl">Ready to Donate</div></div>
+        <div class="stat-card"><div class="num" id="statPending">0</div><div class="lbl">Active Requests</div></div>
+        <div class="stat-card"><div class="num" id="statDone">0</div><div class="lbl">Fulfilled Requests</div></div>
       </div>
+
       <section class="public-requests" aria-labelledby="publicRequestsHeading">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">জরুরি সহায়তা</span>
-            <h2 id="publicRequestsHeading">রক্তের আবেদন</h2>
+            <span class="section-kicker">Emergency Support</span>
+            <h2 id="publicRequestsHeading">Blood Requests</h2>
           </div>
-          <button class="btn btn-outline" type="button" onclick="switchTab('request')">আবেদন দিন <span aria-hidden="true">→</span></button>
+          <button class="btn btn-outline" type="button" onclick="switchTab('request')">Submit Request →</button>
         </div>
         <div id="publicRequestList" class="list"></div>
         <details class="request-tracker">
-          <summary>আবেদনের অগ্রগতি দেখুন</summary>
-          <p>আবেদন জমার পর পাওয়া আবেদন আইডি দিন।</p>
-          <div><label for="trackRequestId">আবেদন আইডি</label><input id="trackRequestId" type="text" maxlength="32" autocomplete="off" placeholder="REQ-2026-001" /></div>
-          <button class="btn btn-green" type="button" onclick="trackRequest()">অবস্থা দেখুন</button>
+          <summary>Track Request Status</summary>
+          <p class="contact-hint">Enter the request ID received after submission.</p>
+          <div><label for="trackRequestId">Request ID</label><input id="trackRequestId" type="text" maxlength="32" autocomplete="off" placeholder="REQ-2026-001" /></div>
+          <button class="btn btn-green" style="margin-top:8px;" type="button" onclick="trackRequest()">Check Status</button>
           <div id="requestTrackingResult" class="msg" role="status" aria-live="polite"></div>
-          <ol id="requestTrackingTimeline" class="request-timeline hidden" aria-label="আবেদনের অগ্রগতি"></ol>
+          <ol id="requestTrackingTimeline" class="request-timeline hidden" aria-label="Request timeline"></ol>
         </details>
       </section>
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-        <h2 style="margin:0;">কাছের রক্তদাতা খুঁজুন</h2>
+
+      <div class="section-heading">
+        <h2>Find Nearby Donors</h2>
         <div class="donor-search-actions">
-          <button class="btn btn-outline" type="button" onclick="findDonorsInContacts()">ফোন কন্ট্যাক্টে ডোনার খুঁজুন</button>
+          <button class="btn btn-outline" type="button" onclick="findDonorsInContacts()">Find in Contacts</button>
           <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
-            <input type="checkbox" id="verifiedOnly" style="width:auto;" onchange="filterDonors()" /> শুধু ভেরিফায়েড
+            <input type="checkbox" id="verifiedOnly" style="width:auto;" onchange="filterDonors()" /> Verified Only
           </label>
         </div>
       </div>
-      <div id="contactDonorResults" class="contact-results hidden" aria-live="polite"></div>
-      <fieldset class="blood-group-field donor-search-group">
-        <legend>কোন রক্তের গ্রুপ প্রয়োজন?</legend>
+
+      <div id="contactDonorResults" class="public-requests hidden" aria-live="polite"></div>
+
+      <fieldset class="blood-group-field">
+        <legend>Select Blood Group</legend>
         <input id="searchGroup" type="hidden" value="ALL" />
-        <div class="blood-group-grid" role="group" aria-label="রক্তের গ্রুপ নির্বাচন">
-          <button class="blood-group-option selected" type="button" aria-pressed="true" onclick="selectSearchGroup('ALL', this)">সব</button>
+        <div class="blood-group-grid" role="group" aria-label="Blood group filter">
+          <button class="blood-group-option selected" type="button" aria-pressed="true" onclick="selectSearchGroup('ALL', this)">ALL</button>
           <button class="blood-group-option" type="button" aria-pressed="false" onclick="selectSearchGroup('A+', this)">A+</button>
           <button class="blood-group-option" type="button" aria-pressed="false" onclick="selectSearchGroup('A-', this)">A-</button>
           <button class="blood-group-option" type="button" aria-pressed="false" onclick="selectSearchGroup('B+', this)">B+</button>
@@ -1343,34 +459,34 @@
           <button class="blood-group-option" type="button" aria-pressed="false" onclick="selectSearchGroup('AB-', this)">AB-</button>
         </div>
       </fieldset>
+
       <div class="grid-3 search-filters">
         <input id="filterNeededDate" type="hidden" value="" />
         <select id="filterGroup" onchange="syncSearchGroupFromFilter(); filterDonors()">
-          <option value="ALL">সব রক্তের গ্রুপ</option>
+          <option value="ALL">All Blood Groups</option>
           <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
           <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
         </select>
-        <select id="filterDistrict" onchange="filterDonors()"><option value="">সারা বাংলাদেশ</option></select>
-        <input id="filterArea" type="text" placeholder="এলাকা / উপজেলা / থানা" oninput="filterDonors()" />
-        <input id="filterQ" type="text" placeholder="নাম, মোবাইল বা আইডি (JB-202101)..." oninput="filterDonors()" />
+        <select id="filterDistrict" onchange="filterDonors()"><option value="">All Bangladesh</option></select>
+        <input id="filterArea" type="text" placeholder="Area / Upazila / Thana" oninput="filterDonors()" />
+        <input id="filterQ" type="text" placeholder="Name, phone, or ID (JB-202101)..." oninput="filterDonors()" />
       </div>
       <div id="donorList" class="list"></div>
     </section>
 
-    <!-- Request -->
     <section id="tab-request" class="card hidden">
       <div class="form-banner">
-        <span class="hero-eyebrow">জরুরি সহায়তা</span>
-        <h2>রক্তের আবেদন</h2>
-        <p>সঠিক তথ্য দিয়ে আবেদন পাঠান। সমন্বয়কারী যাচাই ও অনুমোদনের পর আবেদনটি ডোনারদের কাছে যাবে।</p>
+        <span class="hero-eyebrow">Emergency Support</span>
+        <h2>Request Blood</h2>
+        <p>Submit accurate details. A coordinator reviews and approves requests before notifying matching donors.</p>
       </div>
       <div class="grid-2">
-        <div><label>রোগীর নাম *</label><input id="reqPatient" type="text" /></div>
-        <div><label>রোগীর সমস্যা / রোগের ধরন *</label><textarea id="reqPatientProblem" rows="3" placeholder="যেমন: অপারেশন, রক্তস্বল্পতা, দুর্ঘটনা"></textarea></div>
+        <div><label>Patient Name *</label><input id="reqPatient" type="text" /></div>
+        <div><label>Patient Problem / Condition *</label><textarea id="reqPatientProblem" rows="3" placeholder="Surgery, anemia, trauma"></textarea></div>
         <fieldset class="blood-group-field">
-          <legend>কোন রক্তের গ্রুপ প্রয়োজন? *</legend>
+          <legend>Required Blood Group *</legend>
           <input id="reqGroup" type="hidden" value="A+" />
-          <div class="blood-group-grid" role="group" aria-label="রক্তের গ্রুপ নির্বাচন">
+          <div class="blood-group-grid" role="group" aria-label="Blood group selection">
             <button class="blood-group-option selected" type="button" aria-pressed="true" onclick="selectBloodGroup('reqGroup', 'A+', this)">A+</button>
             <button class="blood-group-option" type="button" aria-pressed="false" onclick="selectBloodGroup('reqGroup', 'A-', this)">A-</button>
             <button class="blood-group-option" type="button" aria-pressed="false" onclick="selectBloodGroup('reqGroup', 'B+', this)">B+</button>
@@ -1381,60 +497,55 @@
             <button class="blood-group-option" type="button" aria-pressed="false" onclick="selectBloodGroup('reqGroup', 'AB-', this)">AB-</button>
           </div>
         </fieldset>
-        <div><label>জেলা *</label><select id="reqDistrict" required><option value="">জেলা বেছে নিন</option></select></div>
-        <div><label>হাসপাতালের নাম *</label><input id="reqHospital" type="text" /></div>
-        <div><label>যোগাযোগের মোবাইল নম্বর *</label><input id="reqContact" type="text" placeholder="01XXXXXXXXX" /></div>
-        <div><label>রেফারেন্স কারির নাম *</label><input id="reqReferenceName" type="text" required /></div>
-        <div><label>রেফারেন্স কারির মোবাইল নম্বর *</label><input id="reqReferencePhone" type="text" placeholder="01XXXXXXXXX" required /></div>
-        <div><label>হিমোগ্লোবিন (g/dL) — জানা থাকলে</label><input id="reqHemoglobin" type="number" min="0.1" step="0.1" placeholder="যেমন: 8.5" /></div>
+        <div><label>District *</label><select id="reqDistrict" required><option value="">Select district</option></select></div>
+        <div><label>Hospital Name *</label><input id="reqHospital" type="text" /></div>
+        <div><label>Contact Mobile *</label><input id="reqContact" type="text" placeholder="01XXXXXXXXX" /></div>
+        <div><label>Reference Name *</label><input id="reqReferenceName" type="text" required /></div>
+        <div><label>Reference Mobile *</label><input id="reqReferencePhone" type="text" placeholder="01XXXXXXXXX" required /></div>
+        <div><label>Hemoglobin (g/dL)</label><input id="reqHemoglobin" type="number" min="0.1" step="0.1" placeholder="e.g. 8.5" /></div>
         <div>
-          <label>কত ব্যাগ প্রয়োজন *</label>
+          <label>Bags Required *</label>
           <div class="quantity-control">
-            <button type="button" aria-label="এক ব্যাগ কমান" onclick="adjustRequestBags(-1)">−</button>
+            <button type="button" aria-label="Decrease bags" onclick="adjustRequestBags(-1)">-</button>
             <input id="reqBags" type="number" min="1" value="1" required />
-            <button type="button" aria-label="এক ব্যাগ বাড়ান" onclick="adjustRequestBags(1)">+</button>
+            <button type="button" aria-label="Increase bags" onclick="adjustRequestBags(1)">+</button>
           </div>
         </div>
         <div>
-          <label>রক্ত প্রয়োজনের তারিখ *</label>
+          <label>Needed Date *</label>
           <input id="reqDate" type="hidden" required />
           <div class="grid-3" style="gap:8px;">
-            <select id="reqDateDay" aria-label="তারিখের দিন" onchange="syncRequestDate()"><option value="">দিন</option></select>
-            <select id="reqDateMonth" aria-label="তারিখের মাস" onchange="syncRequestDate()"><option value="">মাস</option></select>
-            <select id="reqDateYear" aria-label="তারিখের বছর" onchange="syncRequestDate()"><option value="">বছর</option></select>
+            <select id="reqDateDay" aria-label="Day" onchange="syncRequestDate()"><option value="">Day</option></select>
+            <select id="reqDateMonth" aria-label="Month" onchange="syncRequestDate()"><option value="">Month</option></select>
+            <select id="reqDateYear" aria-label="Year" onchange="syncRequestDate()"><option value="">Year</option></select>
           </div>
         </div>
         <div>
-          <label>জরুরিতার মাত্রা</label>
-          <select id="reqUrgency"><option>জরুরি</option><option>অতি জরুরি</option><option>নির্ধারিত তারিখ</option></select>
+          <label>Urgency</label>
+          <select id="reqUrgency"><option>Urgent</option><option>Critical</option><option>Scheduled</option></select>
         </div>
       </div>
-      <button class="btn btn-red" style="margin-top:14px;" onclick="submitRequest()">রিকোয়েস্ট পাঠান</button>
+      <button class="btn btn-red" style="margin-top:14px;" onclick="submitRequest()">Submit Request</button>
       <div id="reqMsg" class="msg"></div>
-      <div id="requestTrackingReceipt" class="contact-results hidden" role="status" aria-live="polite">
-        <h3>আবেদন ট্র্যাক করার তথ্য</h3>
-        <p>আবেদন আইডি: <strong id="requestCreatedId"></strong></p>
+      <div id="requestTrackingReceipt" class="public-requests hidden" role="status" aria-live="polite">
+        <h3>Request Tracking ID</h3>
+        <p>Tracking ID: <strong id="requestCreatedId"></strong></p>
       </div>
     </section>
 
-    <!-- Register -->
     <section id="tab-register" class="card hidden">
       <div class="form-banner">
-        <span class="hero-eyebrow">স্বেচ্ছায় রক্তদাতা হোন</span>
-        <h2>আপনার তথ্য দিন</h2>
-        <p>একবার নিবন্ধন করুন—প্রয়োজনে রক্তের আবেদনকারীরা আপনাকে খুঁজে পাবেন।</p>
+        <span class="hero-eyebrow">Voluntary Donation</span>
+        <h2>Donor Registration</h2>
+        <p>Register once so patients and coordinators can reach you during emergencies.</p>
       </div>
       <div class="grid-2">
-        <div>
-          <label for="regEmail">ইমেইল (ঐচ্ছিক)</label>
-          <input id="regEmail" type="email" autocomplete="email" />
-          <small class="field-help">ইমেইল দিন, তবে কোনো OTP বা কোড পাঠানো হবে না।</small>
-        </div>
-        <div><label>পূর্ণ নাম *</label><input id="regName" type="text" /></div>
+        <div><label for="regEmail">Email (Optional)</label><input id="regEmail" type="email" autocomplete="email" /></div>
+        <div><label>Full Name *</label><input id="regName" type="text" /></div>
         <fieldset class="blood-group-field">
-          <legend>আপনার রক্তের গ্রুপ *</legend>
+          <legend>Blood Group *</legend>
           <input id="regGroup" type="hidden" value="A+" />
-          <div class="blood-group-grid" role="group" aria-label="রক্তের গ্রুপ নির্বাচন">
+          <div class="blood-group-grid" role="group" aria-label="Blood group selection">
             <button class="blood-group-option selected" type="button" aria-pressed="true" onclick="selectBloodGroup('regGroup', 'A+', this)">A+</button>
             <button class="blood-group-option" type="button" aria-pressed="false" onclick="selectBloodGroup('regGroup', 'A-', this)">A-</button>
             <button class="blood-group-option" type="button" aria-pressed="false" onclick="selectBloodGroup('regGroup', 'B+', this)">B+</button>
@@ -1445,48 +556,41 @@
             <button class="blood-group-option" type="button" aria-pressed="false" onclick="selectBloodGroup('regGroup', 'AB-', this)">AB-</button>
           </div>
         </fieldset>
-        <div><label>মোবাইল নম্বর *</label><input id="regPhone" type="text" placeholder="01XXXXXXXXX" /></div>
-        <div><label>বিকল্প নম্বর</label><input id="regAltPhone" type="text" /></div>
-        <div><label>WhatsApp নম্বর (ঐচ্ছিক)</label><input id="regWhatsApp" type="text" placeholder="01XXXXXXXXX" /></div>
-        <div><label>জেলা *</label><select id="regDistrict" required><option value="">জেলা বেছে নিন</option></select></div>
-        <div><label>উপজেলা / থানা / এলাকা *</label><input id="regArea" type="text" /></div>
-        <div><label>শেষ রক্তদানের তারিখ</label><input id="regLastDate" type="date" /></div>
-        <div>
-          <label for="regBirthDate">জন্মতারিখ (ঐচ্ছিক)</label>
-          <input id="regBirthDate" type="date" />
-          <small class="field-help">শুধু বয়স হিসাবের জন্য ব্যবহার হবে; জন্মতারিখ সংরক্ষণ করা হবে না।</small>
-        </div>
-        <div><label>ওজন (কেজি)</label><input id="regWeight" type="number" /></div>
-        <div><label for="regPassword">পাসওয়ার্ড *</label><input id="regPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" /></div>
-        <div><label for="regPasswordConfirm">পাসওয়ার্ড আবার লিখুন *</label><input id="regPasswordConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" /></div>
+        <div><label>Mobile Number *</label><input id="regPhone" type="text" placeholder="01XXXXXXXXX" /></div>
+        <div><label>Alternate Number</label><input id="regAltPhone" type="text" /></div>
+        <div><label>WhatsApp Number (Optional)</label><input id="regWhatsApp" type="text" placeholder="01XXXXXXXXX" /></div>
+        <div><label>District *</label><select id="regDistrict" required><option value="">Select district</option></select></div>
+        <div><label>Area / Upazila / Thana *</label><input id="regArea" type="text" /></div>
+        <div><label>Last Donation Date</label><input id="regLastDate" type="date" /></div>
+        <div><label for="regBirthDate">Date of Birth (Optional)</label><input id="regBirthDate" type="date" /></div>
+        <div><label>Weight (kg)</label><input id="regWeight" type="number" /></div>
+        <div><label for="regPassword">Password *</label><input id="regPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" /></div>
+        <div><label for="regPasswordConfirm">Confirm Password *</label><input id="regPasswordConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" /></div>
       </div>
       <fieldset class="privacy-fieldset">
-        <legend>যোগাযোগ ও গোপনীয়তা</legend>
-        <label><input id="regAvailableForRequests" type="checkbox" /> রক্তের আবেদন এলে আমার সঙ্গে যোগাযোগ করা যাবে</label>
-        <label><input id="regShowPhone" type="checkbox" /> ডোনার খোঁজার তালিকায় আমার ফোন নম্বর দেখান</label>
-        <label><input id="regShowWhatsApp" type="checkbox" /> WhatsApp-এ যোগাযোগের অনুমতি দিন</label>
-        <label><input id="regEmailAlerts" type="checkbox" /> ইমেইল পরিষেবা চালু থাকলে মিল থাকা রক্তের আবেদন পেতে চাই</label>
-        <label><input id="regReadinessReminders" type="checkbox" /> রক্তদানের বিরতি শেষে Push অনুস্মারক পেতে চাই</label>
+        <legend>Contact and Privacy</legend>
+        <label><input id="regAvailableForRequests" type="checkbox" /> Available for matching blood requests</label>
+        <label><input id="regShowPhone" type="checkbox" /> Show phone number in donor search</label>
+        <label><input id="regShowWhatsApp" type="checkbox" /> Allow WhatsApp contact</label>
+        <label><input id="regEmailAlerts" type="checkbox" /> Receive email alerts for matching requests</label>
+        <label><input id="regReadinessReminders" type="checkbox" /> Receive push reminders after donation interval</label>
       </fieldset>
       <input id="regEmailVerificationToken" type="hidden" />
-      <button class="btn btn-red" style="margin-top:14px;" onclick="registerDonor()">নিবন্ধন সম্পন্ন করুন</button>
+      <button class="btn btn-red" style="margin-top:14px;" onclick="registerDonor()">Complete Registration</button>
       <div id="regMsg" class="msg"></div>
     </section>
 
-    <!-- Donor Profile -->
     <section id="tab-profile" class="card hidden">
       <div class="form-banner">
-        <span class="hero-eyebrow">সদস্য প্যানেল</span>
-        <h2>আমার ডোনার প্রোফাইল</h2>
-        <p>আপনার তথ্য হালনাগাদ রাখুন এবং রক্তদানের রেকর্ড যোগ করুন।</p>
+        <span class="hero-eyebrow">Member Panel</span>
+        <h2>My Donor Profile</h2>
+        <p>Keep your details up to date and log blood donations.</p>
       </div>
-      <div id="profileEmpty" class="empty-state hidden">
-        এই মোবাইল নম্বর বা আইডি দিয়ে কোনো ডোনার প্রোফাইল পাওয়া যায়নি। আগে "ডোনার নিবন্ধন" থেকে নিবন্ধন করুন।
-      </div>
+      <div id="profileEmpty" class="empty-state hidden">No donor profile found for this account.</div>
       <div id="profileContent" class="hidden">
         <div class="profile-identity">
           <div>
-            <span class="identity-label">ডোনার আইডি</span>
+            <span class="contact-hint">Donor ID</span>
             <strong id="profId"></strong>
           </div>
           <div class="profile-actions">
@@ -1494,78 +598,77 @@
               <span id="profGroup" class="pill pill-red"></span>
               <span id="profVerified" class="pill pill-blue"></span>
             </div>
-            <button id="pushNotificationsBtn" class="btn btn-outline hidden" type="button" onclick="togglePushNotifications()">🔔 নোটিফিকেশন চালু করুন</button>
+            <button id="pushNotificationsBtn" class="btn btn-outline hidden" type="button" onclick="togglePushNotifications()">Enable Notifications</button>
           </div>
         </div>
         <div id="donationSafetyNotice" class="safety-notice" role="status" aria-live="polite" hidden>
-          <span class="safety-notice-icon" aria-hidden="true">⚠️</span>
-          <div><strong>পরবর্তী রক্তদানের আগে বিরতি নিন</strong><br /><span id="donationSafetyText"></span>
-            <div><a href="https://www.blood.co.uk/who-can-give-blood/" target="_blank" rel="noopener noreferrer">NHS Blood and Transplant: দানের বিরতি</a> ·
-              <a href="https://www.who.int/news-room/questions-and-answers/item/blood-products-why-should-i-donate-blood" target="_blank" rel="noopener noreferrer">WHO: দাতার স্বাস্থ্য যাচাই</a></div>
-          </div>
+          <div><strong>Donation Interval Notice</strong><br /><span id="donationSafetyText"></span></div>
         </div>
         <div class="subsection-panel">
           <div class="subsection-heading">
-            <div><span class="section-kicker">ব্যক্তিগত তথ্য</span><h3>প্রোফাইল হালনাগাদ</h3></div>
+            <div><span class="section-kicker">Personal Details</span><h3>Update Profile</h3></div>
             <span class="subsection-icon" aria-hidden="true">👤</span>
           </div>
           <div class="grid-2">
-            <div><label>নাম</label><input id="profName" type="text" /></div>
-            <div><label for="profEmail">ইমেইল (ঐচ্ছিক)</label><input id="profEmail" type="email" autocomplete="email" /></div>
-            <div><label>জেলা</label><select id="profDistrict"><option value="">জেলা বেছে নিন</option></select></div>
-            <div><label>উপজেলা / থানা / এলাকা</label><input id="profArea" type="text" /></div>
-            <div><label>বিকল্প নম্বর</label><input id="profAltPhone" type="text" /></div>
-            <div><label>WhatsApp নম্বর</label><input id="profWhatsApp" type="text" placeholder="01XXXXXXXXX" /></div>
-            <div><label>বয়স</label><input id="profAge" type="number" /></div>
-            <div><label>ওজন (কেজি)</label><input id="profWeight" type="number" /></div>
+            <div><label>Name</label><input id="profName" type="text" /></div>
+            <div><label for="profEmail">Email (Optional)</label><input id="profEmail" type="email" autocomplete="email" /></div>
+            <div><label>District</label><select id="profDistrict"><option value="">Select district</option></select></div>
+            <div><label>Area / Upazila / Thana</label><input id="profArea" type="text" /></div>
+            <div><label>Alternate Number</label><input id="profAltPhone" type="text" /></div>
+            <div><label>WhatsApp Number</label><input id="profWhatsApp" type="text" placeholder="01XXXXXXXXX" /></div>
+            <div><label>Age</label><input id="profAge" type="number" /></div>
+            <div><label>Weight (kg)</label><input id="profWeight" type="number" /></div>
           </div>
           <div class="grid-2" style="margin-top:12px;">
-            <div><label>বর্তমান পাসওয়ার্ড</label><input id="profCurrentPassword" type="password" autocomplete="current-password" /></div>
-            <div><label>নতুন পাসওয়ার্ড</label><input id="profNewPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" /></div>
+            <div><label>Current Password</label><input id="profCurrentPassword" type="password" autocomplete="current-password" /></div>
+            <div><label>New Password</label><input id="profNewPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" /></div>
           </div>
           <fieldset class="privacy-fieldset">
-            <legend>যোগাযোগ ও গোপনীয়তা</legend>
-            <label><input id="profAvailableForRequests" type="checkbox" /> রক্তের আবেদন এলে আমার সঙ্গে যোগাযোগ করা যাবে</label>
-            <label><input id="profShowPhone" type="checkbox" /> ডোনার খোঁজার তালিকায় আমার ফোন নম্বর দেখান</label>
-            <label><input id="profShowWhatsApp" type="checkbox" /> WhatsApp-এ যোগাযোগের অনুমতি দিন</label>
-            <label><input id="profEmailAlerts" type="checkbox" /> মিল থাকা রক্তের আবেদনের ইমেইল পেতে চাই</label>
-            <label><input id="profReadinessReminders" type="checkbox" /> রক্তদানের বিরতি শেষ হলে ইমেইল/পুশ অনুস্মারক পেতে চাই</label>
+            <legend>Contact and Privacy</legend>
+            <label><input id="profAvailableForRequests" type="checkbox" /> Available for matching blood requests</label>
+            <label><input id="profShowPhone" type="checkbox" /> Show phone number in donor search</label>
+            <label><input id="profShowWhatsApp" type="checkbox" /> Allow WhatsApp contact</label>
+            <label><input id="profEmailAlerts" type="checkbox" /> Receive email alerts for matching requests</label>
+            <label><input id="profReadinessReminders" type="checkbox" /> Receive push reminders after donation interval</label>
           </fieldset>
-          <button class="btn btn-green" style="margin-top:14px;" onclick="saveProfile()">প্রোফাইল আপডেট করুন</button>
+          <button class="btn btn-green" style="margin-top:14px;" onclick="saveProfile()">Update Profile</button>
           <div id="profMsg" class="msg"></div>
         </div>
 
         <div class="subsection-panel">
           <div class="subsection-heading">
-            <div><span class="section-kicker">মিলে যাওয়া আবেদন</span><h3>ডোনার হিসেবে সাড়া দিন</h3></div>
+            <div><span class="section-kicker">Matching Requests</span><h3>Respond to Requests</h3></div>
             <span class="subsection-icon" aria-hidden="true">🩸</span>
           </div>
-          <p class="contact-hint">আপনার রক্তের গ্রুপ, এলাকা ও প্রস্তুতির সঙ্গে মিলে যাওয়া আবেদনে সাহায্য করতে পারবেন কি না জানান। প্রয়োজনীয় ডোনারের সংখ্যা পূর্ণ হলে নতুন সাড়া বন্ধ হবে।</p>
+          <p class="contact-hint">Respond to matching open blood requests based on your blood group, location, and readiness.</p>
           <div id="donorRequestList" class="list"></div>
         </div>
 
-        <div id="donationLogPanel" class="subsection-panel donation-log-panel">
+        <div id="donationLogPanel" class="subsection-panel">
           <div class="subsection-heading">
-            <div><span class="section-kicker">আপনার অবদান</span><h3>নতুন রক্তদানের রেকর্ড</h3></div>
+            <div><span class="section-kicker">Contributions</span><h3>Log Blood Donation</h3></div>
             <span class="subsection-icon" aria-hidden="true">🩸</span>
           </div>
           <div class="grid-3">
-            <div><label>তারিখ</label><input id="donDate" type="date" /></div>
-            <div><label>হাসপাতাল</label><input id="donHospital" type="text" /></div>
-            <div><label>নোট</label><input id="donNote" type="text" placeholder="যেমন: ১ ব্যাগ" /></div>
+            <div><label>Date</label><input id="donDate" type="date" /></div>
+            <div><label>Hospital</label><input id="donHospital" type="text" /></div>
+            <div><label>Note</label><input id="donNote" type="text" placeholder="e.g. 1 bag" /></div>
           </div>
-          <button class="btn btn-blue" style="margin-top:12px;" onclick="addDonationLog()">রক্তদান লগ সেভ করুন</button>
+          <button class="btn btn-blue" style="margin-top:12px;" onclick="addDonationLog()">Save Donation Log</button>
         </div>
       </div>
     </section>
 
-    <!-- Admin Panel -->
     <section id="tab-admin" class="card hidden">
       <div class="dashboard-heading">
-        <div><span class="section-kicker" id="adminRoleLabel">Staff Account</span><h2 id="adminPanelTitle">Staff Name</h2><p id="adminIdentityLine">Admin</p></div>
+        <div>
+          <span class="section-kicker" id="adminRoleLabel">Staff Account</span>
+          <h2 id="adminPanelTitle">Staff Name</h2>
+          <p id="adminIdentityLine" class="contact-hint">Admin</p>
+        </div>
         <button id="downloadDonorCsvBtn" class="btn btn-outline" type="button" onclick="downloadDonorCsv()">Download CSV</button>
       </div>
-      <div class="admin-panel-grid">
+      <div class="list">
         <section class="subsection-panel">
           <div class="subsection-heading">
             <div><span class="section-kicker">Verification and Management</span><h3>Donor List <span id="adminDonorCount" class="nav-badge">0</span></h3></div>
@@ -1573,12 +676,19 @@
           </div>
           <div id="adminDonorList" class="list"></div>
         </section>
+        <section class="subsection-panel">
+          <div class="subsection-heading">
+            <div><span class="section-kicker">Requests</span><h3>Blood Requests Queue</h3></div>
+            <span class="subsection-icon" aria-hidden="true">📋</span>
+          </div>
+          <div id="adminRequestList" class="list"></div>
+        </section>
         <section class="subsection-panel" id="staffManagementPanel">
           <div class="subsection-heading">
             <div><span class="section-kicker">Role and Permissions</span><h3>Admin / Moderator Management</h3></div>
             <span class="subsection-icon" aria-hidden="true">🛡️</span>
           </div>
-          <p class="contact-hint">Only Admin can assign or change Admin/Moderator roles and manage staff accounts.</p>
+          <p class="contact-hint">Only Admin can assign or change Admin/Moderator roles.</p>
           <div id="staffManagementList" class="list"></div>
         </section>
         <section class="subsection-panel">
@@ -1588,22 +698,21 @@
           </div>
           <div class="grid-3">
             <div><label>Month</label><input id="contributionMonth" type="month" onchange="loadStaffData()" /></div>
-            <div><label>Select Member</label><select id="contributionStaff"><option value="">Enter name</option></select></div>
+            <div><label>Select Member</label><select id="contributionStaff"><option value="">Select staff</option></select></div>
             <div><label>Other Member Name (Optional)</label><input id="contributionStaffName" type="text" placeholder="Enter name" /></div>
             <div><label>Number of Bags</label><input id="contributionBags" type="number" min="1" value="1" /></div>
           </div>
           <div id="contributionSummary" class="contact-hint" style="margin-top:12px;"></div>
-          <button class="btn btn-green" type="button" onclick="addContribution()">হিসাব যোগ করুন</button>
+          <button class="btn btn-green" style="margin-top:8px;" type="button" onclick="addContribution()">Add Contribution</button>
           <div id="contributionList" class="list" style="margin-top:12px;"></div>
         </section>
       </div>
     </section>
 
-    <!-- Audit Logs (Separate Sidebar Tab) -->
     <section id="tab-audit" class="card hidden">
       <div class="dashboard-heading">
-        <div><span class="section-kicker">স্বচ্ছতা</span><h2>সাম্প্রতিক কার্যক্রম</h2><p>সিস্টেমে হওয়া সর্বশেষ পরিবর্তনগুলো</p></div>
-        <button class="btn btn-outline" type="button" onclick="refreshAll()">↻ লগ রিফ্রেশ</button>
+        <div><span class="section-kicker">Transparency</span><h2>Audit Log</h2><p class="contact-hint">Recent system changes</p></div>
+        <button class="btn btn-outline" type="button" onclick="refreshAll()">Refresh Log</button>
       </div>
       <div class="subsection-panel">
         <div id="auditLogList" class="list"></div>
@@ -1611,86 +720,76 @@
     </section>
   </main>
 
-  <nav class="bottom-nav" aria-label="প্রধান নেভিগেশন">
-    <button class="bottom-nav-btn active" type="button" data-bottom="home" onclick="navigateBottomNav('home')"><span class="bottom-icon" aria-hidden="true">⌂</span><span>হোম</span></button>
-    <button class="bottom-nav-btn" type="button" data-bottom="donors" onclick="navigateBottomNav('donors')"><span class="bottom-icon" aria-hidden="true">⌕</span><span>ডোনার</span></button>
-    <button class="bottom-nav-btn request-primary" type="button" data-bottom="request" onclick="navigateBottomNav('request')"><span class="bottom-icon" aria-hidden="true">＋</span><span>আবেদন</span></button>
-    <button class="bottom-nav-btn" type="button" data-bottom="donations" onclick="navigateBottomNav('donations')"><span class="bottom-icon" aria-hidden="true">♡</span><span>রক্তদান</span></button>
-    <button class="bottom-nav-btn" type="button" data-bottom="profile" onclick="navigateBottomNav('profile')"><span class="bottom-icon" aria-hidden="true">◉</span><span>প্রোফাইল</span></button>
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button class="bottom-nav-btn active" type="button" data-bottom="home" onclick="navigateBottomNav('home')"><span>Home</span></button>
+    <button class="bottom-nav-btn" type="button" data-bottom="donors" onclick="navigateBottomNav('donors')"><span>Donors</span></button>
+    <button class="bottom-nav-btn" type="button" data-bottom="request" onclick="navigateBottomNav('request')"><span>Request</span></button>
+    <button class="bottom-nav-btn" type="button" data-bottom="donations" onclick="navigateBottomNav('donations')"><span>Donations</span></button>
+    <button class="bottom-nav-btn" type="button" data-bottom="profile" onclick="navigateBottomNav('profile')"><span>Profile</span></button>
   </nav>
 
-  <!-- Login Modal -->
   <div id="loginModal" class="modal-backdrop hidden">
     <div class="modal">
       <button class="modal-close" type="button" aria-label="Close" onclick="closeLogin()">×</button>
       <img src="logo.jpg" onerror="this.style.display='none'" alt="Logo" />
-      <h2 id="authTitle" style="margin:10px 0 4px;">নিবন্ধিত ডোনার লগইন</h2>
-      <p style="margin:0 0 12px;color:var(--muted);font-size:13px;">Juboshokti Blood Donation Kishoreganj</p>
+      <h2 id="authTitle" style="margin:10px 0 4px;">Donor Login</h2>
+      <p class="contact-hint" style="margin:0 0 12px;">Juboshokti Blood Donation Kishoreganj</p>
       <div class="auth-tabs">
-        <button id="donorAuthTab" class="auth-tab active" type="button" onclick="setLoginRole('Donor')">ডোনার / স্টাফ</button>
-        <button id="coordinatorAuthTab" class="auth-tab" type="button" onclick="setLoginRole('Coordinator')">অ্যাডমিন</button>
+        <button id="donorAuthTab" class="auth-tab active" type="button" onclick="setLoginRole('Donor')">Donor / Staff</button>
+        <button id="coordinatorAuthTab" class="auth-tab" type="button" onclick="setLoginRole('Coordinator')">Admin</button>
       </div>
       <select id="loginRole" class="hidden">
-        <option value="Donor">নিবন্ধিত ডোনার</option>
-        <option value="Coordinator">সমন্বয়কারী / অ্যাডমিন</option>
+        <option value="Donor">Donor</option>
+        <option value="Coordinator">Coordinator</option>
       </select>
       <div class="field">
-        <label id="loginUserLabel">মোবাইল নম্বর বা ডোনার আইডি</label>
-        <input id="loginUser" type="text" autocomplete="username" placeholder="01XXXXXXXXX বা JB-202101" />
-      </div>
-      <div id="loginOtpWrap" class="field hidden">
-        <button id="loginOtpSendBtn" class="btn btn-outline" type="button" style="width:100%;" onclick="requestLoginEmailOtp()">ইমেইলে কোড পাঠান</button>
-        <label for="loginOtpCode" style="margin-top:10px;">যাচাইকরণ কোড</label>
-        <input id="loginOtpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
-        <button id="loginOtpVerifyBtn" class="btn btn-red" type="button" style="width:100%;margin-top:10px;" onclick="doLogin()">কোড দিয়ে প্রবেশ করুন</button>
+        <label id="loginUserLabel">Mobile Number or Donor ID</label>
+        <input id="loginUser" type="text" autocomplete="username" placeholder="01XXXXXXXXX or JB-202101" />
       </div>
       <div id="pinWrap" class="field">
-        <label id="loginSecretLabel">পাসওয়ার্ড</label>
-        <input id="loginPin" type="password" autocomplete="current-password" placeholder="নিবন্ধনের সময় সেট করা পাসওয়ার্ড" />
+        <label id="loginSecretLabel">Password</label>
+        <input id="loginPin" type="password" autocomplete="current-password" placeholder="Enter password" />
         <button type="button" class="btn btn-outline" style="width:100%;margin-top:8px;" onclick="toggleLoginPassword()">Show Password</button>
       </div>
-      <button id="legacyLoginBtn" class="btn btn-red" style="width:100%;justify-content:center;margin-top:16px;" onclick="doLogin()">লগইন করুন</button>
+      <button id="legacyLoginBtn" class="btn btn-red" style="width:100%;margin-top:16px;" onclick="doLogin()">Sign In</button>
       <div id="loginMsg" class="msg err"></div>
       <div id="registerPrompt" class="auth-divider"></div>
-      <button class="btn btn-outline" style="width:100%;justify-content:center;" onclick="openRegistration()">নতুন ডোনার? এখনই নিবন্ধন করুন</button>
-      <button class="btn btn-outline" style="width:100%;justify-content:center;margin-top:6px;" onclick="enterGuest()">অতিথি হিসেবে প্রবেশ করুন</button>
+      <button class="btn btn-outline" style="width:100%;" onclick="openRegistration()">New Donor? Register Now</button>
+      <button class="btn btn-outline" style="width:100%;margin-top:6px;" onclick="enterGuest()">Continue as Guest</button>
     </div>
   </div>
 
   <div id="donorDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="donorDetailTitle">
     <div class="modal donor-detail-modal">
-      <button class="modal-close" type="button" aria-label="বন্ধ করুন" onclick="closeDonorDetails()">×</button>
+      <button class="modal-close" type="button" aria-label="Close" onclick="closeDonorDetails()">×</button>
       <div id="donorDetailContent"></div>
     </div>
   </div>
 
   <div id="donationWarningModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="donationWarningTitle">
     <div class="modal donation-warning">
-      <div aria-hidden="true" style="font-size:32px;">⚠️</div>
-      <h2 id="donationWarningTitle">রক্তদানের আগে সতর্কতা</h2>
-      <p id="donationWarningText"></p>
-      <p>বারবার বা খুব অল্প বিরতিতে রক্ত দিলে শরীরের আয়রন ও হিমোগ্লোবিন কমে রক্তস্বল্পতা, দুর্বলতা বা ক্লান্তির ঝুঁকি হতে পারে। শুধু তারিখ দেখে আপনি নিরাপদে রক্ত দিতে পারবেন কি না নিশ্চিত করা যায় না—প্রতিবার রক্তকেন্দ্রের স্বাস্থ্য যাচাই ও হিমোগ্লোবিন পরীক্ষা জরুরি। নির্ধারিত বিরতির আগে দান করবেন না; অসুস্থ বোধ করলে দান স্থগিত করে চিকিৎসক/রক্তকেন্দ্রের পরামর্শ নিন।</p>
-      <p><a href="https://www.blood.co.uk/who-can-give-blood/" target="_blank" rel="noopener noreferrer">NHS Blood and Transplant-এর দানের বিরতি নির্দেশনা</a> · <a href="https://www.who.int/news-room/questions-and-answers/item/blood-products-why-should-i-donate-blood" target="_blank" rel="noopener noreferrer">WHO-এর দাতা স্বাস্থ্য ও হিমোগ্লোবিন যাচাই</a></p>
-      <button class="btn btn-outline" type="button" onclick="closeDonationWarning()">ফিরে যান—এখন দান করব না</button>
-      <button class="btn btn-red" type="button" onclick="confirmDonationLog()">আমি ইতিমধ্যে দান করেছি—রেকর্ড যোগ করুন</button>
+      <h2 id="donationWarningTitle">Donation Interval Warning</h2>
+      <p id="donationWarningText" class="contact-hint"></p>
+      <button class="btn btn-outline" style="width:100%;margin-top:10px;" type="button" onclick="closeDonationWarning()">Go Back</button>
+      <button class="btn btn-red" style="width:100%;margin-top:8px;" type="button" onclick="confirmDonationLog()">I Already Donated - Save Record</button>
     </div>
   </div>
 
   <div id="passwordResetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="passwordResetTitle">
     <div class="modal">
-      <h2 id="passwordResetTitle">ডোনারের পাসওয়ার্ড সেট/রিসেট</h2>
-      <p style="color:var(--muted);">নতুন পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে। সেট করা পাসওয়ার্ডটি ডোনারকে নিরাপদে জানিয়ে দিন।</p>
-      <div class="field" style="text-align:left;">
-        <label for="resetDonorPassword">নতুন পাসওয়ার্ড</label>
+      <h2 id="passwordResetTitle">Set / Reset Donor Password</h2>
+      <p class="contact-hint">Password must be 8 to 128 characters.</p>
+      <div class="field">
+        <label for="resetDonorPassword">New Password</label>
         <input id="resetDonorPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" />
       </div>
-      <div class="field" style="text-align:left;">
-        <label for="resetDonorPasswordConfirm">পাসওয়ার্ড আবার লিখুন</label>
+      <div class="field">
+        <label for="resetDonorPasswordConfirm">Confirm New Password</label>
         <input id="resetDonorPasswordConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" />
       </div>
       <div id="passwordResetMsg" class="msg" role="status" aria-live="polite"></div>
-      <button class="btn btn-outline" type="button" onclick="closePasswordReset()">বাতিল</button>
-      <button class="btn btn-red" type="button" onclick="saveDonorPassword()">পাসওয়ার্ড সেভ করুন</button>
+      <button class="btn btn-outline" type="button" onclick="closePasswordReset()">Cancel</button>
+      <button class="btn btn-red" type="button" onclick="saveDonorPassword()">Save Password</button>
     </div>
   </div>
 
@@ -1712,9 +811,8 @@
       try {
         response = await fetch(apiUrl(path), options);
       } catch {
-        throw new Error('সার্ভারে সংযোগ হয়নি। Node.js সার্ভার চালু আছে কি না দেখুন (npm start)।');
+        throw new Error('Could not connect to the server. Make sure Node.js is running.');
       }
-
       if (!response.ok) {
         let data = null;
         try {
@@ -1722,18 +820,24 @@
         } catch {
           data = null;
         }
-        throw new Error(data && data.error ? data.error : `অনুরোধটি সম্পন্ন হয়নি (${response.status})`);
+        throw new Error(data && data.error ? data.error : `Request failed (${response.status})`);
       }
       return response;
     }
 
     async function apiJson(path, options) {
       const response = await apiFetch(path, options);
-      try {
-        return await response.json();
-      } catch {
-        throw new Error('সার্ভার থেকে সঠিক তথ্য পাওয়া যায়নি');
-      }
+      return response.json();
+    }
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[char]);
     }
 
     function showAppMessage(message, type) {
@@ -1748,7 +852,7 @@
         if (successMessage) showAppMessage(successMessage, 'ok');
         return true;
       } catch (error) {
-        showAppMessage(error.message || 'কাজটি সম্পন্ন হয়নি', 'err');
+        showAppMessage(error.message || 'Action failed', 'err');
         return false;
       }
     }
@@ -1756,19 +860,18 @@
     const MIN_DONATION_INTERVAL_DAYS = 112;
     const DAY_MS = 24 * 60 * 60 * 1000;
     const BANGLADESH_DISTRICTS = [
-      ['বরিশাল', 'বরগুনা'], ['বরিশাল', 'বরিশাল'], ['বরিশাল', 'ভোলা'], ['বরিশাল', 'ঝালকাঠি'], ['বরিশাল', 'পটুয়াখালী'], ['বরিশাল', 'পিরোজপুর'],
-      ['চট্টগ্রাম', 'বান্দরবান'], ['চট্টগ্রাম', 'ব্রাহ্মণবাড়িয়া'], ['চট্টগ্রাম', 'চাঁদপুর'], ['চট্টগ্রাম', 'চট্টগ্রাম'], ['চট্টগ্রাম', 'কুমিল্লা'], ['চট্টগ্রাম', 'কক্সবাজার'], ['চট্টগ্রাম', 'ফেনী'], ['চট্টগ্রাম', 'খাগড়াছড়ি'], ['চট্টগ্রাম', 'লক্ষ্মীপুর'], ['চট্টগ্রাম', 'নোয়াখালী'], ['চট্টগ্রাম', 'রাঙামাটি'],
-      ['ঢাকা', 'ঢাকা'], ['ঢাকা', 'ফরিদপুর'], ['ঢাকা', 'গাজীপুর'], ['ঢাকা', 'গোপালগঞ্জ'], ['ঢাকা', 'কিশোরগঞ্জ'], ['ঢাকা', 'মাদারীপুর'], ['ঢাকা', 'মানিকগঞ্জ'], ['ঢাকা', 'মুন্সীগঞ্জ'], ['ঢাকা', 'নারায়ণগঞ্জ'], ['ঢাকা', 'নরসিংদী'], ['ঢাকা', 'রাজবাড়ী'], ['ঢাকা', 'শরীয়তপুর'], ['ঢাকা', 'টাঙ্গাইল'],
-      ['খুলনা', 'বাগেরহাট'], ['খুলনা', 'চুয়াডাঙ্গা'], ['খুলনা', 'যশোর'], ['খুলনা', 'ঝিনাইদহ'], ['খুলনা', 'খুলনা'], ['খুলনা', 'কুষ্টিয়া'], ['খুলনা', 'মাগুরা'], ['খুলনা', 'মেহেরপুর'], ['খুলনা', 'নড়াইল'], ['খুলনা', 'সাতক্ষীরা'],
-      ['ময়মনসিংহ', 'জামালপুর'], ['ময়মনসিংহ', 'ময়মনসিংহ'], ['ময়মনসিংহ', 'নেত্রকোণা'], ['ময়মনসিংহ', 'শেরপুর'],
-      ['রাজশাহী', 'বগুড়া'], ['রাজশাহী', 'জয়পুরহাট'], ['রাজশাহী', 'নওগাঁ'], ['রাজশাহী', 'নাটোর'], ['রাজশাহী', 'চাঁপাইনবাবগঞ্জ'], ['রাজশাহী', 'পাবনা'], ['রাজশাহী', 'রাজশাহী'], ['রাজশাহী', 'সিরাজগঞ্জ'],
-      ['রংপুর', 'দিনাজপুর'], ['রংপুর', 'গাইবান্ধা'], ['রংপুর', 'কুড়িগ্রাম'], ['রংপুর', 'লালমনিরহাট'], ['রংপুর', 'নীলফামারী'], ['রংপুর', 'পঞ্চগড়'], ['রংপুর', 'রংপুর'], ['রংপুর', 'ঠাকুরগাঁও'],
-      ['সিলেট', 'হবিগঞ্জ'], ['সিলেট', 'মৌলভীবাজার'], ['সিলেট', 'সুনামগঞ্জ'], ['সিলেট', 'সিলেট']
+      ['Barishal', 'Barguna'], ['Barishal', 'Barishal'], ['Barishal', 'Bhola'], ['Barishal', 'Jhalokathi'], ['Barishal', 'Patuakhali'], ['Barishal', 'Pirojpur'],
+      ['Chattogram', 'Bandarban'], ['Chattogram', 'Cox\'s Bazar'], ['Chattogram', 'Brahmanbaria'], ['Chattogram', 'Chandpur'], ['Chattogram', 'Chattogram'], ['Chattogram', 'Cumilla'], ['Chattogram', 'Feni'], ['Chattogram', 'Khagrachhari'], ['Chattogram', 'Lakshmipur'], ['Chattogram', 'Noakhali'], ['Chattogram', 'Rangamati'],
+      ['Dhaka', 'Dhaka'], ['Dhaka', 'Faridpur'], ['Dhaka', 'Gazipur'], ['Dhaka', 'Gopalganj'], ['Dhaka', 'Kishoreganj'], ['Dhaka', 'Madaripur'], ['Dhaka', 'Manikganj'], ['Dhaka', 'Munshiganj'], ['Dhaka', 'Narayanganj'], ['Dhaka', 'Narsingdi'], ['Dhaka', 'Rajbari'], ['Dhaka', 'Shariatpur'], ['Dhaka', 'Tangail'],
+      ['Khulna', 'Bagerhat'], ['Khulna', 'Chuadanga'], ['Khulna', 'Jashore'], ['Khulna', 'Jhenaidah'], ['Khulna', 'Khulna'], ['Khulna', 'Kushtia'], ['Khulna', 'Magura'], ['Khulna', 'Narail'], ['Khulna', 'Satkhira'],
+      ['Mymensingh', 'Jamalpur'], ['Mymensingh', 'Mymensingh'], ['Mymensingh', 'Netrokona'], ['Mymensingh', 'Sherpur'],
+      ['Rajshahi', 'Bogura'], ['Rajshahi', 'Joypurhat'], ['Rajshahi', 'Naogaon'], ['Rajshahi', 'Natore'], ['Rajshahi', 'Chapainawabganj'], ['Rajshahi', 'Pabna'], ['Rajshahi', 'Rajshahi'], ['Rajshahi', 'Sirajganj'],
+      ['Rangpur', 'Dinajpur'], ['Rangpur', 'Gaibandha'], ['Rangpur', 'Kurigram'], ['Rangpur', 'Lalmonirhat'], ['Rangpur', 'Nilphamari'], ['Rangpur', 'Panchagarh'], ['Rangpur', 'Rangpur'], ['Rangpur', 'Thakurgaon'],
+      ['Sylhet', 'Habiganj'], ['Sylhet', 'Moulvibazar'], ['Sylhet', 'Sunamganj'], ['Sylhet', 'Sylhet']
     ];
     const state = {
       role: 'Guest', user: '', token: null, donor: null, donors: [], requests: [],
-      pendingDonationDate: '', resetDonorId: null, registrationEmailVerificationToken: null,
-      legacyDonorLogin: true
+      pendingDonationDate: '', resetDonorId: null, registrationEmailVerificationToken: null
     };
     const titles = {
       search: 'Find a Blood Donor',
@@ -1784,11 +887,23 @@
     });
 
     function setLoginRole(role) {
-      const select = document.getElementById('loginRole');
-      select.value = role;
-      if (role === 'Coordinator') state.legacyDonorLogin = false;
-      if (role === 'Donor') state.legacyDonorLogin = true;
+      document.getElementById('loginRole').value = role;
       updateLoginRole(role);
+    }
+
+    function updateLoginRole(role) {
+      const coordinator = role === 'Coordinator';
+      document.getElementById('donorAuthTab').classList.toggle('active', !coordinator);
+      document.getElementById('coordinatorAuthTab').classList.toggle('active', coordinator);
+      document.getElementById('authTitle').textContent = coordinator ? 'Admin Login' : 'Donor Login';
+      document.getElementById('loginUserLabel').textContent = coordinator ? 'Admin ID or Mobile' : 'Mobile Number or Donor ID';
+      document.getElementById('loginUser').placeholder = coordinator ? 'JB-202101 or 01XXXXXXXXX' : '01XXXXXXXXX or JB-202101';
+      document.getElementById('loginSecretLabel').textContent = coordinator ? 'Admin PIN or Password' : 'Password';
+      document.getElementById('loginPin').placeholder = coordinator ? 'Enter Admin PIN or password' : 'Enter password';
+      document.getElementById('registerPrompt').classList.toggle('hidden', coordinator);
+      document.querySelector('#registerPrompt + .btn').classList.toggle('hidden', coordinator);
+      document.getElementById('loginPin').value = '';
+      document.getElementById('loginMsg').textContent = '';
     }
 
     function selectBloodGroup(inputId, group, button) {
@@ -1814,8 +929,8 @@
     function syncSearchGroupFromFilter() {
       const group = document.getElementById('filterGroup').value;
       document.getElementById('searchGroup').value = group;
-      document.querySelectorAll('.donor-search-group .blood-group-option').forEach(option => {
-        const selected = option.textContent.trim() === (group === 'ALL' ? 'সব' : group);
+      document.querySelectorAll('.blood-group-field .blood-group-option').forEach(option => {
+        const selected = option.textContent.trim() === group;
         option.classList.toggle('selected', selected);
         option.setAttribute('aria-pressed', String(selected));
       });
@@ -1825,7 +940,6 @@
       if (!value) return null;
       const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
       if (!match) return null;
-
       const year = Number(match[1]);
       const month = Number(match[2]);
       const day = Number(match[3]);
@@ -1833,11 +947,9 @@
       if (birthDate.getUTCFullYear() !== year || birthDate.getUTCMonth() !== month - 1 || birthDate.getUTCDate() !== day) {
         return null;
       }
-
       const today = new Date();
-      const currentMonth = today.getMonth() + 1;
       let age = today.getFullYear() - year;
-      if (currentMonth < month || (currentMonth === month && today.getDate() < day)) age -= 1;
+      if ((today.getMonth() + 1) < month || ((today.getMonth() + 1) === month && today.getDate() < day)) age -= 1;
       return age >= 0 ? age : null;
     }
 
@@ -1848,12 +960,12 @@
     }
 
     function populateDistrictChoices() {
-      const byName = [...BANGLADESH_DISTRICTS].sort((a, b) => a[1].localeCompare(b[1], 'bn'));
+      const byName = [...BANGLADESH_DISTRICTS].sort((a, b) => a[1].localeCompare(b[1], 'en'));
       ['filterDistrict', 'reqDistrict', 'regDistrict', 'profDistrict'].forEach(id => {
         const select = document.getElementById(id);
         if (!select) return;
         const firstOption = select.querySelector('option');
-        const placeholder = firstOption ? firstOption.outerHTML : '<option value="">জেলা বেছে নিন</option>';
+        const placeholder = firstOption ? firstOption.outerHTML : '<option value="">Select district</option>';
         select.innerHTML = placeholder + byName.map(([, district]) =>
           `<option value="${escapeHtml(district)}">${escapeHtml(district)}</option>`
         ).join('');
@@ -1863,99 +975,6 @@
     function divisionForDistrict(district) {
       const match = BANGLADESH_DISTRICTS.find(([, name]) => name === district);
       return match ? match[0] : '';
-    }
-
-    function updateLoginRole(role) {
-      const coordinator = role === 'Coordinator';
-      const legacyPassword = !coordinator && state.legacyDonorLogin;
-      document.getElementById('donorAuthTab').classList.toggle('active', !coordinator);
-      document.getElementById('coordinatorAuthTab').classList.toggle('active', coordinator);
-      document.getElementById('authTitle').textContent = coordinator ? 'সমন্বয়কারী লগইন' : 'নিবন্ধিত ডোনার লগইন';
-      document.getElementById('loginUserLabel').textContent = coordinator
-        ? 'অ্যাডমিন ইউজারনেম'
-        : 'মোবাইল নম্বর বা ডোনার আইডি';
-      document.getElementById('loginUser').type = 'text';
-      document.getElementById('loginUser').placeholder = coordinator
-        ? 'সমন্বয়কারীর ইউজারনেম'
-        : '01XXXXXXXXX বা JB-202101';
-      document.getElementById('loginSecretLabel').textContent = coordinator ? 'সমন্বয়কারী PIN' : 'পাসওয়ার্ড';
-      document.getElementById('loginPin').placeholder = coordinator ? 'সমন্বয়কারীর PIN দিন' : 'নিবন্ধনের সময় সেট করা পাসওয়ার্ড';
-      document.getElementById('registerPrompt').classList.toggle('hidden', coordinator);
-      document.querySelector('#registerPrompt + .btn').classList.toggle('hidden', coordinator);
-      document.getElementById('loginOtpWrap')?.classList.add('hidden');
-      document.getElementById('pinWrap').classList.toggle('hidden', coordinator ? false : false);
-      document.getElementById('legacyLoginBtn').classList.toggle('hidden', coordinator ? false : false);
-      document.getElementById('loginPin').value = '';
-      document.getElementById('loginMsg').textContent = '';
-    }
-
-    function toggleLegacyDonorLogin() {
-      state.legacyDonorLogin = !state.legacyDonorLogin;
-      updateLoginRole('Donor');
-    }
-
-    async function requestEmailOtp(purpose) {
-      const isRegistration = purpose === 'register';
-      const emailInput = document.getElementById(isRegistration ? 'regEmail' : 'loginUser');
-      const status = document.getElementById(isRegistration ? 'regEmailOtpStatus' : 'loginMsg');
-      const email = emailInput.value.trim().toLowerCase();
-      if (!email) {
-        status.className = 'msg err';
-        status.textContent = 'ইমেইল ঠিকানা দিন';
-        emailInput.focus();
-        return;
-      }
-
-      if (isRegistration) invalidateRegistrationEmailOtp(false);
-      status.className = 'msg';
-      status.textContent = '';
-      try {
-        await apiJson('/api/auth/email-otp/request', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, purpose })
-        });
-        status.className = isRegistration ? 'field-help status-success' : 'msg ok';
-        status.textContent = 'যদি অ্যাকাউন্ট/ইমেইলটি উপযুক্ত হয়, যাচাইকরণ কোড পাঠানো হয়েছে।';
-        document.getElementById(isRegistration ? 'regEmailOtp' : 'loginOtpCode').focus();
-      } catch (error) {
-        status.className = 'msg err';
-        status.textContent = error.message || 'কোড পাঠানো যায়নি';
-      }
-    }
-
-    function invalidateRegistrationEmailOtp(clearCode = true) {
-      state.registrationEmailVerificationToken = null;
-      document.getElementById('regEmailVerificationToken').value = '';
-      if (clearCode) document.getElementById('regEmailOtp').value = '';
-      const status = document.getElementById('regEmailOtpStatus');
-      status.className = 'field-help';
-      status.textContent = 'ইমেইলে পাওয়া ৬ সংখ্যার কোড দিন।';
-    }
-
-    async function verifyRegistrationEmailOtp() {
-      const email = document.getElementById('regEmail').value.trim().toLowerCase();
-      const code = document.getElementById('regEmailOtp').value.trim();
-      const status = document.getElementById('regEmailOtpStatus');
-      try {
-        const result = await apiJson('/api/auth/email-otp/verify', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, code, purpose: 'register' })
-        });
-        state.registrationEmailVerificationToken = result.verificationToken;
-        document.getElementById('regEmailVerificationToken').value = result.verificationToken;
-        status.className = 'field-help status-success';
-        status.textContent = 'ইমেইল যাচাই সম্পন্ন হয়েছে।';
-      } catch (error) {
-        invalidateRegistrationEmailOtp(false);
-        status.className = 'msg err';
-        status.textContent = error.message || 'ইমেইল যাচাই করা যায়নি';
-      }
-    }
-
-    async function requestLoginEmailOtp() {
-      await requestEmailOtp('login');
     }
 
     function toggleSidebar(force) {
@@ -1972,18 +991,16 @@
       state.user = '';
       state.token = null;
       state.donor = null;
-      state.legacyDonorLogin = true;
       updateUIForRole();
       switchTab('search');
       if (previousToken) {
         apiJson('/api/auth/logout', {
           method: 'POST',
           headers: { 'x-auth-token': previousToken }
-        }).catch(error => showAppMessage(error.message || 'আগের সেশন থেকে লগআউট হয়নি', 'err'));
+        }).catch(() => {});
       }
       document.getElementById('loginModal').classList.remove('hidden');
       document.getElementById('loginMsg').textContent = '';
-      document.getElementById('loginOtpCode').value = '';
       setLoginRole(role);
     }
 
@@ -2006,11 +1023,14 @@
     }
 
     function enterGuest() {
-      state.role = 'Guest'; state.user = ''; state.token = null; state.donor = null;
+      state.role = 'Guest';
+      state.user = '';
+      state.token = null;
+      state.donor = null;
       document.getElementById('loginModal').classList.add('hidden');
       updateUIForRole();
       switchTab('search');
-      refreshAll();
+      void refreshAll();
     }
 
     async function doLogin() {
@@ -2020,24 +1040,21 @@
       const msg = document.getElementById('loginMsg');
       msg.textContent = '';
       try {
-        const data = role === 'Donor' && !state.legacyDonorLogin
-          ? await apiJson('/api/auth/email-otp/verify', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ email: user.toLowerCase(), code: document.getElementById('loginOtpCode').value.trim(), purpose: 'login' })
-            })
-          : await apiJson('/api/auth/login', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ role, user, password })
-            });
-        state.role = data.role; state.user = data.user; state.token = data.token || null; state.donor = data.donor || null;
+        const data = await apiJson('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ role, user, password })
+        });
+        state.role = data.role;
+        state.user = data.user;
+        state.token = data.token || null;
+        state.donor = data.donor || null;
         document.getElementById('loginModal').classList.add('hidden');
         updateUIForRole();
         switchTab(['Coordinator', 'Admin', 'Moderator'].includes(state.role) ? 'admin' : 'profile');
         void refreshAll();
       } catch (error) {
-        msg.textContent = error.message || 'লগইন সম্পন্ন হয়নি';
+        msg.textContent = error.message || 'Login failed';
       }
     }
 
@@ -2057,8 +1074,11 @@
       ];
       const bottomNav = document.querySelector('.bottom-nav');
 
-      memSec.classList.add('hidden'); admSec.classList.add('hidden');
-      profBtn.classList.add('hidden'); adminBtn.classList.add('hidden'); auditBtn.classList.add('hidden');
+      memSec.classList.add('hidden');
+      admSec.classList.add('hidden');
+      profBtn.classList.add('hidden');
+      adminBtn.classList.add('hidden');
+      auditBtn.classList.add('hidden');
       staffIdentity.classList.add('hidden');
       if (bottomNav) bottomNav.classList.remove('hidden');
       if (publicMenuSection) publicMenuSection.classList.remove('hidden');
@@ -2068,7 +1088,9 @@
         const roleName = state.role === 'Moderator' ? 'Moderator' : 'Admin';
         const identityName = state.donor?.name || state.user;
         label.textContent = `${roleName} • ${identityName}`;
-        admSec.classList.remove('hidden'); adminBtn.classList.remove('hidden'); auditBtn.classList.remove('hidden');
+        admSec.classList.remove('hidden');
+        adminBtn.classList.remove('hidden');
+        auditBtn.classList.remove('hidden');
         admSec.textContent = `${roleName} Panel`;
         if (publicMenuSection) publicMenuSection.classList.add('hidden');
         publicButtons.forEach(button => button && button.classList.add('hidden'));
@@ -2077,22 +1099,18 @@
         document.getElementById('staffIdentityName').textContent = identityName;
         document.getElementById('staffIdentityRole').textContent = roleName;
         document.querySelector('.staff-avatar').textContent = String(identityName || 'A').trim().charAt(0).toUpperCase();
-        const identityLine = document.getElementById('adminIdentityLine');
-        if (identityLine) identityLine.textContent = roleName;
-        const roleLabelElement = document.getElementById('adminRoleLabel');
-        if (roleLabelElement) roleLabelElement.textContent = 'Staff Account';
-        const panelTitle = document.getElementById('adminPanelTitle');
-        if (panelTitle) panelTitle.textContent = identityName;
-        const csvButton = document.getElementById('downloadDonorCsvBtn');
-        if (csvButton) csvButton.classList.toggle('hidden', state.role === 'Moderator');
-        const staffPanel = document.getElementById('staffManagementPanel');
-        if (staffPanel) staffPanel.classList.toggle('hidden', state.role === 'Moderator');
+        document.getElementById('adminIdentityLine').textContent = roleName;
+        document.getElementById('adminRoleLabel').textContent = 'Staff Account';
+        document.getElementById('adminPanelTitle').textContent = identityName;
+        document.getElementById('downloadDonorCsvBtn').classList.toggle('hidden', state.role === 'Moderator');
+        document.getElementById('staffManagementPanel').classList.toggle('hidden', state.role === 'Moderator');
       } else if (state.role === 'Donor') {
-        label.textContent = `ডোনার • ${state.user}`;
-        memSec.classList.remove('hidden'); profBtn.classList.remove('hidden');
+        label.textContent = `Donor • ${state.user}`;
+        memSec.classList.remove('hidden');
+        profBtn.classList.remove('hidden');
         renderProfile();
       } else {
-        label.textContent = 'অতিথি হিসেবে ব্যবহার করছেন';
+        label.textContent = 'Using as a guest';
       }
       updatePushNotificationsButton();
     }
@@ -2103,7 +1121,7 @@
       const donorSession = state.role === 'Donor' && Boolean(state.token);
       button.classList.toggle('hidden', !supported || !donorSession);
       button.dataset.subscribed = 'false';
-      button.textContent = '🔔 নোটিফিকেশন চালু করুন';
+      button.textContent = 'Enable Notifications';
       if (!supported || !donorSession) return;
 
       const token = state.token;
@@ -2118,11 +1136,9 @@
           });
           if (state.token !== token) return;
           button.dataset.subscribed = String(result.subscribed);
-          button.textContent = result.subscribed
-            ? '🔔 নোটিফিকেশন বন্ধ করুন'
-            : '🔔 এই অ্যাকাউন্টে চালু করুন';
+          button.textContent = result.subscribed ? 'Disable Notifications' : 'Enable on This Account';
         })
-        .catch(error => console.error('Push subscription status failed:', error.message || error));
+        .catch(() => {});
     }
 
     function urlBase64ToUint8Array(value) {
@@ -2137,10 +1153,9 @@
     async function togglePushNotifications() {
       const button = document.getElementById('pushNotificationsBtn');
       if (state.role !== 'Donor' || !state.token) {
-        showAppMessage('নোটিফিকেশন চালু করতে ডোনার হিসেবে লগইন করুন', 'err');
+        showAppMessage('Sign in as a donor to manage notifications', 'err');
         return;
       }
-
       button.disabled = true;
       try {
         const registration = await navigator.serviceWorker.ready;
@@ -2154,19 +1169,18 @@
           });
           await subscription.unsubscribe();
           button.dataset.subscribed = 'false';
-          button.textContent = '🔔 নোটিফিকেশন চালু করুন';
-          showAppMessage('নোটিফিকেশন বন্ধ করা হয়েছে', 'ok');
+          button.textContent = 'Enable Notifications';
+          showAppMessage('Notifications disabled', 'ok');
           return;
         }
-
         if (!subscription) {
           if (Notification.permission === 'denied') {
-            showAppMessage('ব্রাউজার সেটিংস থেকে নোটিফিকেশনের অনুমতি চালু করুন', 'err');
+            showAppMessage('Enable notifications in browser settings', 'err');
             return;
           }
           const permission = await Notification.requestPermission();
           if (permission !== 'granted') {
-            showAppMessage('নোটিফিকেশন অনুমতি দেওয়া হয়নি', 'err');
+            showAppMessage('Notification permission was not granted', 'err');
             return;
           }
           const key = await apiJson('/api/push/vapid-public-key');
@@ -2175,17 +1189,16 @@
             applicationServerKey: urlBase64ToUint8Array(key.publicKey)
           });
         }
-
         await apiJson('/api/push/subscription', {
           method: 'POST',
           headers,
           body: JSON.stringify({ subscription: subscription.toJSON() })
         });
         button.dataset.subscribed = 'true';
-        button.textContent = '🔔 নোটিফিকেশন বন্ধ করুন';
-        showAppMessage('নতুন মিল থাকা রক্তের আবেদন এলে নোটিফিকেশন পাবেন', 'ok');
+        button.textContent = 'Disable Notifications';
+        showAppMessage('Push alerts enabled for matching requests', 'ok');
       } catch (error) {
-        showAppMessage(error.message || 'নোটিফিকেশন চালু করা যায়নি', 'err');
+        showAppMessage(error.message || 'Could not update notifications', 'err');
       } finally {
         button.disabled = false;
       }
@@ -2199,9 +1212,7 @@
       document.getElementById('pageHeading').textContent =
         name === 'admin' && state.donor?.name
           ? state.donor.name
-          : name === 'audit'
-            ? 'Audit Log'
-            : titles[name] || 'Juboshokti Blood Donation';
+          : titles[name] || 'Juboshokti Blood Donation';
       const activeBottom = name === 'request' ? 'request' : name === 'profile' ? 'profile' : name === 'admin' || name === 'audit' ? 'profile' : 'home';
       setActiveBottomNav(activeBottom);
       toggleSidebar(false);
@@ -2209,32 +1220,23 @@
 
     function adjustRequestBags(delta) {
       const input = document.getElementById('reqBags');
-      const current = Number(input.value) || 1;
-      input.value = String(Math.max(1, current + delta));
+      input.value = String(Math.max(1, (Number(input.value) || 1) + delta));
     }
 
     function setRequestDateDefaults() {
       const now = new Date();
       const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
       const [year, month, day] = localToday.split('-');
-      const daySelect = document.getElementById('reqDateDay');
-      const monthSelect = document.getElementById('reqDateMonth');
-      const yearSelect = document.getElementById('reqDateYear');
-      const months = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
-
-      daySelect.innerHTML = '<option value="">দিন</option>' +
-        Array.from({ length: 31 }, (_, index) => `<option value="${index + 1}">${index + 1}</option>`).join('');
-      monthSelect.innerHTML = '<option value="">মাস</option>' +
-        months.map((name, index) => `<option value="${String(index + 1).padStart(2, '0')}">${name}</option>`).join('');
-      yearSelect.innerHTML = '<option value="">বছর</option>' +
-        Array.from({ length: 6 }, (_, index) => {
-          const value = Number(year) + index;
-          return `<option value="${value}">${value}</option>`;
-        }).join('');
-
-      daySelect.value = String(Number(day));
-      monthSelect.value = month;
-      yearSelect.value = year;
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      document.getElementById('reqDateDay').innerHTML = '<option value="">Day</option>' +
+        Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
+      document.getElementById('reqDateMonth').innerHTML = '<option value="">Month</option>' +
+        months.map((m, i) => `<option value="${String(i + 1).padStart(2, '0')}">${m}</option>`).join('');
+      document.getElementById('reqDateYear').innerHTML = '<option value="">Year</option>' +
+        Array.from({ length: 6 }, (_, i) => `<option value="${Number(year) + i}">${Number(year) + i}</option>`).join('');
+      document.getElementById('reqDateDay').value = String(Number(day));
+      document.getElementById('reqDateMonth').value = month;
+      document.getElementById('reqDateYear').value = year;
       syncRequestDate();
     }
 
@@ -2247,13 +1249,9 @@
         dateInput.value = '';
         return;
       }
-      const paddedDay = String(day).padStart(2, '0');
-      const candidate = `${year}-${month}-${paddedDay}`;
+      const candidate = `${year}-${month}-${String(day).padStart(2, '0')}`;
       const parsed = new Date(`${candidate}T00:00:00Z`);
-      dateInput.value = Number.isFinite(parsed.getTime()) &&
-        parsed.toISOString().slice(0, 10) === candidate
-        ? candidate
-        : '';
+      dateInput.value = Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === candidate ? candidate : '';
     }
 
     function setActiveBottomNav(name) {
@@ -2296,12 +1294,9 @@
 
     async function refreshAll(ensureVisibleFeedback = false) {
       const button = document.getElementById('refreshBtn');
-      const donorList = document.getElementById('donorList');
       const startedAt = performance.now();
       button.disabled = true;
       button.classList.add('is-refreshing');
-      button.setAttribute('aria-busy', 'true');
-      donorList.classList.add('is-refreshing');
       showAppMessage('', '');
       try {
         return await runWithMessage(async () => {
@@ -2312,36 +1307,26 @@
           if (state.role === 'Donor') renderProfile();
         });
       } finally {
-        const remainingFeedbackTime = ensureVisibleFeedback
-          ? 550 - (performance.now() - startedAt)
-          : 0;
-        if (remainingFeedbackTime > 0) {
-          await new Promise(resolve => setTimeout(resolve, remainingFeedbackTime));
-        }
+        const remaining = ensureVisibleFeedback ? 550 - (performance.now() - startedAt) : 0;
+        if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
         button.disabled = false;
         button.classList.remove('is-refreshing');
-        button.removeAttribute('aria-busy');
-        donorList.classList.remove('is-refreshing');
       }
     }
 
     async function setStaffRole(donorId, role) {
       if (!['Coordinator', 'Admin'].includes(state.role)) {
-        showAppMessage('শুধু অ্যাডমিন পদবি পরিবর্তন করতে পারবেন', 'err');
+        showAppMessage('Only Admin can change staff roles', 'err');
         return;
       }
-      try {
-        await runWithMessage(async () => {
-          await apiJson(`/api/staff/${encodeURIComponent(donorId)}/role`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json', 'x-auth-token': state.token },
-            body: JSON.stringify({ role })
-          });
-          await refreshAll();
-        }, `পদবি ${role === 'Admin' ? 'অ্যাডমিন' : 'মডারেটর'} করা হয়েছে`);
-      } catch (error) {
-        showAppMessage(error.message || 'পদবি পরিবর্তন হয়নি', 'err');
-      }
+      await runWithMessage(async () => {
+        await apiJson(`/api/staff/${encodeURIComponent(donorId)}/role`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'x-auth-token': state.token },
+          body: JSON.stringify({ role })
+        });
+        await refreshAll();
+      }, `Role updated to ${role}`);
     }
 
     async function loadStaffData() {
@@ -2351,34 +1336,34 @@
         apiJson('/api/staff', { headers: { 'x-auth-token': state.token } }),
         apiJson('/api/contributions' + (month ? `?month=${encodeURIComponent(month)}` : ''), { headers: { 'x-auth-token': state.token } })
       ]);
-      const staffList = document.getElementById('staffManagementList');
-      staffList.innerHTML = staff.map(person => `
+      document.getElementById('staffManagementList').innerHTML = staff.map(person => `
         <div class="item">
           <div><strong>${escapeHtml(person.name)}</strong> (${escapeHtml(person.id)})
-            <span class="pill ${person.role === 'Admin' ? 'pill-red' : 'pill-blue'}">${person.role === 'Admin' ? 'অ্যাডমিন' : 'মডারেটর'}</span>
+            <span class="pill ${person.role === 'Admin' ? 'pill-red' : 'pill-blue'}">${escapeHtml(person.role)}</span>
           </div>
-          ${state.role === 'Coordinator' || state.role === 'Admin'
-            ? `<button class="btn btn-outline" type="button" onclick="setStaffRole('${escapeHtml(person.id)}', '${person.role === 'Admin' ? 'Moderator' : 'Admin'}')">${person.role === 'Admin' ? 'মডারেটর করুন' : 'অ্যাডমিন করুন'}</button>`
+          ${['Coordinator', 'Admin'].includes(state.role)
+            ? `<button class="btn btn-outline" type="button" onclick="setStaffRole('${escapeHtml(person.id)}', '${person.role === 'Admin' ? 'Moderator' : 'Admin'}')">Make ${person.role === 'Admin' ? 'Moderator' : 'Admin'}</button>`
             : ''}
         </div>
-      `).join('') || '<div style="color:var(--muted);">এখনো পদবি দেওয়া কেউ নেই</div>';
+      `).join('') || '<div class="empty-state">No staff accounts assigned yet</div>';
+
       const select = document.getElementById('contributionStaff');
       const currentValue = select.value;
-      select.innerHTML = '<option value="">নাম লিখুন</option>' + staff.map(person =>
-        `<option value="${escapeHtml(person.id)}">${escapeHtml(person.name)} (${person.role === 'Admin' ? 'অ্যাডমিন' : 'মডারেটর'})</option>`
+      select.innerHTML = '<option value="">Select staff</option>' + staff.map(person =>
+        `<option value="${escapeHtml(person.id)}">${escapeHtml(person.name)} (${escapeHtml(person.role)})</option>`
       ).join('');
       select.value = currentValue;
+
       const totalBags = contributions.reduce((sum, entry) => sum + (Number(entry.bags) || 0), 0);
-      const summary = document.getElementById('contributionSummary');
-      if (summary) summary.textContent = `${month || 'সব মাস'}: মোট ${totalBags} ব্যাগ রক্তদানের হিসাব রয়েছে`;
+      document.getElementById('contributionSummary').textContent = `${month || 'All months'}: ${totalBags} bags recorded`;
       document.getElementById('contributionList').innerHTML = contributions.slice(0, 50).map(entry => `
         <div class="item">
           <div><strong>${escapeHtml(entry.staffName)}</strong>
-            <span class="pill ${entry.role === 'Admin' ? 'pill-red' : 'pill-blue'}">${entry.role === 'Admin' ? 'অ্যাডমিন' : 'মডারেটর'}</span>
-            <div style="font-size:12px;color:var(--muted);">${escapeHtml(entry.month)} • ${escapeHtml(entry.bags)} ব্যাগ • ${escapeHtml(entry.createdBy)}</div>
+            <span class="pill ${entry.role === 'Admin' ? 'pill-red' : 'pill-blue'}">${escapeHtml(entry.role)}</span>
+            <div class="request-meta">${escapeHtml(entry.month)} • ${escapeHtml(entry.bags)} bags • ${escapeHtml(entry.createdBy)}</div>
           </div>
         </div>
-      `).join('') || '<div style="color:var(--muted);">এই মাসের কোনো হিসাব নেই</div>';
+      `).join('') || '<div class="empty-state">No contributions recorded for this period</div>';
     }
 
     async function addContribution() {
@@ -2387,37 +1372,31 @@
       const staffName = document.getElementById('contributionStaffName').value.trim();
       const bags = Number(document.getElementById('contributionBags').value);
       if (!month || (!staffId && !staffName) || !Number.isInteger(bags) || bags < 1) {
-        showAppMessage('মাস, সদস্য এবং ব্যাগের সংখ্যা দিন', 'err');
+        showAppMessage('Enter month, member, and bag count', 'err');
         return;
       }
-      try {
-        await runWithMessage(async () => {
-          await apiJson('/api/contributions', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'x-auth-token': state.token },
-            body: JSON.stringify({ month, staffId, staffName, bags })
-          });
-          await refreshAll();
-        }, 'মাসিক রক্তদানের হিসাব যোগ হয়েছে');
-      } catch (error) {
-        showAppMessage(error.message || 'হিসাব যোগ হয়নি', 'err');
-      }
+      await runWithMessage(async () => {
+        await apiJson('/api/contributions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-auth-token': state.token },
+          body: JSON.stringify({ month, staffId, staffName, bags })
+        });
+        await refreshAll();
+      }, 'Contribution added');
     }
 
     async function loadOverview() {
-      const overviewHeaders = state.token ? { 'x-auth-token': state.token } : {};
-      const data = await apiJson('/api/overview', { headers: overviewHeaders });
+      const headers = state.token ? { 'x-auth-token': state.token } : {};
+      const data = await apiJson('/api/overview', { headers });
       document.getElementById('statDonors').textContent = data.donorsCount;
       document.getElementById('statPending').textContent = data.pendingRequestsCount;
       document.getElementById('statDone').textContent = data.fulfilledRequestsCount;
-      const adminCount = document.getElementById('adminDonorCount');
-      if (adminCount) adminCount.textContent = String(data.donorsCount || 0);
-
+      document.getElementById('adminDonorCount').textContent = String(data.donorsCount || 0);
       document.getElementById('auditLogList').innerHTML = (data.auditLogs || []).map(l => `
         <div class="item">
-          <div><strong>${l.action}</strong> • ${l.details}<div style="font-size:12px;color:var(--muted);">${l.actor} • ${new Date(l.at).toLocaleString()}</div></div>
+          <div><strong>${escapeHtml(l.action)}</strong> • ${escapeHtml(l.details)}<div class="request-meta">${escapeHtml(l.actor)} • ${escapeHtml(new Date(l.at).toLocaleString())}</div></div>
         </div>
-      `).join('') || '<div style="color:var(--muted);">কোনো লগ নেই</div>';
+      `).join('') || '<div class="empty-state">No audit logs available</div>';
     }
 
     async function loadDonors() {
@@ -2426,62 +1405,56 @@
         district: document.getElementById('filterDistrict').value,
         area: document.getElementById('filterArea').value.trim(),
         q: document.getElementById('filterQ').value.trim(),
-        neededDate: document.getElementById('filterNeededDate') ? document.getElementById('filterNeededDate').value : '',
+        neededDate: document.getElementById('filterNeededDate').value || '',
         verifiedOnly: document.getElementById('verifiedOnly').checked ? 'true' : 'false'
       });
-      const donorHeaders = state.token ? { 'x-auth-token': state.token } : {};
-      state.donors = await apiJson('/api/donors?' + params.toString(), { headers: donorHeaders });
+      const headers = state.token ? { 'x-auth-token': state.token } : {};
+      state.donors = await apiJson('/api/donors?' + params.toString(), { headers });
       document.getElementById('statReady').textContent = state.donors.filter(d => daysUntilReady(d.lastDonation) === 0).length;
-      const adminCount = document.getElementById('adminDonorCount');
-      if (adminCount) adminCount.textContent = String(state.donors.length);
 
       document.getElementById('donorList').innerHTML = state.donors.map(d => {
         const wait = daysUntilReady(d.lastDonation);
         const initial = escapeHtml(String(d.name || '?').trim().charAt(0));
         const safeId = escapeHtml(d.id);
-        const matchBadge = d.matchScore > 0
-          ? `<span class="pill pill-blue">${escapeHtml(d.matchLabel || 'মিল আছে')} • ${escapeHtml(d.matchScore)}</span>`
-          : '';
         const contactActions = [
-          d.phone ? `<a class="btn btn-red" href="tel:${encodeURIComponent(d.phone)}">কল</a>` : '',
+          d.phone ? `<a class="btn btn-red" href="tel:${encodeURIComponent(d.phone)}">Call</a>` : '',
           d.whatsappPhone ? `<a class="btn btn-green" href="${whatsappHref(d.whatsappPhone)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ''
         ].filter(Boolean).join('');
         return `
           <div class="item">
             <div class="donor-card-left">
               <div class="donor-avatar">${initial}</div>
-              <div class="donor-info">
+              <div>
                 <strong>${escapeHtml(d.name)}</strong>
                 <span class="pill pill-red">${escapeHtml(d.bloodGroup)}</span>
-                <span class="pill ${wait === 0 ? 'pill-green' : 'pill-amber'}">${wait === 0 ? 'প্রস্তুত' : wait + ' দিন বাকি'}</span>
-                ${d.verified ? '<span class="pill pill-blue">যাচাইকৃত</span>' : ''}
-                ${matchBadge}
+                <span class="pill ${wait === 0 ? 'pill-green' : 'pill-amber'}">${wait === 0 ? 'Ready' : wait + ' days left'}</span>
+                ${d.verified ? '<span class="pill pill-blue">Verified</span>' : ''}
                 <div class="donor-meta">${escapeHtml([d.district, d.area].filter(Boolean).join(' • '))} • ${safeId}</div>
               </div>
             </div>
             <div class="donor-detail-actions">
-              <button class="btn btn-outline" type="button" data-donor-id="${safeId}" onclick="openDonorDetails(this.dataset.donorId)">প্রোফাইল</button>
+              <button class="btn btn-outline" type="button" data-donor-id="${safeId}" onclick="openDonorDetails(this.dataset.donorId)">Profile</button>
               ${contactActions}
             </div>
           </div>
         `;
-      }).join('') || '<div style="color:var(--muted);">কোনো ডোনার পাওয়া যায়নি</div>';
+      }).join('') || '<div class="empty-state">No matching donors found</div>';
 
       document.getElementById('adminDonorList').innerHTML = state.donors.map(d => `
         <div class="item">
           <div>
             <strong>${escapeHtml(d.name)}</strong> (${escapeHtml(d.id)}) <span class="pill pill-red">${escapeHtml(d.bloodGroup)}</span>
-            ${d.verified ? '<span class="pill pill-blue">যাচাইকৃত</span>' : '<span class="pill pill-amber">যাচাই বাকি</span>'}
-            <div style="font-size:12px;color:var(--muted);">${escapeHtml(d.phone || 'ফোন গোপন')} • ${escapeHtml([d.district, d.area].filter(Boolean).join(', '))}</div>
+            ${d.verified ? '<span class="pill pill-blue">Verified</span>' : '<span class="pill pill-amber">Pending</span>'}
+            <div class="donor-meta">${escapeHtml(d.phone || 'Hidden')} • ${escapeHtml([d.district, d.area].filter(Boolean).join(', '))}</div>
           </div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn ${d.verified ? 'btn-outline' : 'btn-green'}" onclick="toggleVerify('${d.id}', ${!d.verified})">${d.verified ? 'যাচাই বাতিল' : 'যাচাই করুন'}</button>
-            ${state.role === 'Admin' || state.role === 'Coordinator' ? `<button class="btn btn-outline" onclick="openPasswordReset('${d.id}')">পাসওয়ার্ড সেট/রিসেট</button>` : ''}
-            ${['Coordinator', 'Admin'].includes(state.role) ? `<button class="btn btn-outline" onclick="setStaffRole('${d.id}', '${d.staffRole === 'Moderator' ? 'Admin' : 'Moderator'}')">${d.staffRole === 'Admin' ? 'মডারেটর করুন' : d.staffRole === 'Moderator' ? 'অ্যাডমিন করুন' : 'মডারেটর করুন'}</button>` : ''}
-            <button class="btn btn-red" onclick="deleteDonor('${d.id}')">মুছুন</button>
+          <div class="donor-detail-actions">
+            <button class="btn ${d.verified ? 'btn-outline' : 'btn-green'}" onclick="toggleVerify('${escapeHtml(d.id)}', ${!d.verified})">${d.verified ? 'Unverify' : 'Verify'}</button>
+            ${['Admin', 'Coordinator'].includes(state.role) ? `<button class="btn btn-outline" onclick="openPasswordReset('${escapeHtml(d.id)}')">Reset Password</button>` : ''}
+            ${['Coordinator', 'Admin'].includes(state.role) ? `<button class="btn btn-outline" onclick="setStaffRole('${escapeHtml(d.id)}', '${d.staffRole === 'Moderator' ? 'Admin' : 'Moderator'}')">Make ${d.staffRole === 'Moderator' ? 'Admin' : 'Moderator'}</button>` : ''}
+            <button class="btn btn-red" onclick="deleteDonor('${escapeHtml(d.id)}')">Delete</button>
           </div>
         </div>
-      `).join('') || '<div style="color:var(--muted);">কোনো ডোনার নেই</div>';
+      `).join('') || '<div class="empty-state">No donors found</div>';
     }
 
     function whatsappHref(phone) {
@@ -2494,22 +1467,21 @@
       try {
         const donor = await apiJson(`/api/donors/${encodeURIComponent(id)}`);
         const actions = [
-          donor.phone ? `<a class="btn btn-red" href="tel:${encodeURIComponent(donor.phone)}">কল করুন</a>` : '',
+          donor.phone ? `<a class="btn btn-red" href="tel:${encodeURIComponent(donor.phone)}">Call</a>` : '',
           donor.whatsappPhone ? `<a class="btn btn-green" href="${whatsappHref(donor.whatsappPhone)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ''
         ].filter(Boolean).join('');
         document.getElementById('donorDetailContent').innerHTML = `
           <div class="donor-avatar" aria-hidden="true">${escapeHtml(String(donor.name || '?').trim().charAt(0))}</div>
           <h2 id="donorDetailTitle">${escapeHtml(donor.name)}</h2>
-          <p><span class="pill pill-red">${escapeHtml(donor.bloodGroup)}</span>
-            ${donor.verified ? '<span class="pill pill-green">যাচাইকৃত</span>' : ''}</p>
+          <p><span class="pill pill-red">${escapeHtml(donor.bloodGroup)}</span> ${donor.verified ? '<span class="pill pill-green">Verified</span>' : ''}</p>
           <p>${escapeHtml([donor.district, donor.area].filter(Boolean).join(', '))}</p>
-          <p>সর্বশেষ রক্তদান: ${escapeHtml(donor.lastDonation || 'তথ্য নেই')}</p>
-          <p>মোট রক্তদান: ${escapeHtml(donor.totalDonations || 0)} বার</p>
-          ${actions ? `<div class="donor-detail-actions">${actions}</div>` : '<p class="field-help">ডোনার যোগাযোগের তথ্য প্রকাশ করেননি।</p>'}
+          <p>Last Donation: ${escapeHtml(donor.lastDonation || 'N/A')}</p>
+          <p>Total Donations: ${escapeHtml(donor.totalDonations || 0)}</p>
+          ${actions ? `<div class="donor-detail-actions">${actions}</div>` : '<p class="field-help">Contact details are private.</p>'}
         `;
         document.getElementById('donorDetailModal').classList.remove('hidden');
       } catch (error) {
-        showAppMessage(error.message || 'ডোনার প্রোফাইল খোলা যায়নি', 'err');
+        showAppMessage(error.message || 'Could not load donor details', 'err');
       }
     }
 
@@ -2528,8 +1500,6 @@
 
     function closePasswordReset() {
       document.getElementById('passwordResetModal').classList.add('hidden');
-      document.getElementById('resetDonorPassword').value = '';
-      document.getElementById('resetDonorPasswordConfirm').value = '';
       state.resetDonorId = null;
     }
 
@@ -2540,36 +1510,26 @@
       if (!state.resetDonorId) return;
       if (password.length < 8 || password.length > 128) {
         msg.className = 'msg err';
-        msg.textContent = 'পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে';
+        msg.textContent = 'Password must be 8 to 128 characters';
         return;
       }
       if (password !== confirmation) {
         msg.className = 'msg err';
-        msg.textContent = 'দুটি পাসওয়ার্ড মিলছে না';
+        msg.textContent = 'Passwords do not match';
         return;
       }
       try {
-        await apiJson(`/api/donors/${state.resetDonorId}/password`, {
+        await apiJson(`/api/donors/${encodeURIComponent(state.resetDonorId)}/password`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json', 'x-auth-token': state.token },
           body: JSON.stringify({ password })
         });
         closePasswordReset();
-        showAppMessage('ডোনারের পাসওয়ার্ড সেট/রিসেট হয়েছে', 'ok');
+        showAppMessage('Donor password updated', 'ok');
       } catch (error) {
         msg.className = 'msg err';
-        msg.textContent = error.message || 'পাসওয়ার্ড সেট করা যায়নি';
+        msg.textContent = error.message || 'Failed to update password';
       }
-    }
-
-    function escapeHtml(value) {
-      return String(value == null ? '' : value).replace(/[&<>"']/g, char => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      })[char]);
     }
 
     function requestStatusLabel(status) {
@@ -2590,46 +1550,39 @@
     }
 
     async function loadRequests() {
-      const requestHeaders = state.token ? { 'x-auth-token': state.token } : {};
-      state.requests = await apiJson('/api/requests', { headers: requestHeaders });
+      const headers = state.token ? { 'x-auth-token': state.token } : {};
+      state.requests = await apiJson('/api/requests', { headers });
       const activeRequests = state.requests.filter(r => ['Pending', 'DonorResponded'].includes(r.status)).slice(0, 5);
       document.getElementById('publicRequestList').innerHTML = activeRequests.map(r => `
-        <div class="item request-card">
-          <div>
-            <span class="request-group">${escapeHtml(r.bloodGroup)} রক্ত প্রয়োজন</span>
-            <div class="request-meta">${escapeHtml(r.patientProblem || 'সমস্যা উল্লেখ নেই')} • ${escapeHtml(r.bags)} ব্যাগ • ${escapeHtml(r.urgency || 'জরুরি')} • ${requestStatusLabel(r.status)}${r.acceptedDonorCount ? ` (${escapeHtml(r.acceptedDonorCount)}/${escapeHtml(r.bags)} ডোনার)` : ''} • ${escapeHtml(r.district)} • ${escapeHtml(r.neededDate || new Date(r.createdAt).toLocaleDateString('bn-BD'))}${r.referenceName ? ` • রেফারেন্স: ${escapeHtml(r.referenceName)}${r.referencePhone ? ` (${escapeHtml(r.referencePhone)})` : ''}` : ''}</div>
-          </div>
-          <button class="btn btn-green" type="button" data-request-group="${escapeHtml(r.bloodGroup)}" data-request-district="${escapeHtml(r.district || '')}" data-request-area="${escapeHtml(r.area || '')}" data-request-date="${escapeHtml(r.neededDate || '')}" onclick="searchRequestDonors(this.dataset.requestGroup, this.dataset.requestDistrict, this.dataset.requestArea, this.dataset.requestDate)">ডোনার খুঁজুন</button>
-        </div>
-      `).join('') || '<div class="request-empty">এখন কোনো খোলা রক্তের আবেদন নেই। <button type="button" onclick="switchTab(\'request\')">আবেদন জানান</button></div>';
-
-      const adminRequestList = document.getElementById('adminRequestList');
-      if (adminRequestList) adminRequestList.innerHTML = state.requests.map(r => `
         <div class="item">
           <div>
-            <strong>${escapeHtml(r.patientName)}</strong> <span class="pill pill-red">${escapeHtml(r.bloodGroup)}</span>
-            <span class="pill ${requestStatusClass(r.status)}">${requestStatusLabel(r.status)}</span>
-            <div style="font-size:12px;color:var(--muted);">${escapeHtml(r.hospital)} • ${escapeHtml(r.district)} • সমস্যা: ${escapeHtml(r.patientProblem || 'উল্লেখ নেই')} • ${escapeHtml(r.bags)} ব্যাগ • ${escapeHtml(r.contact)} • রেফারেন্স: ${escapeHtml(r.referenceName || 'উল্লেখ নেই')} (${escapeHtml(r.referencePhone || 'নম্বর নেই')}) • ${r.hemoglobin !== null && r.hemoglobin !== undefined ? `Hb ${escapeHtml(r.hemoglobin)} g/dL • ` : ''}${escapeHtml(r.neededDate || '')} • (${escapeHtml(r.id)})</div>
-            ${renderRequestResponses(r.donorResponses)}
+            <strong>${escapeHtml(r.bloodGroup)} Blood Needed</strong>
+            <div class="request-meta">${escapeHtml(r.patientProblem || 'N/A')} • ${escapeHtml(r.bags)} bags • ${escapeHtml(r.urgency || 'Urgent')} • ${requestStatusLabel(r.status)} • ${escapeHtml(r.district)} • ${escapeHtml(r.neededDate || '')}</div>
           </div>
-          <div style="display:flex;gap:6px;">
-            ${r.status === 'PendingApproval'
-              ? `<button class="btn btn-green" data-request-id="${escapeHtml(r.id)}" onclick="updateReq(this.dataset.requestId, 'Pending')">অনুমোদন ও ডোনারকে জানানো</button>`
-              : ['Pending', 'DonorResponded'].includes(r.status)
-                ? `<button class="btn btn-green" data-request-id="${escapeHtml(r.id)}" onclick="updateReq(this.dataset.requestId, 'Fulfilled')">সম্পন্ন করুন</button>`
-                : ''}
-            <button class="btn btn-red" data-request-id="${escapeHtml(r.id)}" onclick="deleteReq(this.dataset.requestId)">মুছুন</button>
-          </div>
+          <button class="btn btn-green" type="button" onclick="searchRequestDonors('${escapeHtml(r.bloodGroup)}', '${escapeHtml(r.district || '')}', '${escapeHtml(r.area || '')}', '${escapeHtml(r.neededDate || '')}')">Find Donors</button>
         </div>
-      `).join('') || '<div style="color:var(--muted);">কোনো রিকোয়েস্ট নেই</div>';
-    }
+      `).join('') || '<div class="request-empty">No open blood requests right now.</div>';
 
-    function renderRequestResponses(responses) {
-      if (!Array.isArray(responses) || responses.length === 0) return '';
-      const accepted = responses.filter(item => item.response === 'accepted');
-      const declinedCount = responses.filter(item => item.response === 'declined').length;
-      const names = accepted.map(item => escapeHtml(item.donorName || item.donorId)).join(', ');
-      return `<div style="font-size:12px;color:var(--muted);margin-top:5px;">ডোনার সাড়া: ${accepted.length} জন${names ? ` — ${names}` : ''}${declinedCount ? ` • ${declinedCount} জন পারেননি` : ''}</div>`;
+      const adminRequestList = document.getElementById('adminRequestList');
+      if (adminRequestList) {
+        adminRequestList.innerHTML = state.requests.map(r => `
+          <div class="item">
+            <div>
+              <strong>${escapeHtml(r.patientName)}</strong> <span class="pill pill-red">${escapeHtml(r.bloodGroup)}</span>
+              <span class="pill ${requestStatusClass(r.status)}">${requestStatusLabel(r.status)}</span>
+              <div class="request-meta">${escapeHtml(r.hospital)} • ${escapeHtml(r.district)} • ${escapeHtml(r.bags)} bags • ${escapeHtml(r.contact)} • (${escapeHtml(r.id)})</div>
+            </div>
+            <div class="donor-detail-actions">
+              ${r.status === 'PendingApproval'
+                ? `<button class="btn btn-green" onclick="updateReq('${escapeHtml(r.id)}', 'Pending')">Approve & Notify</button>`
+                : ['Pending', 'DonorResponded'].includes(r.status)
+                  ? `<button class="btn btn-green" onclick="updateReq('${escapeHtml(r.id)}', 'Fulfilled')">Mark Fulfilled</button>`
+                  : ''}
+              <button class="btn btn-red" onclick="deleteReq('${escapeHtml(r.id)}')">Delete</button>
+            </div>
+          </div>
+        `).join('') || '<div class="empty-state">No requests found</div>';
+      }
     }
 
     async function loadDonorRequests() {
@@ -2638,39 +1591,26 @@
         list.innerHTML = '';
         return;
       }
-      const requests = await apiJson('/api/donor-requests', {
-        headers: { 'x-auth-token': state.token }
-      });
+      const requests = await apiJson('/api/donor-requests', { headers: { 'x-auth-token': state.token } });
       list.innerHTML = requests.map(request => {
-        let actions;
-        if (request.response === 'accepted') {
-          actions = `<span class="pill pill-green">আপনি সাহায্য করতে রাজি</span><button class="btn btn-outline" data-request-id="${escapeHtml(request.id)}" onclick="respondToRequest(this.dataset.requestId, 'declined')">এখন আর পারব না</button>`;
-        } else if (request.response === 'declined') {
-          actions = `<span class="pill pill-amber">আপনি পারবেন না বলেছেন</span><button class="btn btn-green" data-request-id="${escapeHtml(request.id)}" onclick="respondToRequest(this.dataset.requestId, 'accepted')">আমি সাহায্য করতে পারব</button>`;
-        } else {
-          actions = `<button class="btn btn-green" data-request-id="${escapeHtml(request.id)}" onclick="respondToRequest(this.dataset.requestId, 'accepted')">আমি সাহায্য করতে পারব</button><button class="btn btn-outline" data-request-id="${escapeHtml(request.id)}" onclick="respondToRequest(this.dataset.requestId, 'declined')">এখন পারব না</button>`;
-        }
-        return `<div class="item"><div><strong>${escapeHtml(request.bloodGroup)} • ${escapeHtml(request.bags)} ব্যাগ</strong>        <div class="request-meta">${escapeHtml(request.hospital)} • ${escapeHtml([request.district, request.area].filter(Boolean).join(', '))} • ${escapeHtml(request.neededDate)} • ${escapeHtml(request.acceptedDonorCount)}/${escapeHtml(request.bags)} ডোনার সাড়া দিয়েছেন</div><div class="donor-request-actions">${actions}</div></div></div>`;
-      }).join('') || '<div class="request-empty">এখন আপনার জন্য মিলে যাওয়া কোনো খোলা আবেদন নেই।</div>';
+        const actions = request.response === 'accepted'
+          ? `<span class="pill pill-green">Accepted</span><button class="btn btn-outline" onclick="respondToRequest('${escapeHtml(request.id)}', 'declined')">Withdraw</button>`
+          : request.response === 'declined'
+            ? `<span class="pill pill-amber">Declined</span><button class="btn btn-green" onclick="respondToRequest('${escapeHtml(request.id)}', 'accepted')">Accept</button>`
+            : `<button class="btn btn-green" onclick="respondToRequest('${escapeHtml(request.id)}', 'accepted')">Accept</button><button class="btn btn-outline" onclick="respondToRequest('${escapeHtml(request.id)}', 'declined')">Decline</button>`;
+        return `<div class="item"><div><strong>${escapeHtml(request.bloodGroup)} • ${escapeHtml(request.bags)} bags</strong><div class="request-meta">${escapeHtml(request.hospital)} • ${escapeHtml(request.district)} • ${escapeHtml(request.neededDate)}</div><div class="donor-request-actions">${actions}</div></div></div>`;
+      }).join('') || '<div class="request-empty">No matching open requests right now.</div>';
     }
 
     async function respondToRequest(id, response) {
-      try {
+      await runWithMessage(async () => {
         await apiJson(`/api/requests/${encodeURIComponent(id)}/respond`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-auth-token': state.token },
           body: JSON.stringify({ response })
         });
         await refreshAll();
-        showAppMessage(
-          response === 'accepted'
-            ? 'আপনার সাড়া সমন্বয়কারীর কাছে গেছে; যোগাযোগের জন্য তিনি ব্যবস্থা করবেন'
-            : 'আপনার উত্তর সংরক্ষণ করা হয়েছে',
-          'ok'
-        );
-      } catch (error) {
-        showAppMessage(error.message || 'উত্তর পাঠানো যায়নি', 'err');
-      }
+      }, 'Response recorded');
     }
 
     async function filterDonors() {
@@ -2678,10 +1618,7 @@
     }
 
     function normalizeContactPhone(phone) {
-      const englishDigits = String(phone || '').replace(/[০-৯]/g, digit =>
-        String(digit.charCodeAt(0) - '০'.charCodeAt(0))
-      );
-      let digits = englishDigits.replace(/\D/g, '');
+      let digits = String(phone || '').replace(/\D/g, '');
       if (digits.startsWith('880')) digits = '0' + digits.slice(3);
       if (digits.length === 10 && digits.startsWith('1')) digits = '0' + digits;
       return /^01[3-9]\d{8}$/.test(digits) ? digits : '';
@@ -2691,81 +1628,40 @@
       const container = document.getElementById('contactDonorResults');
       container.classList.remove('hidden');
       if (message) {
-        container.replaceChildren();
-        const paragraph = document.createElement('p');
-        paragraph.className = 'contact-hint';
-        paragraph.textContent = message;
-        container.appendChild(paragraph);
+        container.innerHTML = `<p class="contact-hint">${escapeHtml(message)}</p>`;
         return;
       }
-
-      container.innerHTML = `
-        <h3>আপনার ফোন কন্ট্যাক্টে পাওয়া ডোনার (${donors.length})</h3>
-        ${donors.map(donor => `
-          <div class="item">
-            <div class="donor-card-left">
-              <div class="donor-avatar">${escapeHtml(String(donor.name || '?').trim().charAt(0))}</div>
-              <div class="donor-info">
-                <strong>${escapeHtml(donor.name || 'নাম নেই')}</strong>
-                <span class="pill pill-red">${escapeHtml(donor.bloodGroup)}</span>
-                <div class="donor-meta">${escapeHtml([donor.district, donor.area].filter(Boolean).join(' • '))}</div>
-              </div>
-            </div>
-            <div class="donor-detail-actions">
-              <button class="btn btn-outline" type="button" data-donor-id="${escapeHtml(donor.id)}" onclick="openDonorDetails(this.dataset.donorId)">প্রোফাইল</button>
-              <a class="btn btn-red" href="tel:${encodeURIComponent(donor.phone)}">কল</a>
-              ${donor.whatsappPhone ? `<a class="btn btn-green" href="${whatsappHref(donor.whatsappPhone)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ''}
-            </div>
-          </div>
-        `).join('') || '<p class="contact-hint">নির্বাচিত কন্ট্যাক্টগুলোর সঙ্গে মেলে এমন প্রকাশ্য ডোনার পাওয়া যায়নি।</p>'}
-      `;
+      container.innerHTML = `<h3>Matching Contacts (${donors.length})</h3>` + (donors.map(donor => `
+        <div class="item">
+          <div><strong>${escapeHtml(donor.name)}</strong> <span class="pill pill-red">${escapeHtml(donor.bloodGroup)}</span></div>
+          <a class="btn btn-red" href="tel:${encodeURIComponent(donor.phone)}">Call</a>
+        </div>
+      `).join('') || '<p class="contact-hint">No matching donors in selected contacts.</p>');
     }
 
     async function findDonorsInContacts() {
       if (!window.isSecureContext || !navigator.contacts || typeof navigator.contacts.select !== 'function') {
-        showContactDonorResults('ফোন কন্ট্যাক্ট বাছাইয়ের সুবিধা Android-এর সমর্থিত ব্রাউজারে HTTPS সংযোগে পাওয়া যায়। চাইলে নিচের ফিল্টার দিয়ে ডোনার খুঁজুন।');
+        showContactDonorResults('Contact picker is available on supported Android browsers over HTTPS.');
         return;
       }
-
       try {
         const contacts = await navigator.contacts.select(['name', 'tel'], { multiple: true });
-        const contactPhones = new Set(
-          contacts.flatMap(contact => (contact.tel || []).map(normalizeContactPhone)).filter(Boolean)
-        );
-        if (!contactPhones.size) {
-          showContactDonorResults('নির্বাচিত কন্ট্যাক্টে ব্যবহারযোগ্য বাংলাদেশি মোবাইল নম্বর পাওয়া যায়নি।');
-          return;
-        }
-
+        const phones = new Set(contacts.flatMap(c => (c.tel || []).map(normalizeContactPhone)).filter(Boolean));
         const donors = await apiJson('/api/donors?bloodGroup=ALL');
-        const matches = donors.filter(donor =>
-          donor.showPhone !== false && contactPhones.has(normalizeContactPhone(donor.phone))
-        );
-        showContactDonorResults('', matches);
+        showContactDonorResults('', donors.filter(d => d.showPhone !== false && phones.has(normalizeContactPhone(d.phone))));
       } catch (error) {
-        if (error.name === 'AbortError') return;
-        showAppMessage(error.message || 'ফোন কন্ট্যাক্ট থেকে ডোনার খোঁজা যায়নি', 'err');
+        if (error.name !== 'AbortError') showAppMessage(error.message || 'Contact search failed', 'err');
       }
     }
 
     function searchRequestDonors(bloodGroup, district, area, neededDate) {
       const filter = document.getElementById('filterGroup');
-      if (!Array.from(filter.options).some(option => option.value === bloodGroup)) {
-        showAppMessage('এই আবেদনের রক্তের গ্রুপটি দিয়ে ডোনার খোঁজা যাচ্ছে না', 'err');
-        return;
-      }
       filter.value = bloodGroup;
-      document.getElementById('searchGroup').value = bloodGroup;
-      document.querySelectorAll('.donor-search-group .blood-group-option').forEach(option => {
-        const selected = option.textContent.trim() === bloodGroup;
-        option.classList.toggle('selected', selected);
-        option.setAttribute('aria-pressed', String(selected));
-      });
+      syncSearchGroupFromFilter();
       document.getElementById('filterDistrict').value = district || '';
       document.getElementById('filterArea').value = area || '';
       document.getElementById('filterNeededDate').value = neededDate || '';
       switchTab('search');
-      filter.focus();
       void filterDonors();
     }
 
@@ -2773,12 +1669,17 @@
       const empty = document.getElementById('profileEmpty');
       const content = document.getElementById('profileContent');
       const found = state.donor || state.donors.find(d => d.phone === state.user || d.id === state.user);
-      if (!found) { empty.classList.remove('hidden'); content.classList.add('hidden'); return; }
+      if (!found) {
+        empty.classList.remove('hidden');
+        content.classList.add('hidden');
+        return;
+      }
       state.donor = found;
-      empty.classList.add('hidden'); content.classList.remove('hidden');
+      empty.classList.add('hidden');
+      content.classList.remove('hidden');
       document.getElementById('profId').textContent = found.id;
       document.getElementById('profGroup').textContent = found.bloodGroup;
-      document.getElementById('profVerified').textContent = found.verified ? 'যাচাইকৃত' : 'যাচাই বাকি';
+      document.getElementById('profVerified').textContent = found.verified ? 'Verified' : 'Pending';
       document.getElementById('profName').value = found.name || '';
       document.getElementById('profEmail').value = found.email || '';
       document.getElementById('profDistrict').value = found.district || '';
@@ -2792,55 +1693,13 @@
       document.getElementById('profShowWhatsApp').checked = found.showWhatsApp === true;
       document.getElementById('profEmailAlerts').checked = found.emailAlerts === true;
       document.getElementById('profReadinessReminders').checked = found.readinessReminders === true;
+
       const waitDays = daysUntilReady(found.lastDonation);
       const notice = document.getElementById('donationSafetyNotice');
       notice.hidden = waitDays === 0;
       if (waitDays > 0) {
         document.getElementById('donationSafetyText').textContent =
-          `আপনার শেষ রক্তদানের তারিখ ${found.lastDonation}। এই প্রোফাইলে লিঙ্গভিত্তিক তথ্য নেই, তাই সতর্কতার জন্য ১৬ সপ্তাহের বিরতি ধরা হয়েছে; NHSBT-এর নির্দেশনায় পুরুষদের ১২ সপ্তাহ ও নারীদের ১৬ সপ্তাহ বিরতির কথা বলা আছে। আরও ${waitDays} দিন পর এই অনুস্মারক শেষ হবে। আপনার স্থানীয় রক্তকেন্দ্রের নিয়ম ও স্বাস্থ্য পরীক্ষা চূড়ান্ত—তার আগে দান করবেন না।`;
-      }
-    }
-
-    async function requestProfileEmailOtp() {
-      const email = document.getElementById('profNewEmail').value.trim().toLowerCase();
-      const status = document.getElementById('profEmailOtpStatus');
-      if (!email) {
-        status.className = 'msg err';
-        status.textContent = 'নতুন ইমেইল ঠিকানা দিন';
-        return;
-      }
-      try {
-        await apiJson('/api/auth/email-otp/request', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-auth-token': state.token },
-          body: JSON.stringify({ email, purpose: 'link' })
-        });
-        status.className = 'field-help status-success';
-        status.textContent = 'যাচাইকরণ কোড পাঠানো হয়েছে।';
-      } catch (error) {
-        status.className = 'msg err';
-        status.textContent = error.message || 'কোড পাঠানো যায়নি';
-      }
-    }
-
-    async function verifyProfileEmailOtp() {
-      const email = document.getElementById('profNewEmail').value.trim().toLowerCase();
-      const code = document.getElementById('profEmailOtp').value.trim();
-      const status = document.getElementById('profEmailOtpStatus');
-      try {
-        const result = await apiJson('/api/auth/email-otp/verify', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-auth-token': state.token },
-          body: JSON.stringify({ email, code, purpose: 'link' })
-        });
-        state.donor = result.donor;
-        document.getElementById('profEmailOtp').value = '';
-        renderProfile();
-        status.className = 'field-help status-success';
-        status.textContent = 'ইমেইল যাচাই ও আপডেট সম্পন্ন হয়েছে।';
-      } catch (error) {
-        status.className = 'msg err';
-        status.textContent = error.message || 'ইমেইল যাচাই করা যায়নি';
+          `Last donation: ${found.lastDonation}. Approximately ${waitDays} days remaining in the 16-week interval.`;
       }
     }
 
@@ -2850,18 +1709,18 @@
       const whatsappPhone = document.getElementById('profWhatsApp').value.trim();
       if (document.getElementById('profShowWhatsApp').checked && !whatsappPhone) {
         msg.className = 'msg err';
-        msg.textContent = 'WhatsApp চালু করতে আগে নম্বর দিন';
+        msg.textContent = 'Enter a WhatsApp number to enable WhatsApp contact';
         return;
       }
       const currentPassword = document.getElementById('profCurrentPassword').value;
       const newPassword = document.getElementById('profNewPassword').value;
       if ((currentPassword || newPassword) && (!currentPassword || newPassword.length < 8)) {
         msg.className = 'msg err';
-        msg.textContent = 'বর্তমান ও কমপক্ষে ৮ অক্ষরের নতুন পাসওয়ার্ড দিন';
+        msg.textContent = 'Enter current password and a new password (8+ chars)';
         return;
       }
       try {
-        state.donor = await apiJson('/api/donors/' + state.donor.id, {
+        state.donor = await apiJson('/api/donors/' + encodeURIComponent(state.donor.id), {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json', 'x-auth-token': state.token },
           body: JSON.stringify({
@@ -2879,17 +1738,17 @@
             readinessReminders: document.getElementById('profReadinessReminders').checked,
             age: document.getElementById('profAge').value,
             weight: document.getElementById('profWeight').value,
-            ...(currentPassword || newPassword
-              ? { currentPassword, newPassword }
-              : {})
+            ...(currentPassword || newPassword ? { currentPassword, newPassword } : {})
           })
         });
         document.getElementById('profCurrentPassword').value = '';
         document.getElementById('profNewPassword').value = '';
-        msg.className = 'msg ok'; msg.textContent = 'প্রোফাইল সফলভাবে আপডেট হয়েছে';
+        msg.className = 'msg ok';
+        msg.textContent = 'Profile updated';
         await refreshAll();
       } catch (error) {
-        msg.className = 'msg err'; msg.textContent = error.message || 'আপডেট হয়নি';
+        msg.className = 'msg err';
+        msg.textContent = error.message || 'Update failed';
       }
     }
 
@@ -2900,24 +1759,23 @@
 
     function confirmDonationLog() {
       closeDonationWarning(false);
-      saveDonationLog();
+      void saveDonationLog();
     }
 
     async function addDonationLog() {
       if (!state.donor) return;
       const date = document.getElementById('donDate').value;
+      const msg = document.getElementById('profMsg');
       if (!date) {
-        const msg = document.getElementById('profMsg');
         msg.className = 'msg err';
-        msg.textContent = 'রক্তদানের তারিখ দিন';
+        msg.textContent = 'Select a donation date';
         return;
       }
       const selectedDate = Date.parse(date + 'T00:00:00Z');
       const today = Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z');
       if (!Number.isFinite(selectedDate) || selectedDate > today) {
-        const msg = document.getElementById('profMsg');
         msg.className = 'msg err';
-        msg.textContent = 'আজকের পরের কোনো তারিখ রক্তদানের রেকর্ডে দেওয়া যাবে না';
+        msg.textContent = 'Donation date cannot be in the future';
         return;
       }
       if (state.donor.lastDonation && date >= String(state.donor.lastDonation).slice(0, 10)) {
@@ -2927,7 +1785,7 @@
           const remaining = Math.max(1, MIN_DONATION_INTERVAL_DAYS - elapsedDays);
           state.pendingDonationDate = date;
           document.getElementById('donationWarningText').textContent =
-            `আপনার আগের রক্তদানের পর মাত্র ${elapsedDays} দিন হয়েছে। NHSBT-এর নির্দেশনায় পুরুষদের ক্ষেত্রে ১২ সপ্তাহ এবং নারীদের ক্ষেত্রে ১৬ সপ্তাহ বিরতির কথা বলা হয়েছে। এই প্রোফাইলে লিঙ্গভিত্তিক তথ্য নেই, তাই ১৬ সপ্তাহকে সতর্কতামূলক অনুস্মারক হিসেবে ব্যবহার করছি—আরও প্রায় ${remaining} দিন অপেক্ষা করুন এবং স্থানীয় রক্তকেন্দ্রের পরামর্শ নিন।`;
+            `Only ${elapsedDays} days have passed since your last donation. About ${remaining} days remain in the 16-week interval.`;
           document.getElementById('donationWarningModal').classList.remove('hidden');
           return;
         }
@@ -2939,7 +1797,7 @@
       if (!state.donor) return;
       const msg = document.getElementById('profMsg');
       try {
-        state.donor = await apiJson(`/api/donors/${state.donor.id}/donations`, {
+        state.donor = await apiJson(`/api/donors/${encodeURIComponent(state.donor.id)}/donations`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-auth-token': state.token },
           body: JSON.stringify({
@@ -2949,43 +1807,27 @@
           })
         });
         state.pendingDonationDate = '';
-        msg.className = 'msg ok'; msg.textContent = 'রক্তদানের রেকর্ড যোগ হয়েছে';
+        msg.className = 'msg ok';
+        msg.textContent = 'Donation record saved';
         await refreshAll();
       } catch (error) {
-        msg.className = 'msg err'; msg.textContent = error.message || 'লগ সেভ হয়নি';
+        msg.className = 'msg err';
+        msg.textContent = error.message || 'Failed to save log';
       }
     }
 
     async function registerDonor() {
       const msg = document.getElementById('regMsg');
-      const email = document.getElementById('regEmail').value.trim().toLowerCase();
-      const emailVerificationToken = state.registrationEmailVerificationToken;
-      const whatsappPhone = document.getElementById('regWhatsApp').value.trim();
-      const birthDate = document.getElementById('regBirthDate').value;
-      const age = calculateAgeFromBirthDate(birthDate);
       const password = document.getElementById('regPassword').value;
       const passwordConfirm = document.getElementById('regPasswordConfirm').value;
       if (password.length < 8 || password.length > 128) {
         msg.className = 'msg err';
-        msg.textContent = 'পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে';
+        msg.textContent = 'Password must be 8 to 128 characters';
         return;
       }
       if (password !== passwordConfirm) {
         msg.className = 'msg err';
-        msg.textContent = 'দুটি পাসওয়ার্ড মিলছে না';
-        return;
-      }
-      if (email && !emailVerificationToken) {
-        // Email verification is optional when SMTP is not configured.
-      }
-      if (document.getElementById('regShowWhatsApp').checked && !whatsappPhone) {
-        msg.className = 'msg err';
-        msg.textContent = 'WhatsApp চালু করতে আগে নম্বর দিন';
-        return;
-      }
-      if (birthDate && age === null) {
-        msg.className = 'msg err';
-        msg.textContent = 'সঠিক জন্মতারিখ দিন';
+        msg.textContent = 'Passwords do not match';
         return;
       }
       try {
@@ -2993,14 +1835,14 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            email,
-            emailVerificationToken,
+            email: document.getElementById('regEmail').value.trim().toLowerCase(),
+            emailVerificationToken: state.registrationEmailVerificationToken,
             password,
             name: document.getElementById('regName').value.trim(),
             bloodGroup: document.getElementById('regGroup').value,
             phone: document.getElementById('regPhone').value.trim(),
             altPhone: document.getElementById('regAltPhone').value.trim(),
-            whatsappPhone,
+            whatsappPhone: document.getElementById('regWhatsApp').value.trim(),
             availableForRequests: document.getElementById('regAvailableForRequests').checked,
             showPhone: document.getElementById('regShowPhone').checked,
             showWhatsApp: document.getElementById('regShowWhatsApp').checked,
@@ -3010,7 +1852,7 @@
             district: document.getElementById('regDistrict').value,
             area: document.getElementById('regArea').value.trim(),
             lastDonation: document.getElementById('regLastDate').value || null,
-            age,
+            age: calculateAgeFromBirthDate(document.getElementById('regBirthDate').value),
             weight: document.getElementById('regWeight').value
           })
         });
@@ -3019,16 +1861,13 @@
         state.user = donor.phone;
         state.donor = donor;
         state.token = token;
-        state.registrationEmailVerificationToken = null;
         updateUIForRole();
-        document.getElementById('profMsg').className = 'msg ok';
-        document.getElementById('profMsg').textContent = donor.email
-          ? `নিবন্ধন সম্পন্ন! সমন্বয়কারীর যাচাই ও Push নোটিফিকেশন চালু করুন।`
-          : 'নিবন্ধন সম্পন্ন! সমন্বয়কারীর যাচাই ও Push নোটিফিকেশন চালু করুন।';
         switchTab('profile');
         void refreshAll();
+        showAppMessage('Registration completed', 'ok');
       } catch (error) {
-        msg.className = 'msg err'; msg.textContent = error.message || 'নিবন্ধন হয়নি';
+        msg.className = 'msg err';
+        msg.textContent = error.message || 'Registration failed';
       }
     }
 
@@ -3038,41 +1877,27 @@
       result.className = 'msg';
       result.textContent = '';
       timeline.classList.add('hidden');
-      timeline.innerHTML = '';
       try {
         const request = await apiJson('/api/requests/track', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            id: document.getElementById('trackRequestId').value.trim()
-          })
+          body: JSON.stringify({ id: document.getElementById('trackRequestId').value.trim() })
         });
-        const statuses = {
-          PendingApproval: 'আবেদনটি সমন্বয়কারীর পর্যালোচনায় আছে',
-          Pending: 'আবেদন অনুমোদিত; ডোনার খোঁজা হচ্ছে',
-          DonorResponded: 'ডোনার সাড়া দিয়েছেন; সমন্বয়কারী যোগাযোগ করবেন',
-          Fulfilled: 'আবেদনটি সম্পন্ন হয়েছে',
-          Expired: 'আবেদনের সময়সীমা শেষ হয়েছে'
-        };
         result.className = 'msg ok';
-        result.textContent = `${request.id}: ${statuses[request.status] || 'আবেদনের অবস্থা হালনাগাদ হচ্ছে'} • ${request.bloodGroup} • ${escapeHtml(request.district)} • সমস্যা: ${escapeHtml(request.patientProblem || 'উল্লেখ নেই')}`;
-        timeline.innerHTML = (request.statusHistory || []).map(entry => {
-          const date = new Date(entry.at);
-          const dateLabel = Number.isFinite(date.getTime()) ? date.toLocaleString('bn-BD') : 'সময় উল্লেখ নেই';
-          return `<li><strong>${requestStatusLabel(entry.status)}</strong><time>${escapeHtml(dateLabel)}</time></li>`;
-        }).join('');
+        result.textContent = `${request.id}: ${requestStatusLabel(request.status)} • ${request.bloodGroup} • ${request.district}`;
+        timeline.innerHTML = (request.statusHistory || []).map(entry =>
+          `<li><strong>${requestStatusLabel(entry.status)}</strong><time>${escapeHtml(new Date(entry.at).toLocaleString())}</time></li>`
+        ).join('');
         timeline.classList.toggle('hidden', timeline.children.length === 0);
       } catch (error) {
         result.className = 'msg err';
-        result.textContent = error.message || 'আবেদনের তথ্য মেলেনি';
+        result.textContent = error.message || 'Request not found';
       }
     }
 
     async function submitRequest() {
       const msg = document.getElementById('reqMsg');
       const receipt = document.getElementById('requestTrackingReceipt');
-      document.getElementById('requestTrackingTimeline').classList.add('hidden');
-      document.getElementById('requestTrackingTimeline').innerHTML = '';
       receipt.classList.add('hidden');
       try {
         const data = await apiJson('/api/requests', {
@@ -3092,66 +1917,62 @@
             hemoglobin: document.getElementById('reqHemoglobin').value,
             bags: document.getElementById('reqBags').value,
             urgency: document.getElementById('reqUrgency').value,
-            neededDate: document.getElementById('reqDate').value,
-            neededTime: ''
+            neededDate: document.getElementById('reqDate').value
           })
         });
         msg.className = 'msg ok';
-        msg.textContent = 'আবেদন জমা হয়েছে; ডোনারদের কাছে যাওয়ার আগে সমন্বয়কারী এটি যাচাই করবেন।';
+        msg.textContent = 'Request submitted for coordinator approval.';
         document.getElementById('requestCreatedId').textContent = data.id;
         receipt.classList.remove('hidden');
         await refreshAll();
       } catch (error) {
-        msg.className = 'msg err'; msg.textContent = error.message || 'রিকোয়েস্ট পাঠানো যায়নি';
+        msg.className = 'msg err';
+        msg.textContent = error.message || 'Failed to submit request';
       }
     }
 
     async function toggleVerify(id, verified) {
       await runWithMessage(async () => {
-        await apiJson(`/api/donors/${id}/verify`, {
+        await apiJson(`/api/donors/${encodeURIComponent(id)}/verify`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json', 'x-auth-token': state.token },
           body: JSON.stringify({ verified })
         });
         await refreshAll();
-      }, verified ? 'ডোনার যাচাই সম্পন্ন হয়েছে' : 'ডোনার যাচাই বাতিল হয়েছে');
+      }, verified ? 'Donor verified' : 'Verification removed');
     }
 
     async function deleteDonor(id) {
-      if (!window.confirm('এই ডোনারকে তালিকা থেকে মুছে ফেলবেন?')) return;
+      if (!window.confirm('Delete this donor?')) return;
       await runWithMessage(async () => {
-        await apiJson(`/api/donors/${id}`, { method: 'DELETE', headers: { 'x-auth-token': state.token } });
+        await apiJson(`/api/donors/${encodeURIComponent(id)}`, { method: 'DELETE', headers: { 'x-auth-token': state.token } });
         await refreshAll();
-      }, 'ডোনার মুছে ফেলা হয়েছে');
+      }, 'Donor deleted');
     }
 
     async function updateReq(id, status) {
       await runWithMessage(async () => {
-        await apiJson(`/api/requests/${id}`, {
+        await apiJson(`/api/requests/${encodeURIComponent(id)}`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json', 'x-auth-token': state.token },
           body: JSON.stringify({ status })
         });
         await refreshAll();
-      }, status === 'Pending'
-        ? 'আবেদন অনুমোদিত; কনফিগার করা ইমেইল/পুশ থাকলে মিলে যাওয়া ডোনারদের জানানো হয়েছে'
-        : 'রিকোয়েস্ট সম্পন্ন হয়েছে');
+      }, status === 'Pending' ? 'Request approved' : 'Request fulfilled');
     }
 
     async function deleteReq(id) {
-      if (!window.confirm('এই রক্তের রিকোয়েস্টটি মুছে ফেলবেন?')) return;
+      if (!window.confirm('Delete this blood request?')) return;
       await runWithMessage(async () => {
-        await apiJson(`/api/requests/${id}`, { method: 'DELETE', headers: { 'x-auth-token': state.token } });
+        await apiJson(`/api/requests/${encodeURIComponent(id)}`, { method: 'DELETE', headers: { 'x-auth-token': state.token } });
         await refreshAll();
-      }, 'রিকোয়েস্ট মুছে ফেলা হয়েছে');
+      }, 'Request deleted');
     }
 
     async function downloadDonorCsv() {
       if (!['Coordinator', 'Admin'].includes(state.role) || !state.token) return;
       try {
-        const res = await apiFetch('/api/donors/export.csv', {
-          headers: { 'x-auth-token': state.token }
-        });
+        const res = await apiFetch('/api/donors/export.csv', { headers: { 'x-auth-token': state.token } });
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
@@ -3161,9 +1982,9 @@
         link.click();
         link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showAppMessage('CSV ডাউনলোড শুরু হয়েছে', 'ok');
+        showAppMessage('CSV download started', 'ok');
       } catch (error) {
-        showAppMessage(error.message || 'CSV ডাউনলোড করা যায়নি', 'err');
+        showAppMessage(error.message || 'CSV download failed', 'err');
       }
     }
 
@@ -3177,196 +1998,31 @@
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
       document.getElementById('installAppBtn').classList.add('hidden');
-      showAppMessage('যুবশক্তি ব্লাড অ্যাপ ইনস্টল হয়েছে', 'ok');
+      showAppMessage('App installed', 'ok');
     });
 
     async function installApp() {
       if (!deferredInstallPrompt) {
-        showAppMessage('ব্রাউজারের মেনু থেকে “অ্যাপ ইনস্টল” নির্বাচন করুন', 'ok');
+        showAppMessage('Use your browser menu to install the app', 'ok');
         return;
       }
-
       const promptEvent = deferredInstallPrompt;
       deferredInstallPrompt = null;
-      try {
-        await promptEvent.prompt();
-        const choice = await promptEvent.userChoice;
-        document.getElementById('installAppBtn').classList.add('hidden');
-        if (choice.outcome === 'accepted') {
-          showAppMessage('অ্যাপ ইনস্টল হচ্ছে', 'ok');
-        } else {
-          showAppMessage('পরে ব্রাউজারের মেনু থেকেও অ্যাপ ইনস্টল করতে পারবেন', 'ok');
-        }
-      } catch (error) {
-        showAppMessage(error.message || 'অ্যাপ ইনস্টল শুরু করা যায়নি', 'err');
-      }
+      await promptEvent.prompt();
+      await promptEvent.userChoice;
+      document.getElementById('installAppBtn').classList.add('hidden');
     }
 
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/service-worker.js').catch(error => {
-        console.error('Service worker registration failed', error);
-        showAppMessage('অফলাইন অ্যাপ প্রস্তুত করা যায়নি; ওয়েবসাইটটি অনলাইনে ব্যবহার করুন', 'err');
-      });
+      navigator.serviceWorker.register('/service-worker.js').catch(() => {});
     }
-
-    const bengaliToEnglish = new Map([
-      ['রক্তদাতা খুঁজুন', 'Find a Blood Donor'],
-      ['Verification and Management', 'Verification and Management'],
-      ['ডোনার তালিকা', 'Donor List'],
-      ['Role and Permissions', 'Role and Permissions'],
-      ['Admin / Moderator Management', 'Admin / Moderator Management'],
-      ['ডোনার / স্টাফ', 'Donor / Staff'],
-      ['মডারেটর', 'Moderator'],
-      ['পদবি ও অনুমতি', 'Role and Permissions'],
-      ['অ্যাডমিন / মডারেটর ব্যবস্থাপনা', 'Admin / Moderator Management'],
-      ['মাসভিত্তিক হিসাব', 'Monthly Record'],
-      ['রক্তদানের নিয়োগ / অর্জন', 'Blood Donation Contribution'],
-      ['ডোনার তালিকা', 'Donor List'],
-      ['মাস', 'Month'],
-      ['সদস্য নির্বাচন', 'Select Member'],
-      ['অন্য সদস্যের নাম (ঐচ্ছিক)', 'Other Member Name (Optional)'],
-      ['ব্যাগের সংখ্যা', 'Number of Bags'],
-      ['হিসাব যোগ করুন', 'Add Record'],
-      ['বর্তমান পাসওয়ার্ড', 'Current Password'],
-      ['নতুন পাসওয়ার্ড', 'New Password'],
-      ['পাসওয়ার্ড সেট/রিসেট', 'Set / Reset Password'],
-      ['পাসওয়ার্ড সেভ করুন', 'Save Password'],
-      ['দুটি পাসওয়ার্ড মিলছে না', 'Passwords do not match'],
-      ['বাতিল', 'Cancel'],
-      ['বন্ধ করুন', 'Close'],
-      ['লগইন করবেন?', 'Want to Login?'],
-      ['অতিথি হিসেবে প্রবেশ করুন', 'Continue as Guest'],
-      ['নতুন ডোনার? এখনই নিবন্ধন করুন', 'New Donor? Register Now'],
-      ['পাসওয়ার্ড দেখান', 'Show Password'],
-      ['পাসওয়ার্ড লুকান', 'Hide Password'],
-      ['কাছের রক্তদাতা খুঁজুন', 'Find Nearby Blood Donors'],
-      ['ফোন কন্ট্যাক্টে ডোনার খুঁজুন', 'Find Donors in Phone Contacts'],
-      ['শুধু ভেরিফায়েড', 'Verified Only'],
-      ['সারা বাংলাদেশ', 'All Bangladesh'],
-      ['এলাকা / উপজেলা / থানা', 'Area / Upazila / Thana'],
-      ['নাম, মোবাইল বা আইডি', 'Name, Mobile or ID'],
-      ['আবেদনের অগ্রগতি দেখুন', 'Check Application Progress'],
-      ['নিবন্ধিত ডোনার লগইন', 'Registered Donor Login'],
-      ['মোবাইল নম্বর বা ডোনার আইডি', 'Mobile Number or Donor ID'],
-      ['নিবন্ধনের সময় সেট করা পাসওয়ার্ড', 'Password set during registration'],
-      ['আপনার ডোনার প্রোফাইল', 'Your Donor Profile'],
-      ['প্রোফাইল হালনাগাদ', 'Profile Update'],
-      ['ব্যক্তিগত তথ্য', 'Personal Information'],
-      ['যোগাযোগ ও গোপনীয়তা', 'Contact and Privacy'],
-      ['রক্তের আবেদন এলে আমার সঙ্গে যোগাযোগ করা যাবে', 'Allow contact when a blood request is submitted'],
-      ['ডোনার খোঁজার তালিকায় আমার ফোন নম্বর দেখান', 'Show my phone number in the donor search'],
-      ['WhatsApp-এ যোগাযোগের অনুমতি দিন', 'Allow contact through WhatsApp'],
-      ['ইমেইল পরিষেবা চালু থাকলে মিল থাকা রক্তের আবেদন পেতে চাই', 'Receive matching request emails when email service is available'],
-      ['রক্তদানের বিরতি শেষে Push অনুস্মারক পেতে চাই', 'Receive Push reminders after the donation interval'],
-      ['রক্তদানের রেকর্ড', 'Donation Records'],
-      ['তারিখ', 'Date'],
-      ['হাসপাতাল', 'Hospital'],
-      ['নোট', 'Note'],
-      ['রক্তদান লগ সেভ করুন', 'Save Donation Log'],
-      ['সাম্প্রতিক কার্যক্রম', 'Recent Activities'],
-      ['সিস্টেমে হওয়া সর্বশেষ পরিবর্তনগুলো', 'Latest changes made in the system'],
-      ['লগ রিফ্রেশ', 'Refresh Log'],
-      ['যাচাই ও ব্যবস্থাপনা', 'Verification and Management'],
-      ['পদবি পরিবর্তন', 'Change Role'],
-      ['মডারেটর করুন', 'Make Moderator'],
-      ['অ্যাডমিন করুন', 'Make Admin'],
-      ['মুছুন', 'Delete'],
-      ['যাচাই করুন', 'Verify'],
-      ['যাচাই বাতিল', 'Remove Verification'],
-      ['মোট রক্তদান', 'Total Donations'],
-      ['সর্বশেষ রক্তদান', 'Last Donation'],
-      ['আবেদন আইডি', 'Application ID'],
-      ['অবস্থা দেখুন', 'Check Status'],
-      ['আবেদন জমার পর পাওয়া আবেদন আইডি দিন।', 'Enter the application ID received after submission.'],
-      ['রক্তের রিকোয়েস্ট দিন', 'Request Blood'],
-      ['ডোনার নিবন্ধন', 'Donor Registration'],
-      ['আমার প্রোফাইল', 'My Profile'],
-      ['অ্যাডমিন প্যানেল', 'Admin Panel'],
-      ['অডিট লগ', 'Audit Log'],
-      ['নিবন্ধিত ডোনার', 'Registered Donor'],
-      ['সমন্বয়কারী', 'Coordinator'],
-      ['রোগীর সমস্যা / রোগের ধরন', 'Patient Problem / Illness'],
-      ['অ্যাডমিন', 'Admin'],
-      ['নাম', 'Name'],
-      ['ইমেইল', 'Email'],
-      ['পাসওয়ার্ড', 'Password'],
-      ['লগইন', 'Login'],
-      ['লগইন করুন', 'Login'],
-      ['নিবন্ধন সম্পন্ন করুন', 'Complete Registration'],
-      ['পূর্ণ নাম', 'Full Name'],
-      ['মোবাইল নম্বর', 'Mobile Number'],
-      ['বিকল্প নম্বর', 'Alternative Number'],
-      ['WhatsApp নম্বর', 'WhatsApp Number'],
-      ['জেলা', 'District'],
-      ['উপজেলা / থানা / এলাকা', 'Upazila / Thana / Area'],
-      ['শেষ রক্তদানের তারিখ', 'Last Donation Date'],
-      ['জন্মতারিখ', 'Date of Birth'],
-      ['ওজন (কেজি)', 'Weight (kg)'],
-      ['রক্তের আবেদন', 'Blood Requests'],
-      ['রক্তের আবেদন দিন', 'Submit a Blood Request'],
-      ['রক্ত প্রয়োজনের তারিখ', 'Required Blood Date'],
-      ['কত ব্যাগ প্রয়োজন', 'Bags Required'],
-      ['হাসপাতালের নাম', 'Hospital Name'],
-      ['রেফারেন্স কারির নাম', 'Reference Name'],
-      ['রেফারেন্স কারির মোবাইল নম্বর', 'Reference Mobile Number'],
-      ['রোগীর নাম', 'Patient Name'],
-      ['যোগাযোগের মোবাইল নম্বর', 'Contact Mobile Number'],
-      ['জরুরিতার মাত্রা', 'Urgency'],
-      ['প্রস্তুত', 'Ready'],
-      ['যাচাইকৃত', 'Verified'],
-      ['যাচাই বাকি', 'Verification Pending'],
-      ['প্রোফাইল হালনাগাদ', 'Update Profile'],
-      ['প্রোফাইল আপডেট করুন', 'Update Profile'],
-      ['বৈশিষ্ট্য', 'Features'],
-      ['রিফ্রেশ', 'Refresh'],
-      ['অ্যাপ ইনস্টল', 'Install App'],
-      ['অ্যাকাউন্ট বদলান', 'Change Account'],
-      ['পাবলিক মেনু', 'Public Menu'],
-      ['সদস্য প্যানেল', 'Member Panel'],
-      ['সার্ভারে সংযোগ হয়নি। Node.js সার্ভার চালু আছে কি না দেখুন (npm start)।', 'Could not connect to the server. Please make sure Node.js is running (npm start).']
-    ]);
-
-    function translateWebsiteText(root = document.body) {
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      let node;
-      while ((node = walker.nextNode())) {
-        let text = node.nodeValue;
-        for (const [bengali, english] of bengaliToEnglish) {
-          text = text.split(bengali).join(english);
-        }
-        if (node.nodeValue !== text) {
-          node.nodeValue = text;
-        }
-      }
-    }
-
-    translateWebsiteText();
-    let translateFrame = 0;
-    new MutationObserver(mutations => {
-      const hasRelevantMutation = mutations.some(mutation =>
-        mutation.type === 'characterData'
-          || (mutation.type === 'childList' && (
-            mutation.addedNodes.length > 0
-            || mutation.removedNodes.length > 0
-          ))
-      );
-      if (!hasRelevantMutation || translateFrame) return;
-      translateFrame = window.requestAnimationFrame(() => {
-        translateFrame = 0;
-        translateWebsiteText();
-      });
-    }).observe(document.body, {
-      childList: true,
-      subtree: true,
-      characterData: true
-    });
 
     populateDistrictChoices();
     setBirthDateMax();
     setRequestDateDefaults();
     const contributionMonth = document.getElementById('contributionMonth');
     if (contributionMonth) contributionMonth.value = new Date().toISOString().slice(0, 7);
-    refreshAll();
+    void refreshAll();
   </script>
 </body>
 </html>

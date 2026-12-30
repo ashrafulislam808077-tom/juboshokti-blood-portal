@@ -10,7 +10,7 @@ const nodemailer = require('nodemailer');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
-const COORDINATOR_PIN = String(process.env.ADMIN_PIN || '25170').trim();
+const COORDINATOR_PIN = String(process.env.ADMIN_PIN || '').trim();
 const VAPID_PUBLIC_KEY = String(process.env.VAPID_PUBLIC_KEY || '').trim();
 const VAPID_PRIVATE_KEY = String(process.env.VAPID_PRIVATE_KEY || '').trim();
 const VAPID_SUBJECT = String(process.env.VAPID_SUBJECT || 'mailto:admin@localhost').trim();
@@ -102,14 +102,14 @@ function normalizeDB(parsed) {
 function ensureStorage() {
   fs.mkdirSync(BACKUP_DIR, { recursive: true });
   if (!fs.existsSync(DB_FILE)) {
-    const initial = { donors: [], requests: [], auditLogs: [], pushSubscriptions: [] };
+    const initial = { donors: [], requests: [], auditLogs: [], pushSubscriptions: [], donationContributions: [] };
     writeAtomic(DB_FILE, JSON.stringify(initial, null, 2));
     return initial;
   }
   try {
     const raw = fs.readFileSync(DB_FILE, 'utf8').replace(/^\uFEFF/, '').trim();
     if (!raw) {
-      const initial = { donors: [], requests: [], auditLogs: [], pushSubscriptions: [] };
+      const initial = { donors: [], requests: [], auditLogs: [], pushSubscriptions: [], donationContributions: [] };
       writeAtomic(DB_FILE, JSON.stringify(initial, null, 2));
       return initial;
     }
@@ -119,7 +119,7 @@ function ensureStorage() {
     try {
       fs.copyFileSync(DB_FILE, corruptBackup);
     } catch {}
-    const initial = { donors: [], requests: [], auditLogs: [], pushSubscriptions: [] };
+    const initial = { donors: [], requests: [], auditLogs: [], pushSubscriptions: [], donationContributions: [] };
     writeAtomic(DB_FILE, JSON.stringify(initial, null, 2));
     return initial;
   }
@@ -218,15 +218,15 @@ function otpHash(email, purpose, code) {
 
 async function sendEmailOtp(email, code) {
   if (!emailTransporter) {
-    const error = new Error('Email OTP চালু করতে SMTP settings প্রয়োজন');
+    const error = new Error('SMTP settings are required for Email OTP');
     error.statusCode = 503;
     throw error;
   }
   await emailTransporter.sendMail({
     from: SMTP_FROM,
     to: email,
-    subject: 'যুবশক্তি ব্লাড ডোনেশন — যাচাইকরণ কোড',
-    text: `আপনার যাচাইকরণ কোড: ${code}\nকোডটি ১০ মিনিটের মধ্যে ব্যবহার করুন। আপনি অনুরোধ না করলে এই বার্তাটি উপেক্ষা করুন।`
+    subject: 'Juboshokti Blood Donation - Verification Code',
+    text: `Your verification code: ${code}\nUse this code within 10 minutes.`
   });
 }
 
@@ -269,8 +269,8 @@ async function notifyMatchingDonors(request, db) {
 
   if (subscriptions.length) {
     const payload = JSON.stringify({
-      title: 'জরুরি রক্তের আবেদন',
-      body: `${request.bloodGroup} রক্ত প্রয়োজন • ${[request.district, request.area].filter(Boolean).join(', ')}`,
+      title: 'Urgent Blood Request',
+      body: `${request.bloodGroup} needed • ${[request.district, request.area].filter(Boolean).join(', ')}`,
       url: '/'
     });
     await Promise.all(subscriptions.map(async item => {
@@ -293,14 +293,13 @@ async function notifyMatchingDonors(request, db) {
         await emailTransporter.sendMail({
           from: SMTP_FROM,
           to: donor.email,
-          subject: `${request.bloodGroup} রক্ত প্রয়োজন${request.district ? ` — ${request.district}` : ''}`,
+          subject: `${request.bloodGroup} Blood Needed${request.district ? ` - ${request.district}` : ''}`,
           text: [
-            'আপনার রক্তের গ্রুপ ও এলাকার সঙ্গে মিলে একটি নতুন আবেদন এসেছে।',
-            `রক্তের গ্রুপ: ${request.bloodGroup}`,
-            `এলাকা: ${[request.district, request.area].filter(Boolean).join(', ') || 'উল্লেখ নেই'}`,
-            `প্রয়োজন: ${request.bags} ব্যাগ`,
-            `রক্ত প্রয়োজনের তারিখ: ${request.neededDate || 'জরুরি'}`,
-            'সাড়া দিতে ডোনার অ্যাকাউন্টে লগইন করে প্রোফাইল পাতা খুলুন।'
+            'A matching blood request has been approved.',
+            `Blood Group: ${request.bloodGroup}`,
+            `Location: ${[request.district, request.area].filter(Boolean).join(', ') || 'N/A'}`,
+            `Bags: ${request.bags}`,
+            `Needed Date: ${request.neededDate || 'Urgent'}`
           ].join('\n')
         });
       } catch (error) {
@@ -342,8 +341,8 @@ async function sendDonationReadinessReminders() {
       const results = await Promise.all(subscriptions.map(async item => {
         try {
           await webpush.sendNotification(item.subscription, JSON.stringify({
-            title: 'রক্তদানের বিরতি সম্পন্ন',
-            body: 'আপনার দানের বিরতির সময় শেষ হয়েছে। দানের আগে স্থানীয় রক্তকেন্দ্রের স্বাস্থ্য যাচাই অনুসরণ করুন।',
+            title: 'Donation Interval Complete',
+            body: 'Your 16-week donation interval has ended. Follow local blood center health checks.',
             url: '/'
           }), { TTL: 86400 });
           return true;
@@ -364,8 +363,8 @@ async function sendDonationReadinessReminders() {
         await emailTransporter.sendMail({
           from: SMTP_FROM,
           to: donor.email,
-          subject: 'রক্তদানের বিরতির সময় শেষ হয়েছে',
-          text: 'আপনার নথিভুক্ত রক্তদানের পর ১৬ সপ্তাহের বিরতির সময় শেষ হয়েছে। এটি কেবল একটি অনুস্মারক—রক্তদানের আগে স্থানীয় রক্তকেন্দ্রের স্বাস্থ্য যাচাই ও পরামর্শ অনুসরণ করুন।'
+          subject: 'Donation Interval Complete',
+          text: 'Your 16-week donation interval has ended. Follow local blood center health checks before donating.'
         });
         delivered = true;
       } catch (error) {
@@ -397,7 +396,7 @@ async function sendDonationReadinessReminders() {
 
 function validatePassword(password) {
   if (password.length < 8 || password.length > 128) {
-    return 'পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে';
+    return 'Password must be between 8 and 128 characters';
   }
   return '';
 }
@@ -416,6 +415,13 @@ function verifyPassword(password, donor) {
   if (salt.length !== 16 || expected.length !== 64) return false;
   const actual = crypto.scryptSync(password, salt, expected.length);
   return crypto.timingSafeEqual(actual, expected);
+}
+
+function constantTimeEquals(a, b) {
+  const bufA = Buffer.from(String(a || ''));
+  const bufB = Buffer.from(String(b || ''));
+  if (bufA.length === 0 || bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
 }
 
 function publicDonor(donor, includePrivate = false) {
@@ -562,7 +568,7 @@ function requireCoordinator(req, res, next) {
   const token = String(req.headers['x-auth-token'] || '').trim();
   const session = token ? sessions.get(token) : null;
   if (!session || !['Coordinator', 'Admin', 'Moderator'].includes(session.role)) {
-    return res.status(401).json({ error: 'Admin/Moderator login required' });
+    return res.status(401).json({ error: 'Admin or Moderator login required' });
   }
   req.session = session;
   next();
@@ -572,7 +578,7 @@ function requireAdmin(req, res, next) {
   const token = String(req.headers['x-auth-token'] || '').trim();
   const session = token ? sessions.get(token) : null;
   if (!session || !['Coordinator', 'Admin'].includes(session.role)) {
-    return res.status(403).json({ error: 'শুধু অ্যাডমিন এই পরিবর্তন করতে পারবেন' });
+    return res.status(403).json({ error: 'Only Admin can perform this action' });
   }
   req.session = session;
   next();
@@ -582,7 +588,7 @@ function requireDonorSession(req, res, next) {
   const token = String(req.headers['x-auth-token'] || '').trim();
   const session = token ? sessions.get(token) : null;
   if (!session || (session.role !== 'Donor' && !session.donorId)) {
-    return res.status(401).json({ error: 'ডোনার লগইন প্রয়োজন' });
+    return res.status(401).json({ error: 'Donor login required' });
   }
   req.session = session;
   next();
@@ -592,7 +598,7 @@ function requireDonorAccess(req, res, next) {
   const token = String(req.headers['x-auth-token'] || '').trim();
   const session = token ? sessions.get(token) : null;
   if (!session || (!['Coordinator', 'Admin', 'Moderator'].includes(session.role) && session.donorId !== req.params.id)) {
-    return res.status(401).json({ error: 'ডোনার লগইন প্রয়োজন' });
+    return res.status(401).json({ error: 'Donor login required' });
   }
   req.session = session;
   next();
@@ -606,36 +612,30 @@ app.post('/api/auth/login', (req, res) => {
     const secret = String(body.password || '');
 
     if (!user) {
-      return res.status(400).json({ error: 'মোবাইল নম্বর বা ইমেইল দিন' });
+      return res.status(400).json({ error: 'Enter a mobile number, email, or member ID' });
     }
 
+    const db = readDB();
+
     if (role === 'Coordinator') {
-      if (secret === COORDINATOR_PIN) {
-        const token = crypto.randomBytes(24).toString('hex');
-        const db = readDB();
-        const staff = db.donors.find(d => d.phone === user || d.id === user);
-        sessions.set(token, { role: 'Coordinator', user, donorId: staff ? staff.id : null, createdAt: Date.now() });
-        try {
-          addAudit(db, user, 'LOGIN', 'Coordinator logged in');
-          saveDB(db);
-        } catch {}
-        return res.json({
-          role: 'Coordinator',
-          user,
-          token,
-          donor: staff ? publicDonor(staff, true) : null
-        });
-      }
-      const db = readDB();
       const staff = db.donors.find(d => d.phone === user || d.id === user);
       if (!staff || !['Admin', 'Moderator'].includes(staff.staffRole)) {
-        return res.status(401).json({ error: 'Admin/Moderator ID or password is incorrect' });
-      }
-      if (!staff.passwordHash || !staff.passwordSalt) {
-        return res.status(403).json({ error: 'Password is not set for this staff account' });
+        return res.status(403).json({ error: 'This account is not authorized for staff access' });
       }
       if (staff.loginLocked) {
         return res.status(423).json({ error: 'Account locked after 3 failed attempts. Contact an Admin to reset password.' });
+      }
+      if (staff.staffRole === 'Admin' && COORDINATOR_PIN && constantTimeEquals(secret, COORDINATOR_PIN)) {
+        staff.loginAttempts = 0;
+        staff.loginLocked = false;
+        const token = crypto.randomBytes(24).toString('hex');
+        sessions.set(token, { role: 'Admin', user: staff.phone, donorId: staff.id, createdAt: Date.now() });
+        addAudit(db, staff.name, 'LOGIN', `${staff.id} logged in as Admin`);
+        saveDB(db);
+        return res.json({ role: 'Admin', user: staff.phone, token, donor: publicDonor(staff, true) });
+      }
+      if (!staff.passwordHash || !staff.passwordSalt) {
+        return res.status(403).json({ error: 'Password is not set for this staff account' });
       }
       if (!verifyPassword(secret, staff)) {
         staff.loginAttempts = (Number(staff.loginAttempts) || 0) + 1;
@@ -656,17 +656,16 @@ app.post('/api/auth/login', (req, res) => {
       return res.json({ role: staff.staffRole, user: staff.phone, token, donor: publicDonor(staff, true) });
     }
 
-    const db = readDB();
     const donor = db.donors.find(d => d.phone === user || d.id === user);
     if (!donor) {
-      return res.status(401).json({ error: 'ডোনার আইডি/মোবাইল নম্বর অথবা পাসওয়ার্ড সঠিক নয়' });
+      return res.status(401).json({ error: 'Invalid donor ID, mobile number, or password' });
     }
     if (!donor.passwordHash || !donor.passwordSalt) {
-      return res.status(403).json({ error: 'এই পুরোনো ডোনার অ্যাকাউন্টে পাসওয়ার্ড সেট করা নেই। সমন্বয়কারীর সঙ্গে যোগাযোগ করুন।' });
+      return res.status(403).json({ error: 'No password is set for this account. Contact a coordinator.' });
     }
     if (donor.loginLocked === true) {
       return res.status(423).json({
-        error: 'একাধিকবার ভুল পাসওয়ার্ড দেওয়া হয়েছে। অ্যাডমিন/মডারেটরের সঙ্গে যোগাযোগ করে পাসওয়ার্ড রিসেট করুন।'
+        error: 'Account locked after 3 failed attempts. Contact an Admin or Moderator to reset password.'
       });
     }
     if (!verifyPassword(secret, donor)) {
@@ -677,8 +676,8 @@ app.post('/api/auth/login', (req, res) => {
       }
       saveDB(db);
       return donor.loginLocked
-        ? res.status(423).json({ error: '৩বার ভুল পাসওয়ার্ড। অ্যাডমিন/মডারেটরের সঙ্গে যোগাযোগ করে পাসওয়ার্ড রিসেট করুন।' })
-        : res.status(401).json({ error: `ডোনার আইডি/মোবাইল নম্বর অথবা পাসওয়ার্ড সঠিক নয় (${donor.loginAttempts}/3)` });
+        ? res.status(423).json({ error: 'Account locked after 3 failed attempts. Contact an Admin or Moderator to reset password.' })
+        : res.status(401).json({ error: `Invalid donor ID, mobile number, or password (${donor.loginAttempts}/3)` });
     }
     donor.loginAttempts = 0;
     donor.loginLocked = false;
@@ -694,129 +693,11 @@ app.post('/api/auth/login', (req, res) => {
 });
 
 app.post('/api/auth/email-otp/request', async (req, res) => {
-  return res.status(503).json({ error: 'ইমেইল OTP বন্ধ আছে। মোবাইল ও পাসওয়ার্ড দিয়ে লগইন করুন।' });
-  const body = req.body && typeof req.body === 'object' ? req.body : {};
-  const email = normalizeEmail(body.email);
-  const purpose = ['register', 'login', 'link'].includes(body.purpose) ? body.purpose : '';
-  if (!purpose || !isValidEmail(email)) {
-    return res.status(400).json({ error: 'সঠিক ইমেইল ঠিকানা দিন' });
-  }
-  if (!emailTransporter) {
-    return res.status(503).json({ error: 'ইমেইল OTP চালু নেই; সার্ভারের SMTP settings যোগ করতে হবে' });
-  }
-
-  const now = Date.now();
-  pruneOtpState(now);
-  const ip = String(req.ip || req.socket.remoteAddress || 'unknown');
-  const recentIpRequests = otpIpRequestTimes.get(ip) || [];
-  if (recentIpRequests.length >= 10) {
-    return res.status(429).json({ error: 'অনেকবার কোড চাওয়া হয়েছে; কিছুক্ষণ পরে আবার চেষ্টা করুন' });
-  }
-  recentIpRequests.push(now);
-  otpIpRequestTimes.set(ip, recentIpRequests);
-  let linkSession = null;
-  if (purpose === 'link') {
-    const token = String(req.headers['x-auth-token'] || '').trim();
-    linkSession = token ? sessions.get(token) : null;
-    if (!linkSession || linkSession.role !== 'Donor') {
-      return res.status(401).json({ error: 'ইমেইল যোগ করতে ডোনার হিসেবে লগইন করুন' });
-    }
-  }
-  const requestKey = `${purpose}:${linkSession ? linkSession.donorId : ''}:${email}`;
-  const lastRequest = otpRequestTimes.get(requestKey) || 0;
-  if (now - lastRequest < OTP_RESEND_DELAY_MS) {
-    return res.status(429).json({ error: 'আবার কোড পাঠানোর আগে এক মিনিট অপেক্ষা করুন' });
-  }
-  otpRequestTimes.set(requestKey, now);
-
-  const db = readDB();
-  const donor = db.donors.find(item => normalizeEmail(item.email) === email);
-  if (purpose === 'register' && donor) {
-    return res.status(409).json({ error: 'এই ইমেইলে অ্যাকাউন্ট আছে; লগইন করুন' });
-  }
-  if (purpose === 'link' && donor && donor.id !== linkSession.donorId) {
-    return res.status(409).json({ error: 'এই ইমেইল অন্য ডোনার অ্যাকাউন্টে ব্যবহার হচ্ছে' });
-  }
-  if (purpose === 'login' && (!donor || donor.emailVerified !== true)) {
-    return res.json({ ok: true });
-  }
-
-  const code = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
-  otpChallenges.set(requestKey, {
-    hash: otpHash(email, purpose, code),
-    expiresAt: now + OTP_LIFETIME_MS,
-    attempts: 0
-  });
-  try {
-    await sendEmailOtp(email, code);
-    res.json({ ok: true });
-  } catch (error) {
-    otpChallenges.delete(requestKey);
-    console.error('Email OTP delivery failed:', error.code || error.statusCode || 'unknown');
-    res.status(error.statusCode || 502).json({ error: error.statusCode === 503 ? error.message : 'ইমেইল পাঠানো যায়নি; SMTP settings যাচাই করুন' });
-  }
+  return res.status(503).json({ error: 'Email OTP is disabled. Use mobile number and password.' });
 });
 
 app.post('/api/auth/email-otp/verify', (req, res) => {
-  const body = req.body && typeof req.body === 'object' ? req.body : {};
-  const email = normalizeEmail(body.email);
-  const purpose = ['register', 'login', 'link'].includes(body.purpose) ? body.purpose : '';
-  const code = String(body.code || '').trim();
-  if (!purpose || !isValidEmail(email) || !/^\d{6}$/.test(code)) {
-    return res.status(400).json({ error: 'ইমেইল এবং ৬ সংখ্যার কোড দিন' });
-  }
-
-  let linkSession = null;
-  if (purpose === 'link') {
-    const token = String(req.headers['x-auth-token'] || '').trim();
-    linkSession = token ? sessions.get(token) : null;
-    if (!linkSession || linkSession.role !== 'Donor') {
-      return res.status(401).json({ error: 'ইমেইল যোগ করতে ডোনার হিসেবে লগইন করুন' });
-    }
-  }
-  const requestKey = `${purpose}:${linkSession ? linkSession.donorId : ''}:${email}`;
-  const challenge = otpChallenges.get(requestKey);
-  if (!challenge || challenge.expiresAt <= Date.now()) {
-    otpChallenges.delete(requestKey);
-    return res.status(400).json({ error: 'কোডের মেয়াদ শেষ বা কোড পাঠানো হয়নি' });
-  }
-  challenge.attempts += 1;
-  const suppliedHash = otpHash(email, purpose, code);
-  if (challenge.attempts > 5 || !crypto.timingSafeEqual(challenge.hash, suppliedHash)) {
-    if (challenge.attempts >= 5) otpChallenges.delete(requestKey);
-    return res.status(400).json({ error: 'যাচাইকরণ কোড সঠিক নয়' });
-  }
-  otpChallenges.delete(requestKey);
-
-  if (purpose === 'register') {
-    const verificationToken = crypto.randomBytes(32).toString('hex');
-    registrationEmailTokens.set(verificationToken, { email, expiresAt: Date.now() + OTP_LIFETIME_MS });
-    return res.json({ verified: true, verificationToken });
-  }
-
-  const db = readDB();
-  if (purpose === 'link') {
-    const donor = db.donors.find(item => item.id === linkSession.donorId);
-    if (!donor) return res.status(404).json({ error: 'ডোনার অ্যাকাউন্ট পাওয়া যায়নি' });
-    if (db.donors.some(item => item.id !== donor.id && normalizeEmail(item.email) === email)) {
-      return res.status(409).json({ error: 'এই ইমেইল অন্য ডোনার অ্যাকাউন্টে ব্যবহার হচ্ছে' });
-    }
-    donor.email = email;
-    donor.emailVerified = true;
-    addAudit(db, donor.name, 'DONOR_EMAIL_VERIFY', `${donor.id} email verified`);
-    saveDB(db);
-    return res.json({ verified: true, donor: publicDonor(donor, true) });
-  }
-
-  const donor = db.donors.find(item =>
-    normalizeEmail(item.email) === email && item.emailVerified === true
-  );
-  if (!donor) return res.status(401).json({ error: 'এই ইমেইলে যাচাইকৃত ডোনার অ্যাকাউন্ট পাওয়া যায়নি' });
-
-  const token = crypto.randomBytes(24).toString('hex');
-  const staffRole = ['Admin', 'Moderator'].includes(donor.staffRole) ? donor.staffRole : 'Donor';
-  sessions.set(token, { role: staffRole, user: donor.phone, donorId: donor.id, createdAt: Date.now() });
-  res.json({ role: staffRole, user: donor.phone, token, donor: publicDonor(donor, true) });
+  return res.status(503).json({ error: 'Email OTP is disabled. Use mobile number and password.' });
 });
 
 app.post('/api/auth/logout', (req, res) => {
@@ -829,18 +710,18 @@ app.patch('/api/staff/:id/role', requireAdmin, (req, res) => {
   try {
     const role = String(req.body && req.body.role || '').trim();
     if (!['Admin', 'Moderator', ''].includes(role)) {
-      return res.status(400).json({ error: 'সঠিক পদবি নির্বাচন করুন' });
+      return res.status(400).json({ error: 'Select a valid role' });
     }
     const db = readDB();
     const donor = db.donors.find(item => item.id === req.params.id);
-    if (!donor) return res.status(404).json({ error: 'ব্যবহারকারী পাওয়া যায়নি' });
+    if (!donor) return res.status(404).json({ error: 'User not found' });
     if (role) donor.staffRole = role;
     else delete donor.staffRole;
     addAudit(db, req.session.user, 'STAFF_ROLE_CHANGE', `${donor.name} (${donor.id}) -> ${role || 'Donor'}`);
     saveDB(db);
     res.json({ ok: true, id: donor.id, role: role || 'Donor' });
   } catch (err) {
-    res.status(500).json({ error: err.message || 'পদবি পরিবর্তন হয়নি' });
+    res.status(500).json({ error: err.message || 'Failed to update role' });
   }
 });
 
@@ -864,7 +745,7 @@ app.post('/api/contributions', requireCoordinator, (req, res) => {
     const staffName = String(body.staffName || '').trim();
     const bags = Number(body.bags);
     if (!/^\d{4}-\d{2}$/.test(month) || (!staffId && !staffName) || !Number.isInteger(bags) || bags < 1) {
-      return res.status(400).json({ error: 'নাম, মাস ও সঠিক ব্যাগসংখ্যা দিন' });
+      return res.status(400).json({ error: 'Enter name, month, and valid bag count' });
     }
     const db = readDB();
     let resolvedName = staffName;
@@ -1012,27 +893,24 @@ app.get('/api/donors', (req, res) => {
     if (verifiedOnly === 'true') {
       donors = donors.filter(d => Boolean(d.verified));
     }
-    if (area || district || bloodGroup && bloodGroup !== 'ALL') {
+    if (area || district || (bloodGroup && bloodGroup !== 'ALL')) {
       const matchRequest = {
         bloodGroup: bloodGroup && bloodGroup !== 'ALL' ? bloodGroup : '',
         district: String(district || ''),
         area: String(area || ''),
         neededDate: isValidISODate(neededDate) ? neededDate : new Date().toISOString().slice(0, 10)
       };
-      donors.sort((a, b) => {
-        const scoreA = donorMatchScore(a, matchRequest);
-        const scoreB = donorMatchScore(b, matchRequest);
-        return scoreB - scoreA;
-      });
+      donors.sort((a, b) => donorMatchScore(b, matchRequest) - donorMatchScore(a, matchRequest));
     }
     const token = String(req.headers['x-auth-token'] || '').trim();
     const session = token ? sessions.get(token) : null;
-    if (!session || !['Coordinator', 'Admin', 'Moderator'].includes(session.role)) {
+    const isStaff = Boolean(session && ['Coordinator', 'Admin', 'Moderator'].includes(session.role));
+    if (!isStaff) {
       donors = donors.filter(donor => donor.availableForRequests !== false);
     }
     const matchContext = Boolean(bloodGroup && bloodGroup !== 'ALL');
     res.json(donors.map(donor => {
-      const result = publicDonor(donor, Boolean(session && ['Coordinator', 'Admin', 'Moderator'].includes(session.role)));
+      const result = publicDonor(donor, isStaff);
       if (matchContext) {
         const matchRequest = {
           bloodGroup,
@@ -1042,7 +920,7 @@ app.get('/api/donors', (req, res) => {
         };
         const score = donorMatchScore(donor, matchRequest);
         result.matchScore = score;
-        result.matchLabel = score >= 90 ? 'উচ্চ মিল' : score >= 70 ? 'ভালো মিল' : score > 0 ? 'মিল আছে' : 'নিয়ম মেলেনি';
+        result.matchLabel = score >= 90 ? 'High Match' : score >= 70 ? 'Good Match' : score > 0 ? 'Matched' : 'Ineligible';
       }
       return result;
     }));
@@ -1130,21 +1008,22 @@ app.post('/api/donors', (req, res) => {
 
     if (!name || !BLOOD_GROUPS.has(bloodGroup) || !phone || !division || !district || !area ||
         (email && !isValidEmail(email))) {
-      return res.status(400).json({ error: 'সব প্রয়োজনীয় তথ্য দিন' });
+      return res.status(400).json({ error: 'Please provide all required fields' });
     }
     const passwordError = password ? validatePassword(password) : '';
     if (passwordError) {
       return res.status(400).json({ error: passwordError });
     }
     if (!isValidPhone(phone)) {
-      return res.status(400).json({ error: 'সঠিক বাংলাদেশি মোবাইল নম্বর দিন' });
+      return res.status(400).json({ error: 'Enter a valid Bangladeshi mobile number' });
     }
     if (whatsappPhone && !isValidPhone(whatsappPhone)) {
-      return res.status(400).json({ error: 'সঠিক WhatsApp নম্বর দিন' });
+      return res.status(400).json({ error: 'Enter a valid WhatsApp number' });
     }
     if (body.showWhatsApp && !whatsappPhone) {
-      return res.status(400).json({ error: 'WhatsApp চালু করতে নম্বর দিন' });
+      return res.status(400).json({ error: 'Enter a WhatsApp number to enable WhatsApp contact' });
     }
+
     let emailVerified = false;
     if (email) {
       const emailProof = registrationEmailTokens.get(emailVerificationToken);
@@ -1157,14 +1036,14 @@ app.post('/api/donors', (req, res) => {
     const db = readDB();
     const duplicate = db.donors.find(d => d.phone === phone);
     if (duplicate) {
-      return res.status(409).json({ error: 'এই নম্বর দিয়ে আগেই নিবন্ধন করা আছে', existingId: duplicate.id });
+      return res.status(409).json({ error: 'This mobile number is already registered', existingId: duplicate.id });
     }
     if (email && db.donors.some(d => normalizeEmail(d.email) === email)) {
-      return res.status(409).json({ error: 'এই ইমেইলে অ্যাকাউন্ট আছে; লগইন করুন' });
+      return res.status(409).json({ error: 'An account with this email already exists' });
     }
 
     const history = lastDonation
-      ? [{ date: lastDonation, hospital: lastHospital || 'উল্লেখ নেই', note: 'প্রাথমিক রেকর্ড' }]
+      ? [{ date: lastDonation, hospital: lastHospital || 'N/A', note: 'Initial record' }]
       : [];
 
     const newDonor = {
@@ -1220,16 +1099,15 @@ app.patch('/api/donors/:id', requireDonorAccess, (req, res) => {
     if (body.email !== undefined) {
       const email = normalizeEmail(body.email);
       if (email && !isValidEmail(email)) {
-        return res.status(400).json({ error: 'সঠিক ইমেইল ঠিকানা দিন' });
+        return res.status(400).json({ error: 'Enter a valid email address' });
       }
       if (email && db.donors.some(item =>
         item.id !== donor.id && normalizeEmail(item.email) === email
       )) {
-        return res.status(409).json({ error: 'এই ইমেইল অন্য ডোনার অ্যাকাউন্টে ব্যবহার হচ্ছে' });
+        return res.status(409).json({ error: 'This email is already used by another donor account' });
       }
       donor.email = email;
       donor.emailVerified = false;
-      if (!email) donor.emailVerified = false;
     }
     if (body.division !== undefined) donor.division = String(body.division).trim();
     if (body.district !== undefined) donor.district = String(body.district).trim();
@@ -1237,15 +1115,15 @@ app.patch('/api/donors/:id', requireDonorAccess, (req, res) => {
     if (body.whatsappPhone !== undefined) {
       const whatsappPhone = String(body.whatsappPhone).trim();
       if (whatsappPhone && !isValidPhone(whatsappPhone)) {
-        return res.status(400).json({ error: 'সঠিক WhatsApp নম্বর দিন' });
+        return res.status(400).json({ error: 'Enter a valid WhatsApp number' });
       }
       if (body.showWhatsApp && !whatsappPhone) {
-        return res.status(400).json({ error: 'WhatsApp চালু করতে নম্বর দিন' });
+        return res.status(400).json({ error: 'Enter a WhatsApp number to enable WhatsApp contact' });
       }
       donor.whatsappPhone = whatsappPhone;
     }
     if (body.showWhatsApp && !donor.whatsappPhone && body.whatsappPhone === undefined) {
-      return res.status(400).json({ error: 'WhatsApp চালু করতে নম্বর দিন' });
+      return res.status(400).json({ error: 'Enter a WhatsApp number to enable WhatsApp contact' });
     }
     if (body.showPhone !== undefined) donor.showPhone = Boolean(body.showPhone);
     if (body.showWhatsApp !== undefined) donor.showWhatsApp = Boolean(body.showWhatsApp && donor.whatsappPhone);
@@ -1259,7 +1137,7 @@ app.patch('/api/donors/:id', requireDonorAccess, (req, res) => {
       const currentPassword = String(body.currentPassword || '');
       const newPassword = String(body.newPassword || '');
       if (!verifyPassword(currentPassword, donor)) {
-        return res.status(401).json({ error: 'বর্তমান পাসওয়ার্ড সঠিক নয়' });
+        return res.status(401).json({ error: 'Current password is incorrect' });
       }
       const passwordError = validatePassword(newPassword);
       if (passwordError) return res.status(400).json({ error: passwordError });
@@ -1283,14 +1161,14 @@ app.post('/api/donors/:id/donations', requireDonorAccess, (req, res) => {
     const date = String(body.date || '').trim();
     const hospital = String(body.hospital || '').trim();
     const note = String(body.note || '').trim();
-    if (!date) return res.status(400).json({ error: 'তারিখ দিন' });
+    if (!date) return res.status(400).json({ error: 'Donation date is required' });
 
     const db = readDB();
     const donor = db.donors.find(d => d.id === req.params.id);
     if (!donor) return res.status(404).json({ error: 'Donor not found' });
 
     donor.donationHistory = Array.isArray(donor.donationHistory) ? donor.donationHistory : [];
-    donor.donationHistory.unshift({ date, hospital: hospital || 'উল্লেখ নেই', note });
+    donor.donationHistory.unshift({ date, hospital: hospital || 'N/A', note });
     donor.lastDonation = date;
     donor.lastHospital = hospital || donor.lastHospital;
     donor.totalDonations = donor.donationHistory.length;
@@ -1338,7 +1216,7 @@ app.get('/api/donor-requests', requireDonorSession, (req, res) => {
     const db = readDB();
     if (expireOverdueRequests(db)) saveDB(db);
     const donor = db.donors.find(item => item.id === req.session.donorId);
-    if (!donor) return res.status(404).json({ error: 'ডোনার অ্যাকাউন্ট পাওয়া যায়নি' });
+    if (!donor) return res.status(404).json({ error: 'Donor account not found' });
 
     const matches = db.requests
       .filter(request => ['Pending', 'DonorResponded'].includes(request.status))
@@ -1355,7 +1233,6 @@ app.get('/api/donor-requests', requireDonorSession, (req, res) => {
           bloodGroup: request.bloodGroup,
           district: request.district,
           area: request.area,
-          patientProblem: request.patientProblem || '',
           patientProblem: request.patientProblem || '',
           hospital: request.hospital,
           bags: request.bags,
@@ -1379,36 +1256,36 @@ app.post('/api/requests/:id/respond', requireDonorSession, (req, res) => {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const response = String(body.response || '');
     if (!['accepted', 'declined'].includes(response)) {
-      return res.status(400).json({ error: 'সাড়া দেওয়ার ধরন সঠিক নয়' });
+      return res.status(400).json({ error: 'Invalid response value' });
     }
 
     const db = readDB();
     if (expireOverdueRequests(db)) saveDB(db);
     const request = db.requests.find(item => item.id === req.params.id);
-    if (!request) return res.status(404).json({ error: 'আবেদন পাওয়া যায়নি' });
+    if (!request) return res.status(404).json({ error: 'Request not found' });
     if (!['Pending', 'DonorResponded'].includes(request.status)) {
-      return res.status(409).json({ error: 'এই আবেদনে এখন আর সাড়া দেওয়া যাবে না' });
+      return res.status(409).json({ error: 'This request is no longer accepting responses' });
     }
 
     const donor = db.donors.find(item => item.id === req.session.donorId);
-    if (!donor) return res.status(404).json({ error: 'ডোনার অ্যাকাউন্ট পাওয়া যায়নি' });
+    if (!donor) return res.status(404).json({ error: 'Donor account not found' });
     request.donorResponses = Array.isArray(request.donorResponses) ? request.donorResponses : [];
     const existing = request.donorResponses.find(item => item.donorId === donor.id);
     if (existing && existing.response === response) {
       return res.json({ ok: true, response, status: request.status });
     }
     if (response === 'accepted' && !donorMatchesRequest(donor, request)) {
-      return res.status(403).json({ error: 'এই আবেদনটি আপনার রক্তের গ্রুপ, এলাকা বা প্রস্তুতির সঙ্গে মেলে না' });
+      return res.status(403).json({ error: 'This request does not match your blood group, location, or readiness' });
     }
     if (response === 'declined' && !existing && !donorMatchesRequest(donor, request, true)) {
-      return res.status(403).json({ error: 'এই আবেদনটি আপনার জন্য মেলেনি' });
+      return res.status(403).json({ error: 'This request is not assigned to your profile' });
     }
 
     const acceptedDonorCount = request.donorResponses.filter(item =>
       item.response === 'accepted' && item.donorId !== donor.id
     ).length;
     if (response === 'accepted' && acceptedDonorCount >= request.bags) {
-      return res.status(409).json({ error: 'এই আবেদনের জন্য প্রয়োজনীয় ডোনাররা ইতিমধ্যে সাড়া দিয়েছেন' });
+      return res.status(409).json({ error: 'Required donors have already responded to this request' });
     }
 
     const at = new Date().toISOString();
@@ -1460,14 +1337,14 @@ app.post('/api/requests/track', (req, res) => {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const id = String(body.id || '').trim();
     if (!id) {
-      return res.status(404).json({ error: 'আবেদনের তথ্য মেলেনি' });
+      return res.status(404).json({ error: 'Request not found' });
     }
 
     const db = readDB();
     if (expireOverdueRequests(db)) saveDB(db);
     const request = db.requests.find(item => item.id === id);
     if (!request) {
-      return res.status(404).json({ error: 'আবেদনের তথ্য মেলেনি' });
+      return res.status(404).json({ error: 'Request not found' });
     }
 
     res.json({
@@ -1475,6 +1352,7 @@ app.post('/api/requests/track', (req, res) => {
       bloodGroup: request.bloodGroup,
       district: request.district,
       area: request.area,
+      patientProblem: request.patientProblem || '',
       status: request.status,
       statusHistory: Array.isArray(request.statusHistory) && request.statusHistory.length
         ? request.statusHistory
@@ -1504,28 +1382,27 @@ app.post('/api/requests', (req, res) => {
     const referenceName = String(body.referenceName || '').trim();
     const referencePhone = String(body.referencePhone || '').trim();
     const bags = Number(body.bags);
-    const urgency = String(body.urgency || 'জরুরি').trim();
+    const urgency = String(body.urgency || 'Urgent').trim();
     const neededDate = String(body.neededDate || '').trim();
-    const neededTime = String(body.neededTime || '').trim();
     const rawHemoglobin = body.hemoglobin;
     const hemoglobin = rawHemoglobin === undefined || rawHemoglobin === null || String(rawHemoglobin).trim() === ''
       ? null
       : Number(rawHemoglobin);
 
     if (!patientName || !BLOOD_GROUPS.has(bloodGroup) || !division || !district || !hospital || !isValidPhone(contact) || !referenceName || !isValidPhone(referencePhone) || !patientProblem) {
-      return res.status(400).json({ error: 'সঠিক তথ্য ও মোবাইল নম্বর দিন' });
+      return res.status(400).json({ error: 'Provide valid patient, reference, and hospital details' });
     }
     if (!Number.isInteger(bags) || bags < 1 || bags > 20) {
-      return res.status(400).json({ error: '১ থেকে ২০ ব্যাগের মধ্যে সঠিক সংখ্যা দিন' });
+      return res.status(400).json({ error: 'Bags must be between 1 and 20' });
     }
     if (!isValidISODate(neededDate)) {
-      return res.status(400).json({ error: 'রক্ত প্রয়োজনের সঠিক দিন, মাস ও বছর দিন' });
+      return res.status(400).json({ error: 'Select a valid needed date' });
     }
-    if (requestDeadline({ neededDate, neededTime }) <= Date.now()) {
-      return res.status(400).json({ error: 'রক্ত প্রয়োজনের তারিখ ভবিষ্যতের হতে হবে' });
+    if (requestDeadline({ neededDate }) <= Date.now()) {
+      return res.status(400).json({ error: 'Needed date must be today or in the future' });
     }
     if (hemoglobin !== null && (!Number.isFinite(hemoglobin) || hemoglobin <= 0)) {
-      return res.status(400).json({ error: 'হিমোগ্লোবিনের মান g/dL-এ সঠিকভাবে দিন' });
+      return res.status(400).json({ error: 'Enter a valid hemoglobin value in g/dL' });
     }
 
     const db = readDB();
@@ -1539,7 +1416,7 @@ app.post('/api/requests', (req, res) => {
     );
     if (duplicate) {
       return res.status(409).json({
-        error: 'একই তথ্যের একটি আবেদন এখনও চালু আছে। নতুন আবেদন না করে আগের ট্র্যাকিং কোড ব্যবহার করুন বা সমন্বয়কারীর সঙ্গে যোগাযোগ করুন।'
+        error: 'An identical active request already exists. Use your existing tracking ID.'
       });
     }
 
@@ -1596,7 +1473,7 @@ app.patch('/api/requests/:id', requireCoordinator, (req, res) => {
       } else if (['Pending', 'DonorResponded'].includes(item.status) && nextStatus === 'Fulfilled') {
         appendRequestStatus(item, 'Fulfilled');
       } else if (item.status !== nextStatus || !['Pending', 'Fulfilled'].includes(nextStatus)) {
-        return res.status(400).json({ error: 'রিকোয়েস্টের এই অবস্থা পরিবর্তন করা যাবে না' });
+        return res.status(400).json({ error: 'Invalid status transition' });
       }
     }
     if (body.assignedDonorId !== undefined) {

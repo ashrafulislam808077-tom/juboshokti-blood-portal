@@ -1882,7 +1882,7 @@
       document.getElementById('loginPin').placeholder = coordinator ? 'সমন্বয়কারীর PIN দিন' : 'নিবন্ধনের সময় সেট করা পাসওয়ার্ড';
       document.getElementById('registerPrompt').classList.toggle('hidden', coordinator);
       document.querySelector('#registerPrompt + .btn').classList.toggle('hidden', coordinator);
-      document.getElementById('loginOtpWrap').classList.toggle('hidden', coordinator || legacyPassword);
+      document.getElementById('loginOtpWrap')?.classList.add('hidden');
       document.getElementById('pinWrap').classList.toggle('hidden', coordinator ? false : false);
       document.getElementById('legacyLoginBtn').classList.toggle('hidden', coordinator ? false : false);
       document.getElementById('loginPin').value = '';

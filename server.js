@@ -54,7 +54,7 @@ if (Boolean(VAPID_PUBLIC_KEY) !== Boolean(VAPID_PRIVATE_KEY)) {
   throw new Error('Both VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY must be configured');
 }
 if (HAS_PARTIAL_SMTP_CONFIG && !SMTP_CONFIGURED) {
-  throw new Error('SMTP_HOST, SMTP_USER, SMTP_PASS and SMTP_FROM must all be configured for email OTP');
+  console.warn('Partial SMTP config detected; Email OTP remains disabled.');
 }
 if (PUSH_ENABLED) {
   webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);

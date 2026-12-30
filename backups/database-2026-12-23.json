@@ -1,0 +1,13 @@
+{
+  "donors": [],
+  "requests": [],
+  "auditLogs": [
+    {
+      "id": "LOG-505640-79db",
+      "actor": "01625098823",
+      "action": "LOGIN",
+      "details": "Coordinator logged in",
+      "at": "2026-12-23T17:05:05.641Z"
+    }
+  ]
+}

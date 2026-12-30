@@ -33,22 +33,13 @@ const emailTransporter = SMTP_CONFIGURED
   : null;
 const DB_FILE = path.join(__dirname, 'database.json');
 const BACKUP_DIR = path.join(__dirname, 'backups');
-const OTP_LIFETIME_MS = 10 * 60 * 1000;
-const OTP_RESEND_DELAY_MS = 60 * 1000;
-const OTP_IP_WINDOW_MS = 15 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MIN_DONATION_INTERVAL_DAYS = 112;
 const READINESS_REMINDER_SWEEP_MS = DAY_MS;
 const REQUEST_EXPIRY_SWEEP_MS = 15 * 60 * 1000;
 const ACTIVE_REQUEST_STATUSES = new Set(['PendingApproval', 'Pending', 'DonorResponded']);
 const BLOOD_GROUPS = new Set(['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-']);
-const otpChallenges = new Map();
 const registrationEmailTokens = new Map();
-const otpRequestTimes = new Map();
-const otpIpRequestTimes = new Map();
-const OTP_HMAC_KEY = process.env.OTP_SECRET
-  ? Buffer.from(String(process.env.OTP_SECRET))
-  : crypto.randomBytes(32);
 
 if (Boolean(VAPID_PUBLIC_KEY) !== Boolean(VAPID_PRIVATE_KEY)) {
   throw new Error('Both VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY must be configured');
@@ -153,6 +144,22 @@ function addAudit(db, actor, action, details) {
   db.auditLogs = db.auditLogs.slice(0, 200);
 }
 
+function normalizeMemberId(value) {
+  const raw = String(value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const match = /^JB(\d+)$/.exec(raw);
+  return match ? `JB-${match[1]}` : String(value || '').trim();
+}
+
+function findMemberByIdentifier(donors, identifier) {
+  const raw = String(identifier || '').trim();
+  const normalizedId = normalizeMemberId(raw);
+  return donors.find(d =>
+    d.phone === raw ||
+    String(d.id || '').toUpperCase() === raw.toUpperCase() ||
+    String(d.id || '').toUpperCase() === normalizedId.toUpperCase()
+  );
+}
+
 function isValidPhone(phone) {
   return /^01[3-9]\d{8}$/.test(String(phone || '').trim());
 }
@@ -188,46 +195,9 @@ function normalizeEmail(value) {
   return String(value || '').trim().toLowerCase();
 }
 
-function pruneOtpState(now) {
-  for (const [key, challenge] of otpChallenges) {
-    if (challenge.expiresAt <= now) otpChallenges.delete(key);
-  }
-  for (const [token, proof] of registrationEmailTokens) {
-    if (proof.expiresAt <= now) registrationEmailTokens.delete(token);
-  }
-  for (const [key, createdAt] of otpRequestTimes) {
-    if (createdAt < now - OTP_IP_WINDOW_MS) otpRequestTimes.delete(key);
-  }
-  for (const [ip, timestamps] of otpIpRequestTimes) {
-    const recent = timestamps.filter(timestamp => timestamp > now - OTP_IP_WINDOW_MS);
-    if (recent.length) otpIpRequestTimes.set(ip, recent);
-    else otpIpRequestTimes.delete(ip);
-  }
-}
-
 function isValidEmail(value) {
   const email = normalizeEmail(value);
   return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-function otpHash(email, purpose, code) {
-  return crypto.createHmac('sha256', OTP_HMAC_KEY)
-    .update(`${email}:${purpose}:${code}`)
-    .digest();
-}
-
-async function sendEmailOtp(email, code) {
-  if (!emailTransporter) {
-    const error = new Error('SMTP settings are required for Email OTP');
-    error.statusCode = 503;
-    throw error;
-  }
-  await emailTransporter.sendMail({
-    from: SMTP_FROM,
-    to: email,
-    subject: 'Juboshokti Blood Donation - Verification Code',
-    text: `Your verification code: ${code}\nUse this code within 10 minutes.`
-  });
 }
 
 function isValidPushSubscription(subscription) {
@@ -612,19 +582,52 @@ app.post('/api/auth/login', (req, res) => {
     const secret = String(body.password || '');
 
     if (!user) {
-      return res.status(400).json({ error: 'Enter a mobile number, email, or member ID' });
+      return res.status(400).json({ error: 'Enter a mobile number or member ID' });
     }
 
     const db = readDB();
 
     if (role === 'Coordinator') {
-      const staff = db.donors.find(d => d.phone === user || d.id === user);
-      if (!staff || !['Admin', 'Moderator'].includes(staff.staffRole)) {
+      const hasAnyAdmin = db.donors.some(d => d.staffRole === 'Admin');
+      let staff = findMemberByIdentifier(db.donors, user);
+
+      if (!staff && !hasAnyAdmin && normalizeMemberId(user) === 'JB-202101') {
+        staff = {
+          id: 'JB-202101',
+          name: 'Admin',
+          bloodGroup: 'O+',
+          phone: '01700000000',
+          division: 'Dhaka',
+          district: 'Kishoreganj',
+          area: 'Kishoreganj',
+          verified: true,
+          availableForRequests: true,
+          showPhone: false,
+          showWhatsApp: false,
+          totalDonations: 0,
+          donationHistory: [],
+          staffRole: 'Admin',
+          createdAt: new Date().toISOString()
+        };
+        db.donors.unshift(staff);
+      }
+
+      if (!staff) {
         return res.status(403).json({ error: 'This account is not authorized for staff access' });
       }
+
+      if (!['Admin', 'Moderator'].includes(staff.staffRole)) {
+        if (!hasAnyAdmin && staff.id === 'JB-202101') {
+          staff.staffRole = 'Admin';
+        } else {
+          return res.status(403).json({ error: 'This account is not authorized for staff access' });
+        }
+      }
+
       if (staff.loginLocked) {
         return res.status(423).json({ error: 'Account locked after 3 failed attempts. Contact an Admin to reset password.' });
       }
+
       if (staff.staffRole === 'Admin' && COORDINATOR_PIN && constantTimeEquals(secret, COORDINATOR_PIN)) {
         staff.loginAttempts = 0;
         staff.loginLocked = false;
@@ -634,9 +637,11 @@ app.post('/api/auth/login', (req, res) => {
         saveDB(db);
         return res.json({ role: 'Admin', user: staff.phone, token, donor: publicDonor(staff, true) });
       }
+
       if (!staff.passwordHash || !staff.passwordSalt) {
-        return res.status(403).json({ error: 'Password is not set for this staff account' });
+        return res.status(403).json({ error: 'Invalid Admin PIN or password is not set for this staff account' });
       }
+
       if (!verifyPassword(secret, staff)) {
         staff.loginAttempts = (Number(staff.loginAttempts) || 0) + 1;
         if (staff.loginAttempts >= 3) {
@@ -648,6 +653,7 @@ app.post('/api/auth/login', (req, res) => {
           ? res.status(423).json({ error: 'Account locked after 3 failed attempts. Contact an Admin to reset password.' })
           : res.status(401).json({ error: `Incorrect staff ID or password (${staff.loginAttempts}/3)` });
       }
+
       staff.loginAttempts = 0;
       staff.loginLocked = false;
       saveDB(db);
@@ -656,7 +662,7 @@ app.post('/api/auth/login', (req, res) => {
       return res.json({ role: staff.staffRole, user: staff.phone, token, donor: publicDonor(staff, true) });
     }
 
-    const donor = db.donors.find(d => d.phone === user || d.id === user);
+    const donor = findMemberByIdentifier(db.donors, user);
     if (!donor) {
       return res.status(401).json({ error: 'Invalid donor ID, mobile number, or password' });
     }

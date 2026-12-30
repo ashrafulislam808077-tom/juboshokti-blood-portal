@@ -329,7 +329,7 @@
       <img src="logo.jpg" onerror="this.style.display='none'" alt="Logo" />
       <div>
         <div class="title">Juboshokti Blood Donation Kishoreganj</div>
-        <div class="sub">Your blood donation can save a life</div>
+        <div class="sub">Tuccho noy roktodan, bacate pare ekta pran</div>
       </div>
     </div>
 
@@ -395,7 +395,7 @@
       <div class="search-hero">
         <div>
           <span class="hero-eyebrow">Juboshokti Blood Donation • Kishoreganj</span>
-          <h2>Donate Blood, Save a Life</h2>
+          <h2>Tuccho noy roktodan, bacate pare ekta pran</h2>
           <p>Search verified donors, submit urgent blood requests, or register as a voluntary donor.</p>
           <div class="hero-actions">
             <button class="btn btn-white" type="button" onclick="document.getElementById('filterGroup').focus()">Find Donors</button>
@@ -469,7 +469,7 @@
         </select>
         <select id="filterDistrict" onchange="filterDonors()"><option value="">All Bangladesh</option></select>
         <input id="filterArea" type="text" placeholder="Area / Upazila / Thana" oninput="filterDonors()" />
-        <input id="filterQ" type="text" placeholder="Name, phone, or ID (JB-202101)..." oninput="filterDonors()" />
+        <input id="filterQ" type="text" placeholder="Name, phone, or ID (JB202101)..." oninput="filterDonors()" />
       </div>
       <div id="donorList" class="list"></div>
     </section>
@@ -744,7 +744,7 @@
       </select>
       <div class="field">
         <label id="loginUserLabel">Mobile Number or Donor ID</label>
-        <input id="loginUser" type="text" autocomplete="username" placeholder="01XXXXXXXXX or JB-202101" />
+        <input id="loginUser" type="text" autocomplete="username" placeholder="JB202101 or 01XXXXXXXXX" />
       </div>
       <div id="pinWrap" class="field">
         <label id="loginSecretLabel">Password</label>
@@ -897,7 +897,7 @@
       document.getElementById('coordinatorAuthTab').classList.toggle('active', coordinator);
       document.getElementById('authTitle').textContent = coordinator ? 'Admin Login' : 'Donor Login';
       document.getElementById('loginUserLabel').textContent = coordinator ? 'Admin ID or Mobile' : 'Mobile Number or Donor ID';
-      document.getElementById('loginUser').placeholder = coordinator ? 'JB-202101 or 01XXXXXXXXX' : '01XXXXXXXXX or JB-202101';
+      document.getElementById('loginUser').placeholder = coordinator ? 'JB202101 or 01XXXXXXXXX' : 'JB202101 or 01XXXXXXXXX';
       document.getElementById('loginSecretLabel').textContent = coordinator ? 'Admin PIN or Password' : 'Password';
       document.getElementById('loginPin').placeholder = coordinator ? 'Enter Admin PIN or password' : 'Enter password';
       document.getElementById('registerPrompt').classList.toggle('hidden', coordinator);
@@ -1100,7 +1100,7 @@
         document.getElementById('staffIdentityRole').textContent = roleName;
         document.querySelector('.staff-avatar').textContent = String(identityName || 'A').trim().charAt(0).toUpperCase();
         document.getElementById('adminIdentityLine').textContent = roleName;
-        document.getElementById('adminRoleLabel').textContent = 'Staff Account';
+        document.getElementById('adminRoleLabel').textContent = 'Admin Account';
         document.getElementById('adminPanelTitle').textContent = identityName;
         document.getElementById('downloadDonorCsvBtn').classList.toggle('hidden', state.role === 'Moderator');
         document.getElementById('staffManagementPanel').classList.toggle('hidden', state.role === 'Moderator');

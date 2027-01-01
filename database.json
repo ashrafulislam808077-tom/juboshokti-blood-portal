@@ -33,7 +33,8 @@
       "emailAlerts": false,
       "readinessReminders": false,
       "availableForRequests": true,
-      "staffRole": "Admin"
+      "staffRole": "Admin",
+      "loginAttempts": 2
     }
   ],
   "requests": [],

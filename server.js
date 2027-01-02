@@ -624,18 +624,19 @@ app.post('/api/auth/login', (req, res) => {
         }
       }
 
-      if (staff.loginLocked) {
-        return res.status(423).json({ error: 'Account locked after 3 failed attempts. Contact an Admin to reset password.' });
-      }
-
+      // Allow ADMIN_PIN to unlock and log in as Admin even if locked
       if (staff.staffRole === 'Admin' && COORDINATOR_PIN && constantTimeEquals(secret, COORDINATOR_PIN)) {
         staff.loginAttempts = 0;
         staff.loginLocked = false;
         const token = crypto.randomBytes(24).toString('hex');
         sessions.set(token, { role: 'Admin', user: staff.phone, donorId: staff.id, createdAt: Date.now() });
-        addAudit(db, staff.name, 'LOGIN', `${staff.id} logged in as Admin`);
+        addAudit(db, staff.name, 'LOGIN', `${staff.id} logged in as Admin (PIN)`);
         saveDB(db);
         return res.json({ role: 'Admin', user: staff.phone, token, donor: publicDonor(staff, true) });
+      }
+
+      if (staff.loginLocked) {
+        return res.status(423).json({ error: 'Account locked after 3 failed attempts. Use Admin PIN or contact an Admin to reset password.' });
       }
 
       if (!staff.passwordHash || !staff.passwordSalt) {
@@ -650,7 +651,7 @@ app.post('/api/auth/login', (req, res) => {
         }
         saveDB(db);
         return staff.loginLocked
-          ? res.status(423).json({ error: 'Account locked after 3 failed attempts. Contact an Admin to reset password.' })
+          ? res.status(423).json({ error: 'Account locked after 3 failed attempts. Use Admin PIN or contact an Admin to reset password.' })
           : res.status(401).json({ error: `Incorrect staff ID or password (${staff.loginAttempts}/3)` });
       }
 

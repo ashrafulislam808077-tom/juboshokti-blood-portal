@@ -1,4 +1,5 @@
 {
+  "$schema": "https://json.schemastore.org/package.json",
   "name": "juboshokti-blood-portal",
   "version": "1.0.0",
   "description": "",
